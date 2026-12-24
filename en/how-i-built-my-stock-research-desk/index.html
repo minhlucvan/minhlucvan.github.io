@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Using AI agents for stock research: how I built a desk that runs daily</title>
+<meta name="description" content="AI agents can read accounts, value companies and challenge each other&#39;s work every day; whether they can pick good stocks is still unknown. This is how my desk works on a paper account, where it went wrong, and a reviewing agent you can copy.">
+<meta property="og:title" content="Using AI agents for stock research: how I built a desk that runs daily">
+<meta property="og:description" content="AI agents can read accounts, value companies and challenge each other&#39;s work every day; whether they can pick good stocks is still unknown. This is how my desk works on a paper account, where it went wrong, and a reviewing agent you can copy.">
+<meta property="og:site_name" content="The Solo Quant">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="robots" content="max-image-preview:large">
+<meta name="google-site-verification" content="AYrQxWs_HVjciAcaRntGKkKWUL1UUP0igblLdlPh4zs">
+<meta property="article:published_time" content="2026-12-24">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Using AI agents for stock research: how I built a desk that runs daily", "description": "AI agents can read accounts, value companies and challenge each other's work every day; whether they can pick good stocks is still unknown. This is how my desk works on a paper account, where it went wrong, and a reviewing agent you can copy.", "abstract": "Agents can read accounts, value companies and argue back every day. Whether they pick good stocks is not known yet.", "url": "https://minhlucvan.github.io/en/how-i-built-my-stock-research-desk/", "mainEntityOfPage": "https://minhlucvan.github.io/en/how-i-built-my-stock-research-desk/", "inLanguage": "en", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "articleSection": "AI agents", "image": "https://minhlucvan.github.io/en/how-i-built-my-stock-research-desk/cover.webp", "author": {"@type": "Person", "name": "Minh Luc Van", "url": "https://minhlucvan.github.io/en/about/"}, "publisher": {"@type": "Organization", "name": "The Solo Quant", "url": "https://minhlucvan.github.io/", "logo": "https://minhlucvan.github.io/static/icon-180.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AI agents", "item": "https://minhlucvan.github.io/en/ai-agents/"}, {"@type": "ListItem", "position": 2, "name": "Using AI agents for stock research: how I built a desk that runs daily"}]}]}</script>
+<meta property="og:image" content="https://minhlucvan.github.io/static/share.en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://minhlucvan.github.io/en/how-i-built-my-stock-research-desk/">
+<link rel="alternate" hreflang="en" href="https://minhlucvan.github.io/en/how-i-built-my-stock-research-desk/">
+<link rel="alternate" hreflang="vi" href="https://minhlucvan.github.io/dung-ai-phan-tich-co-phieu/">
+<link rel="alternate" hreflang="x-default" href="https://minhlucvan.github.io/dung-ai-phan-tich-co-phieu/">
+<link rel="alternate" type="application/atom+xml" title="The Solo Quant (en)" href="../../en/feed.xml">
+<link rel="icon" href="../../static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../static/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar wrap">
+  <a class="name" href="../../en/"><img src="../../static/logo.svg" alt="" width="34" height="34">The Solo Quant</a>
+  <nav aria-label="Main">
+<a href="../../en/ai-agents/" aria-current="true">AI agents</a>
+<a href="../../en/quant/">Quant</a>
+<a href="../../en/investing/">Investing</a>
+<a href="../../en/notes/">Notes</a>
+    <a href="../../en/about/">About</a>
+  </nav>
+  <a class="lang" href="../../dung-ai-phan-tich-co-phieu/" hreflang="vi" lang="vi">Tiếng Việt</a>
+</header>
+<main id="main">
+<article>
+<header class="wrap title">
+  <p class="where"><a href="../ai-agents/">AI agents</a> <a class="quiet" href="../ai-agents/#inside-the-system">Inside the system, part 1</a></p>
+  <h1>Using AI agents for stock research: how I built a desk that runs daily</h1>
+  <p class="abstract">AI agents can read accounts, value companies and challenge each other&#39;s work every day; whether they can pick good stocks is still unknown. This is how my desk works on a paper account, where it went wrong, and a reviewing agent you can copy.</p>
+  <p class="by"><span>Minh Luc Van</span> <time datetime="2026-12-24">24 December 2026</time> <span>5 min read</span> <a href="../../dung-ai-phan-tich-co-phieu/" hreflang="vi">The Vietnamese version is the original</a><br>This article shares my personal views. It is not investment advice or a recommendation to buy or sell. Past results do not predict future ones.</p>
+</header>
+<figure class="wrap photo"><img src="cover.webp" alt="Illustration made with AI: the chair is empty but the pen keeps writing, and the wastepaper basket is overflowing." width="1600" height="686"><figcaption class="cap">Illustration made with AI: the chair is empty but the pen keeps writing, and the wastepaper basket is overflowing.</figcaption></figure><div class="wrap"><div class="body"><div class="cited"><aside><p id="ev-1"><b>1</b> <span>The research desk logged work every day since it started on stocks.</span> The desk&#x27;s own work log and task inbox, 6 to 23 December 2026. Counts activity, not quality. <a href="../ledger/#C-desk-daily-log">Recheck by 31 January 2027</a></p></aside><p>Since it moved to Vietnamese stocks, the desk has completed dozens of work sessions a day, weekends included.<sup class="ev"><a href="#ev-1" title="The research desk logged work every day since it started on stocks">1</a></sup> That only shows that it is busy. Every trade is on paper, the desk is not connected to any broker, and I have no evidence that it makes money.</p>
+</div><p>Technically it is one folder run with Claude Code, with the same five parts I described in <a href="../build-your-agent-as-a-folder/">How to build an AI agent with Claude Code, using one folder</a>, only larger. A <a href="https://vn-desk-terminal.vercel.app">live demo</a> and <a href="https://github.com/minhlucvan/vn-desk-terminal/blob/main/desk/README.en.md">the full method</a> are public. The easiest way to see how it works is to follow one idea, from a piece of news to a verdict.</p>
+<figure class="pic"><img src="duong-di.en.svg" alt="An idea goes through research, the red team, a gate written in code and paper operations, and is then graded by reality"><figcaption>The main steps for an idea in the desk. The grading feeds back into research.</figcaption></figure>
+<h2 id="read-correctly-from-the-wrong-source">Read correctly, from the wrong source</h2>
+<p>An idea starts with an event: a news story, a set of accounts, a new policy. The research group writes it up as a hypothesis, along with what would prove it wrong. From there it works down from the economy to the sector to the company, and values the company under several scenarios, with probabilities that start from similar cases in the past. Every number is computed by one set of commands.</p>
+<div class="cited"><aside><p id="ev-2"><b>2</b> <span>Adding up bond sales from the news gave a fraction of a company&#x27;s real bond debt.</span> One large listed company, its third-quarter 2026 statements, checked on 17 December 2026. <a href="../ledger/#C-press-vs-notes">Recheck by 31 March 2027</a></p></aside><p>News counts only as data here, and I had a lesson in why. The desk once recorded that bonds made up about 9% of a large company's borrowings, by adding up the bond sales the press had reported. Later that same day it reached the notes in the scanned financial statements, where the figure was 48%.<sup class="ev"><a href="#ev-2" title="Adding up bond sales from the news gave a fraction of a company&#x27;s real bond debt">2</a></sup></p>
+</div><p>The model had not made anything up. It had read correctly, but the source could not answer the question. The process now requires the notes to be read first. Figures found only in the press are marked unverified and cannot support a conclusion. Each fact in the vault is also its own note, with a source, a status and a date to check it again. The whole case is in <a href="../counting-company-bond-debt/">How to find a company's bond debt in its financial statements</a>.</p>
+<div class="cited"><aside><p id="ev-3"><b>3</b> <span>None of the stocks that looked cheap survived a closer look.</span> First reviews of one value screen on 15 December 2026: 9 rejected, 21 put on watch, 1 passed at first and then failed the red team the same day. <a href="../ledger/#C-cheap-screen-zero">Recheck by 31 March 2027</a></p></aside><p>Most ideas stop somewhere along the way. In one run, a value screen produced a long list of stocks that looked cheap, and after a closer look none was still a strong candidate.<sup class="ev"><a href="#ev-3" title="None of the stocks that looked cheap survived a closer look">3</a></sup> Many were cheap only because profits were at the peak of a cycle, or because of a recent one-off gain. That was one screen on one day, and only later prices can tell whether rejecting them was right.</p>
+</div><h2 id="fault-finding-goes-to-an-agent-that-didnt-write-it">Fault-finding goes to an agent that didn't write it</h2>
+<p>Leave one agent to do everything and it tends to talk itself into things: it picks a stock, writes the reasons, then approves its own order. So the finished research goes to the red team, an independent agent. It takes no part in writing the thesis, can only read, and has to end with one of three words: keep, amend or drop.</p>
+<div class="cited"><aside><p id="ev-4"><b>4</b> <span>The red team lowered the expected value of nearly every deal.</span> One review of all 13 paper deals in December 2026. The causes were tallied by the desk itself; one deal can have several. <a href="../ledger/#C-red-team-13">Recheck by 31 March 2027</a></p></aside><p>I once had it go over all the paper deals held at the time. It lowered the expected value of nearly every one, and one was closed.<sup class="ev"><a href="#ev-4" title="The red team lowered the expected value of nearly every deal">4</a></sup> Some of the research had no view that differed from the crowd's, some had the wrong type of deal, some treated unusual profit as normal. The most common fault was to admit that the price could fall without writing down a fall as large as those that had already happened. Whether the lower estimates are better ones is not known, since none of the deals had played out by then.</p>
+</div><p>An idea that survives the red team reaches a gate kept by code, which checks the price, the worst loss and the size of the position. Only then does it go to operations. That group follows the news and the portfolio and places paper orders, and it may not buy without a thesis. It does not write opinions, just as research does not place orders. The two run in separate Claude Code sessions and communicate only through files.</p>
+<p>Above them, a control group sets weekly goals, grades each day's work and restarts whatever is stuck. I set the risk limits. Anything outside the rules goes to an approval queue, and no agent may approve its own request.</p>
+<h2 id="the-grading-has-to-wait">The grading has to wait</h2>
+<div class="cited"><aside><p id="ev-5"><b>5</b> <span>None of the desk&#x27;s calls has reached its deadline yet.</span> The desk&#x27;s own calibration review of 20 December 2026. The first calls are due in June 2027. <a href="../ledger/#C-desk-unproven">Recheck by 30 June 2027</a></p></aside><p>Every view carries a probability so that reality can grade it later. The trouble is that each one takes many months to fall due, and as I write, none has.<sup class="ev"><a href="#ev-5" title="None of the desk&#x27;s calls has reached its deadline yet">5</a></sup> Paper results over a short period mean little, so I don't give them here.</p>
+</div><div class="cited"><aside><p id="ev-6"><b>6</b> <span>Most of the desk&#x27;s studies are finished, and some are still running.</span> Status field of every study note, counted on 23 December 2026. <a href="../ledger/#C-desk-studies">Recheck by 31 March 2027</a></p><p id="ev-7"><b>7</b> <span>No change of method has passed its experiment yet.</span> The desk&#x27;s experiment register, latest status of each entry on 23 December 2026. Bug fixes are separate and are made at once. <a href="../ledger/#C-desk-experiments">Recheck by 31 January 2027</a></p></aside><p>Most of the studies are finished<sup class="ev"><a href="#ev-6" title="Most of the desk&#x27;s studies are finished, and some are still running">6</a></sup>, but finished means they reached a conclusion, and a common conclusion is that the idea does not hold up. The desk also has a group that looks for weaknesses in the method and proposes changes, one at a time. Ordinary bugs are fixed at once, while a change of method has to pass an experiment. So far none has, and most are still waiting to be tried.<sup class="ev"><a href="#ev-7" title="No change of method has passed its experiment yet">7</a></sup> So I can't say that the desk knows how to improve itself either.</p>
+</div><p>The stopping condition is already written. If by the end of 2028 the desk has not matched a simple portfolio of 60% index and 40% deposits, I will stop and move to an index fund and deposits.</p>
+<p>It has changed direction once already. It was first set up to trade index futures within the day, on paper. After a while I stopped that and moved to stocks, and the data, the records and the trading calendar could be reused.</p>
+<h2 id="try-it-with-one-company-first">Try it with one company first</h2>
+<p>A desk like this is no use to anyone who wants trading signals, because its most common answer is that the time is not right. It also takes time to read: agents write faster than I can read, and mistakes pile up just as fast. If you follow only a few companies, one research skill and one reviewing agent are enough, and there is no need for all four groups.</p>
+<p>Take the starter folder from <a href="../build-your-agent-as-a-folder/">the previous article</a>, choose a company you know well, and put its latest financial statements in <code>vault/sources/</code>. Write a <code>research</code> skill that makes the agent read the statements and their notes, write three scenarios with probabilities, and say what would prove the view wrong. Then save the agent below as <code>.claude/agents/red-team.md</code>:</p>
+<pre><code>---
+name: red-team
+description: Challenge a piece of research before it is saved. Read only.
+tools: Read, Grep, Glob
+---
+You took no part in writing this research. Your job is to find what is wrong.
+Judge only what is written and what you can check. Answer each question:
+
+1. How does this view differ from the crowd's? If it doesn't, say so.
+2. Which facts have no clear source, or come only from the press?
+3. Is the bad case as bad as the worst in the company's own history?
+4. Is the profit used here normal, or a peak or a one-off?
+5. What else could explain this price?
+
+Give evidence for each objection, and say what would answer it.
+End with one word: KEEP, AMEND or DROP.
+</code></pre>
+<p>Finally, record a forecast that can be checked, such as whether next quarter's revenue will pass a certain level, and wait. When one company runs smoothly, add a second. A control layer is needed only when the agents write more than you can keep up with.</p>
+</div>
+<aside class="ask"><h2>A question for you</h2><p>With a desk like this, what is the first question you would want it to answer about a company?</p>
+</aside></div>
+</article>
+<section class="band grey"><div class="wrap"><h2>Related questions</h2><div class="near"><article><h3><a href="../build-your-agent-as-a-folder/">How to build an AI agent with Claude Code: a folder structure to copy</a></h3><p>A folder with five parts and no framework of its own. There is a starter to download.</p></article><article><h3><a href="../backtest-prices-you-cannot-get/">Should you buy stocks after several limit-up days?</a></h3><p>On paper it pays. At prices you could really get, after costs, nothing is left.</p></article><article><h3><a href="../counting-company-bond-debt/">How to find a company&#39;s bond debt in its financial statements</a></h3><p>In the notes to the accounts, under borrowings, adding the short-term and long-term parts.</p></article></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div class="who"><img src="../../static/logo-light.svg" alt="" width="34" height="34"><p>Solo quant here is a way of working, built on systematic and quantitative thinking. I don&#39;t claim to be a professional quant with a degree in it or a job at a firm.</p></div>
+  <p class="links">
+    <a href="../../en/about/">More about me</a>
+    <a href="../../en/ledger/">Evidence ledger</a>
+<a href="../../en/feed.xml">Feed</a><a href="https://github.com/minhlucvan">GitHub</a><a href="https://www.linkedin.com/in/minh-luc-van-2880b5113/">LinkedIn</a>  </p>
+</div></footer>
+</body>
+</html>

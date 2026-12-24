@@ -46,12 +46,33 @@
 <div class="wrap">
 <dl class="grades"><div><dt>Holdout</dt><dd>Tested on data kept aside before the rule was chosen.</dd></div><div><dt>Backtest</dt><dd>Tested on past data, with none kept aside.</dd></div><div><dt>Self-audit</dt><dd>A count or check of our own system.</dd></div><div><dt>External</dt><dd>Someone else&#39;s published figure, opened and read.</dd></div></dl>
 <ol class="ledger">
+  <li id="C-agree-holdout" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Foreign buying in stocks and futures on the same day looked useful, then failed on newer data</h2>
+    <p class="num">Net ticks per trade over three sessions: +173 against +13 in 2018 to 2022 (t 2.45), then −3 against +27 in 2023 to 2026 (t −0.31)</p>
+    <p class="note">Days when foreign net flow in VN30 stocks and in VN30 futures were both unusually large and in the same direction: 31 then 17 trades. Compared with days when only the stock flow was large. Traded in the direction of the flow. The holdout was used once.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../validate-a-trading-strategy/">How to validate a trading strategy, from idea to forward test</a></p></div>
+  </li>
+  <li id="C-agree-odds" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
+    <div><h2>The chance of success was written down as about 4% before the test ran</h2>
+    <p class="num">Estimated chance of passing: about 4%, sealed about five hours before the result</p>
+    <p class="note">The plan of our foreign-flow agreement study, its SHA-256 hash and the two commit times on 9 December 2026.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../validate-a-trading-strategy/">How to validate a trading strategy, from idea to forward test</a></p></div>
+  </li>
+  <li id="C-always-cheap-bug" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
+    <div><h2>A counting error made our valuation reading say cheap every month</h2>
+    <p class="num">Every month read &#34;cheap&#34;</p>
+    <p class="note">The valuation percentile counted years with no data. Found and fixed on 8 December 2026, with a test to stop it returning.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../my-top-down-system/">Top-down investing: six questions to ask before picking a stock</a></p></div>
+  </li>
   <li id="C-anomaly-decay" class="sourced">
     <div class="side"><span class="st">Holds</span><span>External</span></div>
     <div><h2>Published stock predictors earned less after their sample ended, and less again after publication</h2>
     <p class="num">26% lower out of sample and 58% lower after publication, across 97 predictors</p>
     <p class="note">McLean and Pontiff, Journal of Finance, February 2016; full text.</p>
-    <p class="note">Recheck by 31 December 2028. Used in: <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a></p></div>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a>, <a href="../validate-a-trading-strategy/">How to validate a trading strategy, from idea to forward test</a></p></div>
   </li>
   <li id="C-backtest-45-tries" class="sourced">
     <div class="side"><span class="st">Holds</span><span>External</span></div>
@@ -60,12 +81,61 @@
     <p class="note">Bailey, Borwein, López de Prado and Zhu, Pseudo-Mathematics and Financial Charlatanism, 2014; full text.</p>
     <p class="note">Recheck by 31 December 2028. Used in: <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a></p></div>
   </li>
+  <li id="C-bank-cycles" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Bank stocks roughly halved in three cycles, once while profits were still rising</h2>
+    <p class="num">Median bank from peak to trough: −52% in 2011, −47% in 2018, −53% in 2022. Median profit during the 2022 fall: +29%</p>
+    <p class="note">3 banks in 2011, 11 in 2018, 16 in 2022; adjusted closes.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../systemic-risk-vietnam/">How many stocks do you need to diversify? A lesson from 2022 in Vietnam</a></p></div>
+  </li>
+  <li id="C-before-the-report" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Holding a stock around its expected report date earned nothing extra</h2>
+    <p class="num">Against the average liquid stock, before costs: +0.16% in 2020 to 2022, −0.10% in 2023 to 2026; 3,837 cases</p>
+    <p class="note">Bought 5 sessions before the expected date, sold 5 sessions after it.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../insider-buying-and-buybacks/">Should you follow insider buying and share buybacks?</a></p></div>
+  </li>
+  <li id="C-bond-note-required" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>Vietnam&#39;s reporting template requires bond issuers to disclose issue date, rate and term</h2>
+    <p class="num">issue date, quantity, interest rate and original term, by group of bonds</p>
+    <p class="note">Notes template B09-DN under Circular 99/2025/TT-BTC, item on bonds issued; read in a published copy of the template. KPMG&#39;s summary of the circular also lists bonds issued among the required notes.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../counting-company-bond-debt/">How to find a company&#39;s bond debt in its financial statements</a></p></div>
+  </li>
+  <li id="C-bottom-fishing-failed" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>The three textbook ways to buy a fall on VNINDEX all failed the test</h2>
+    <p class="num">Bollinger −4.7% a year, RSI 30/70 1.5%, stochastic 2.8%, against 9.2% for holding</p>
+    <p class="note">VNINDEX closes, June 2002 to December 2026; traded at the next close, 0.25% a switch, cash earns 5%, textbook settings. Rules written before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../moving-average-vs-indicators/">Which trading indicator works best? MA200, MACD, RSI and seven more compared</a></p></div>
+  </li>
+  <li id="C-broker-fees" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>Brokers may charge at most 0.45% a trade, and self-directed online accounts at three large ones pay 0.08% to 0.15%</h2>
+    <p class="num">Cap 0.45%; MBS 0.08%, VNDIRECT 0.10%, SSI 0.15% for self-directed online orders</p>
+    <p class="note">The three brokers&#39; own fee pages, read on 24 December 2026; the cap from the government newspaper&#39;s report of Circular 102/2021/TT-BTC.</p>
+    <p class="note">Recheck by 30 June 2027. Used in: <a href="../vietnam-market-rules/">Backtesting Vietnamese stocks: T+2, price limits, taxes and fees in code</a></p></div>
+  </li>
+  <li id="C-buyback-windows" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Buying when a company&#39;s share buyback began worked before 2022 and failed after</h2>
+    <p class="num">Against VNINDEX over 20 sessions, before costs: +1.7% in 2015 to 2021 (281 cases), −3.4% from 2022 (69 cases). Random dates: +1.4% and −0.9%</p>
+    <p class="note">Buyback registrations on HOSE, bought at the close of the first day of the buying window.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../insider-buying-and-buybacks/">Should you follow insider buying and share buybacks?</a></p></div>
+  </li>
   <li id="C-capitulation" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
     <div><h2>Buying the day of panic selling earned no extra return</h2>
     <p class="num">−0.5% against the index after 60 days, 766 events</p>
     <p class="note">414 stocks, 2012 to 2026: a new low, a 4% fall and 2.5 times normal volume, after 0.6% cost.</p>
     <p class="note">Recheck by 31 December 2027. Used in: <a href="../seven-stock-rules-tested/">Do trailing stops work? Seven popular stock rules tested</a></p></div>
+  </li>
+  <li id="C-cash-behind-margin" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Customers&#39; idle cash at listed brokers became small beside what customers had borrowed</h2>
+    <p class="num">Cash worth 78% of loans in quarter 3 of 2021, 17% in quarter 3 of 2026, the lowest of 35 quarters</p>
+    <p class="note">Reports of up to 26 listed brokers added up, 2018 to 2026.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../systemic-risk-vietnam/">How many stocks do you need to diversify? A lesson from 2022 in Vietnam</a></p></div>
   </li>
   <li id="C-ceiling-crash-risk" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
@@ -88,6 +158,13 @@
     <p class="note">HOSE stocks ranked 31 to 150 by traded value, three closes in a row up at least 6.5%, 2013 to 11/2026; 337 events. After costs.</p>
     <p class="note">Recheck by 31 December 2027. Used in: <a href="../backtest-prices-you-cannot-get/">Should you buy stocks after several limit-up days?</a></p></div>
   </li>
+  <li id="C-cheap-screen-zero" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
+    <div><h2>None of the stocks that looked cheap survived a closer look</h2>
+    <p class="num">0 of 31 kept as a strong candidate</p>
+    <p class="note">First reviews of one value screen on 15 December 2026: 9 rejected, 21 put on watch, 1 passed at first and then failed the red team the same day.</p>
+    <p class="note">Recheck by 31 March 2027. Used in: <a href="../how-i-built-my-stock-research-desk/">Using AI agents for stock research: how I built a desk that runs daily</a></p></div>
+  </li>
   <li id="C-clock-original" class="sourced">
     <div class="side"><span class="st">Holds</span><span>External</span></div>
     <div><h2>In the original American study, stocks did best in Recovery and worst in Stagflation</h2>
@@ -100,7 +177,7 @@
     <div><h2>The four clock phases separated good and bad half-years for VNINDEX, even with only the data visible at the time</h2>
     <p class="num">VNINDEX six months later: Recovery +8.7%, Overheat +3.0%, Stagflation −11.1%, Reflation +13.6%; higher in 74%, 56%, 28% and 79% of cases</p>
     <p class="note">VNINDEX month ends, 12/2006 to 11/2026, using the OECD versions published at the time (G7 and five large Asian economies for growth, US inflation). Rules written before the run.</p>
-    <p class="note">Recheck by 31 December 2027. Used in: <a href="../my-investment-clock/">Does the Merrill Lynch investment clock work in Vietnam?</a></p></div>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../factor-investing-vietnam/">Value, quality or momentum: which factor works in Vietnam?</a>, <a href="../my-investment-clock/">Does the Merrill Lynch investment clock work in Vietnam?</a></p></div>
   </li>
   <li id="C-clock-quadrant-failed" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
@@ -116,12 +193,152 @@
     <p class="note">VNINDEX month ends, 12/2006 to 11/2026, using the OECD versions published at the time (G7 and five large Asian economies for growth, US inflation). Rules written before the run. Otherwise in the bank at 5%; 0.25% a switch, 27 switches.</p>
     <p class="note">Recheck by 31 December 2027. Used in: <a href="../my-investment-clock/">Does the Merrill Lynch investment clock work in Vietnam?</a></p></div>
   </li>
+  <li id="C-cme-gap" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Holdout</span></div>
+    <div><h2>Bitcoin fills its weekend futures gap no more often than an imaginary gap</h2>
+    <p class="num">Filled by Monday’s close: 37% against 37% for the imaginary gap, then 24% against 33%</p>
+    <p class="note">Gaps of 1.5% or more over two years: 19 weekends, then 21. The control is a level the same distance away on the other side.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../most-trading-ideas-fail/">Why do most trading strategies fail when you test them?</a></p></div>
+  </li>
+  <li id="C-correlation-years" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>How closely stocks move together changes a lot from year to year</h2>
+    <p class="num">Average correlation between pairs: 0.31 over the years; 0.13 in 2017, 0.41 in 2022</p>
+    <p class="note">Stocks trading at least 10bn VND a day, 2014 to 11/2026; 23 to 149 names a year. Rules written before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../systemic-risk-vietnam/">How many stocks do you need to diversify? A lesson from 2022 in Vietnam</a></p></div>
+  </li>
+  <li id="C-counting-red-flags" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Counting world warning signs gave opposite answers in the two halves of the data</h2>
+    <p class="num">VNINDEX over 6 months with 2 of 8 signs on: −21.8% in 2007 to 2016, +7.6% in 2017 to 2026</p>
+    <p class="note">240 months; oil, US yields, the dollar, chip stocks, emerging markets, Japan, rice and volatility. Exploratory.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../systemic-risk-vietnam/">How many stocks do you need to diversify? A lesson from 2022 in Vietnam</a></p></div>
+  </li>
+  <li id="C-desk-daily-log" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
+    <div><h2>The research desk logged work every day since it started on stocks</h2>
+    <p class="num">632 work sessions in 18 days; 250 of 264 assigned tasks closed</p>
+    <p class="note">The desk&#39;s own work log and task inbox, 6 to 23 December 2026. Counts activity, not quality.</p>
+    <p class="note">Recheck by 31 January 2027. Used in: <a href="../how-i-built-my-stock-research-desk/">Using AI agents for stock research: how I built a desk that runs daily</a></p></div>
+  </li>
+  <li id="C-desk-experiments" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
+    <div><h2>No change of method has passed its experiment yet</h2>
+    <p class="num">29 proposals: 4 running, 1 dropped, 0 adopted</p>
+    <p class="note">The desk&#39;s experiment register, latest status of each entry on 23 December 2026. Bug fixes are separate and are made at once.</p>
+    <p class="note">Recheck by 31 January 2027. Used in: <a href="../how-i-built-my-stock-research-desk/">Using AI agents for stock research: how I built a desk that runs daily</a></p></div>
+  </li>
+  <li id="C-desk-studies" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
+    <div><h2>Most of the desk&#39;s studies are finished, and some are still running</h2>
+    <p class="num">171 studies: 136 finished, 35 running</p>
+    <p class="note">Status field of every study note, counted on 23 December 2026.</p>
+    <p class="note">Recheck by 31 March 2027. Used in: <a href="../how-i-built-my-stock-research-desk/">Using AI agents for stock research: how I built a desk that runs daily</a></p></div>
+  </li>
+  <li id="C-desk-unproven" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
+    <div><h2>None of the desk&#39;s calls has reached its deadline yet</h2>
+    <p class="num">35 open calls, 0 matured</p>
+    <p class="note">The desk&#39;s own calibration review of 20 December 2026. The first calls are due in June 2027.</p>
+    <p class="note">Recheck by 30 June 2027. Used in: <a href="../how-i-built-my-stock-research-desk/">Using AI agents for stock research: how I built a desk that runs daily</a></p></div>
+  </li>
   <li id="C-desk-vault-size" class="measured">
     <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
     <div><h2>My research desk&#39;s vault holds thousands of linked notes</h2>
     <p class="num">3,249 notes, 26,546 links, 847 commits</p>
     <p class="note">Our own count of the desk&#39;s private repository on 23 December 2026, one month after its first commit.</p>
     <p class="note">Recheck by 31 March 2027. Used in: <a href="../build-your-agent-as-a-folder/">How to build an AI agent with Claude Code: a folder structure to copy</a></p></div>
+  </li>
+  <li id="C-dividend-tax" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>Cash dividends are taxed at 5%, and tax on share dividends waits until the shares are sold</h2>
+    <p class="num">5% of a cash dividend, withheld before payment</p>
+    <p class="note">A broker&#39;s 2026 tax guide, and the text of Decree 253/2026/NĐ-CP on a legal database for share dividends.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../vietnam-market-rules/">Backtesting Vietnamese stocks: T+2, price limits, taxes and fees in code</a></p></div>
+  </li>
+  <li id="C-earnings-not-lead" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Faster profit growth across the market showed no clear link with the next six months</h2>
+    <p class="num">Correlation with the next six months −0.05 (t −0.2)</p>
+    <p class="note">Combined profits of 92 listed companies, monthly, 2020 to 2026; 71 overlapping months, about 11 independent.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../factor-investing-vietnam/">Value, quality or momentum: which factor works in Vietnam?</a>, <a href="../my-top-down-system/">Top-down investing: six questions to ask before picking a stock</a></p></div>
+  </li>
+  <li id="C-ema-two-wins" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Holdout</span></div>
+    <div><h2>Taking an EMA cross only after two winning crosses did not help on VN30F1M</h2>
+    <p class="num">Win rate after two wins against every cross: 42% against 38% in 2018 to 2022, then 21% against 35% in 2023 to 2026</p>
+    <p class="note">EMA 20 and 50 on 5-minute bars, target twice the stop: 1,765 crosses, of which 109 followed two wins (66, then 43). A random walk wins 33% at that ratio.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../vn30f1m-signals-tested/">Do gaps always fill? Four familiar signals tested on VN30F1M</a></p></div>
+  </li>
+  <li id="C-factor-one-rule" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>No single factor cleared the bar on Vietnamese stocks, and a low price to book came closest</h2>
+    <p class="num">Gap to the average stock a year, first run and second run: low P/B +4.4 and +9.4 points; ROE and P/B together +2.1 and +4.9; low P/E +0.8 and +6.0; momentum +0.3 and −6.0; high ROE −4.0 and −3.1; low volatility −6.5 and −2.0. Largest t: 1.7</p>
+    <p class="note">Month ends 8/2020 to 8/2026, 51 to 94 liquid listed names, best fifth against the average of all, equal weight, held 63 sessions; second run 12/2021 to 4/2026, held 126 sessions, with stricter report delays. No costs. Rules written before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../factor-investing-vietnam/">Value, quality or momentum: which factor works in Vietnam?</a></p></div>
+  </li>
+  <li id="C-factor-turnover" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>A momentum basket renews about twice as many names as a cheap one</h2>
+    <p class="num">43% of names replaced each 63 sessions for momentum, 22% for low P/B, 19% for high ROE</p>
+    <p class="note">Month ends 8/2020 to 8/2026, 51 to 94 liquid listed names, best fifth against the average of all, equal weight, held 63 sessions.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../factor-investing-vietnam/">Value, quality or momentum: which factor works in Vietnam?</a></p></div>
+  </li>
+  <li id="C-factor-years" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Low price to book, momentum and low volatility each led in three years and lagged in three</h2>
+    <p class="num">Gap to the average stock by year bought, 2021 to 2026: low P/B +4, −4, +18, −4, +7, −3; high ROE −5, −15, 0, +16, −12, −8; momentum +8, −15, −7, +5, −9, +15; low volatility −24, +13, −25, +6, −2, +16 points a year</p>
+    <p class="note">Month ends 8/2020 to 8/2026, 51 to 94 liquid listed names, best fifth against the average of all, equal weight, held 63 sessions. No costs. 2026 covers months to 8/2026.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../factor-investing-vietnam/">Value, quality or momentum: which factor works in Vietnam?</a></p></div>
+  </li>
+  <li id="C-folk-days" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>None of twelve cultural occasions moved VNINDEX in a way that held up</h2>
+    <p class="num">0 of 12 passed; the largest t was 1.75 in size</p>
+    <p class="note">VNINDEX, 2005 to 2026. Eleven occasions by the session before the day, one by the whole seventh lunar month. Rules written first.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../ghost-month-stocks/">Does ghost month affect the stock market?</a></p></div>
+  </li>
+  <li id="C-foreign-room" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>Foreigners can&#39;t buy once a stock&#39;s foreign limit is full; for most banks that limit is 30%</h2>
+    <p class="num">30% of charter capital at a commercial bank; up to 49% at banks that took over failed ones</p>
+    <p class="note">The banking authority&#39;s journal quoting Decree 69/2025/NĐ-CP; a broker&#39;s summary of trading rules, September 2026.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../vietnam-market-rules/">Backtesting Vietnamese stocks: T+2, price limits, taxes and fees in code</a></p></div>
+  </li>
+  <li id="C-foreign-selling-no-signal" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Heavy foreign selling was not followed by better years for VNINDEX</h2>
+    <p class="num">Next 12 months after the heaviest selling: +10.0%; after ordinary months: +16.7%; after the heaviest buying: +2.2%</p>
+    <p class="note">6-month net flows over 261 stocks, 151 months, 2013 to 2026, split into fifths.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../systemic-risk-vietnam/">How many stocks do you need to diversify? A lesson from 2022 in Vietnam</a></p></div>
+  </li>
+  <li id="C-forum-after-buzz" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>After a jump in forum posts, the next week showed nothing clear and the next month depended on the period</h2>
+    <p class="num">Against random stocks: next 5 sessions +0.2% and +0.3%; next 20 sessions +0.1% in 2021 to 2023 and +1.4% in 2024 to 2026 (t 2.3)</p>
+    <p class="note">1,387 jumps in posts about one stock, before costs.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../forum-buzz-stocks/">Should you buy the stocks everyone on a forum is talking about?</a></p></div>
+  </li>
+  <li id="C-forum-follows-price" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Forum attention jumped in the same week the price had already risen</h2>
+    <p class="num">In the week posts jumped, the stock beat random stocks by 3.0% in 2021 to 2023 and 3.2% in 2024 to 2026</p>
+    <p class="note">1.18 million posts about 854 stocks on one large forum, 11/2020 to 2026; 1,387 jumps.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../forum-buzz-stocks/">Should you buy the stocks everyone on a forum is talking about?</a></p></div>
+  </li>
+  <li id="C-forward-slow" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>A forward record is slow to show that an edge is gone</h2>
+    <p class="num">A stop line catches a dead edge 14% of the time by 20 trades, 36% by 120, 52% by 250 and 70% by 500</p>
+    <p class="note">20,000 simulated strategies. The backtest edge is 0.15 standard deviations per trade (t about 3 over 400 trades) and then disappears. The stop line is the drawdown that a live edge exceeds 5% of the time.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../validate-a-trading-strategy/">How to validate a trading strategy, from idea to forward test</a></p></div>
+  </li>
+  <li id="C-forward-too-early" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
+    <div><h2>The first weekly reviews of our paper records could not decide anything</h2>
+    <p class="num">Every candidate on hold in both reviews in late 2026; none had more than 3 forward trades</p>
+    <p class="note">Our weekly scorecard of paper records, graded against limits written beforehand.</p>
+    <p class="note">Recheck by 31 March 2027. Used in: <a href="../validate-a-trading-strategy/">How to validate a trading strategy, from idea to forward test</a></p></div>
   </li>
   <li id="C-fund-survivorship" class="sourced">
     <div class="side"><span class="st">Holds</span><span>External</span></div>
@@ -130,6 +347,13 @@
     <p class="note">Carhart, Carpenter, Lynch and Musto, Mutual Fund Survivorship, 2002; full text.</p>
     <p class="note">Recheck by 31 December 2028. Used in: <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a></p></div>
   </li>
+  <li id="C-ghost-month" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>VNINDEX did slightly better, not worse, in the seventh lunar month</h2>
+    <p class="num">+0.07% a day above other days (t 1.0). Rose in 13 of 22 years; typical year +0.6%, against +0.4% for other lunar months</p>
+    <p class="note">VNINDEX, 2005 to 2026, leap months left out.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../ghost-month-stocks/">Does ghost month affect the stock market?</a></p></div>
+  </li>
   <li id="C-good-shaken" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
     <div><h2>Nearly half of the purchases that did well had first fallen 7%</h2>
@@ -137,19 +361,54 @@
     <p class="note">9,375 twelve-month holdings of liquid HOSE stocks, 2013 to 2024. Rules written before the run.</p>
     <p class="note">Recheck by 31 December 2027. Used in: <a href="../seven-percent-stop/">What stop-loss percentage works best? 7% vs 20%, with a calculator</a></p></div>
   </li>
+  <li id="C-gotobi-faded" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Holdout</span></div>
+    <div><h2>The Tokyo payment-day drift in USD/JPY faded after our discovery period</h2>
+    <p class="num">+2.11 bp over control (t 2.30) in 2003–2016; +0.61 bp (t 0.75) in 2017–2026</p>
+    <p class="note">Hourly prices, 1.5 bp round-trip cost, plan sealed before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../most-trading-ideas-fail/">Why do most trading strategies fail when you test them?</a></p></div>
+  </li>
   <li id="C-hindsight-selection" class="measured">
     <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
     <div><h2>Choosing events with later information created an effect that did not exist</h2>
     <p class="num">+1.496 ATR with hindsight; −0.025 ATR (p 0.567) without it</p>
     <p class="note">The same price-level events, scored from two different starting points.</p>
-    <p class="note">Recheck by 31 December 2027. Used in: <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a></p></div>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../most-trading-ideas-fail/">Why do most trading strategies fail when you test them?</a>, <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a></p></div>
+  </li>
+  <li id="C-hnx-to-hose" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>From 28 December 2026 all shares listed in Hanoi trade on the Ho Chi Minh City exchange under its 7% limit</h2>
+    <p class="num">299 stocks; daily limit from 10% to 7%; no trading on 24 and 25/12</p>
+    <p class="note">Press reports of the exchange&#39;s notice and two brokers&#39; client notices, December 2026, read before the move took place.</p>
+    <p class="note">Recheck by 29 December 2026. Used in: <a href="../vietnam-market-rules/">Backtesting Vietnamese stocks: T+2, price limits, taxes and fees in code</a></p></div>
   </li>
   <li id="C-hose-limit-7" class="sourced">
     <div class="side"><span class="st">Holds</span><span>External</span></div>
     <div><h2>A stock on the Ho Chi Minh City exchange can move at most 7% in an ordinary session</h2>
     <p class="num">Plus or minus 7% of the reference price</p>
     <p class="note">Press report of 12 November 2026 citing Decision 22/QĐ-HĐTV of 16 March 2026.</p>
-    <p class="note">Recheck by 31 December 2027. Used in: <a href="../backtest-prices-you-cannot-get/">Should you buy stocks after several limit-up days?</a>, <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a>, <a href="../seven-percent-stop/">What stop-loss percentage works best? 7% vs 20%, with a calculator</a></p></div>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../backtest-prices-you-cannot-get/">Should you buy stocks after several limit-up days?</a>, <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a>, <a href="../seven-percent-stop/">What stop-loss percentage works best? 7% vs 20%, with a calculator</a>, <a href="../vietnam-market-rules/">Backtesting Vietnamese stocks: T+2, price limits, taxes and fees in code</a></p></div>
+  </li>
+  <li id="C-hose-sessions" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>The Ho Chi Minh City exchange sets its open and its close by auction, and orders can&#39;t be cancelled during either</h2>
+    <p class="num">Opening auction 9:00 to 9:15; continuous to 11:30 and 13:00 to 14:30; closing auction 14:30 to 14:45</p>
+    <p class="note">A broker&#39;s published summary of the trading rules, September 2026.</p>
+    <p class="note">Recheck by 30 June 2027. Used in: <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a>, <a href="../vietnam-market-rules/">Backtesting Vietnamese stocks: T+2, price limits, taxes and fees in code</a></p></div>
+  </li>
+  <li id="C-insider-buy-notices" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Stocks didn&#39;t beat VNINDEX after insiders registered to buy</h2>
+    <p class="num">Over the next 20 sessions, before costs: −0.2% in 2016 to 2021 and −0.2% in 2022 to 2026; 1,675 notices</p>
+    <p class="note">Open-market purchase notices by insiders and related people, published before the buying window; staff shares and rights issues left out.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../insider-buying-and-buybacks/">Should you follow insider buying and share buybacks?</a></p></div>
+  </li>
+  <li id="C-jt-momentum" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>In the United States, buying past winners and selling past losers paid over 3 to 12 months</h2>
+    <p class="num">Significant positive returns over three- to twelve-month holding periods</p>
+    <p class="note">Jegadeesh and Titman, Journal of Finance, 1993; abstract.</p>
+    <p class="note">Recheck by 31 December 2029. Used in: <a href="../rolling-momentum-vietnam/">Does momentum investing work in Vietnam? Tested since 2013</a></p></div>
   </li>
   <li id="C-last-cycle-winners" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
@@ -163,7 +422,14 @@
     <div><h2>Joining a sector once its boom was obvious left little gain and a large fall</h2>
     <p class="num">Median +7% left before the peak, then −18.5% within 12 months, 39 booms</p>
     <p class="note">18 sectors, 2014 to 2026. A boom means beating the index by 30% in six months.</p>
-    <p class="note">Recheck by 31 December 2027. Used in: <a href="../seven-stock-rules-tested/">Do trailing stops work? Seven popular stock rules tested</a></p></div>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../factor-investing-vietnam/">Value, quality or momentum: which factor works in Vietnam?</a>, <a href="../seven-stock-rules-tested/">Do trailing stops work? Seven popular stock rules tested</a></p></div>
+  </li>
+  <li id="C-leaders-own-buys" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Purchases registered by top managers themselves were no better</h2>
+    <p class="num">Against VNINDEX over 20 sessions, before costs: +0.5% in 2016 to 2021 (218 notices), −1.5% in 2022 to 2026 (273 notices, t −2.2)</p>
+    <p class="note">Notices by chairs, chief executives and board members buying for themselves.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../insider-buying-and-buybacks/">Should you follow insider buying and share buybacks?</a></p></div>
   </li>
   <li id="C-lessons-waiting" class="measured">
     <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
@@ -179,12 +445,117 @@
     <p class="note">The same 9,375 twelve-month holdings.</p>
     <p class="note">Recheck by 31 December 2027. Used in: <a href="../seven-stock-rules-tested/">Do trailing stops work? Seven popular stock rules tested</a></p></div>
   </li>
+  <li id="C-ma-length-does-not-carry-over" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>The average length that paid most before 2013 did not pay most after</h2>
+    <p class="num">29 lengths from 20 to 300 days: best return 30 days before 2013 (31.1%), 140 days after (10.1%); rank correlation between the two periods −0.62</p>
+    <p class="note">VNINDEX closes, August 2002 to December 2026; simple moving average, traded at the next close, 0.25% a switch, cash earns 5%. Run after the main results were seen.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../moving-average-vs-indicators/">Which trading indicator works best? MA200, MACD, RSI and seven more compared</a></p></div>
+  </li>
+  <li id="C-ma200-false-alarms" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Most exits of the 200-day average were false alarms, and one paid for the rest</h2>
+    <p class="num">44 exits since 2013, 29 of them bought back within two weeks; only one bought back 5% lower or more: out at 1,385 in 4/2022, back at 1,091 in 6/2023</p>
+    <p class="note">VNINDEX closes, June 2002 to December 2026; traded at the next close, 0.25% a switch, cash earns 5%, textbook settings. Rules written before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../moving-average-vs-indicators/">Which trading indicator works best? MA200, MACD, RSI and seven more compared</a></p></div>
+  </li>
+  <li id="C-ma200-month-end" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Checking the 200-day average only at month end cut the exits by almost three quarters</h2>
+    <p class="num">12 exits against 44 since 2013; 8.9% a year against 9.6%; worst fall −27% against −29%</p>
+    <p class="note">VNINDEX closes, June 2002 to December 2026; traded at the next close, 0.25% a switch, cash earns 5%, textbook settings. Rules written before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../moving-average-vs-indicators/">Which trading indicator works best? MA200, MACD, RSI and seven more compared</a></p></div>
+  </li>
+  <li id="C-ma200-since-2013" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Since 2013 the 200-day average earned a little less than holding, with a much smaller worst fall</h2>
+    <p class="num">9.6% a year against 10.7%; worst fall −29% against −45%</p>
+    <p class="note">VNINDEX closes, June 2002 to December 2026; traded at the next close, 0.25% a switch, cash earns 5%, textbook settings. Rules written before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../factor-investing-vietnam/">Value, quality or momentum: which factor works in Vietnam?</a>, <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a>, <a href="../moving-average-vs-indicators/">Which trading indicator works best? MA200, MACD, RSI and seven more compared</a></p></div>
+  </li>
+  <li id="C-margin-funding" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>Brokers borrow at about 7% and lend to margin buyers at about 11.5%</h2>
+    <p class="num">Q3/2026, ten large brokers: average lending yield 11.5%, borrowing cost 7%; margin loans about 99% of the industry&#39;s equity</p>
+    <p class="note">A broker&#39;s sector report as covered by the press, and FiinTrade figures reported by VnEconomy.</p>
+    <p class="note">Recheck by 30 June 2027. Used in: <a href="../vietnam-market-rules/">Backtesting Vietnamese stocks: T+2, price limits, taxes and fees in code</a></p></div>
+  </li>
+  <li id="C-margin-one-cycle" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>High broker leverage came before weaker half-years, but the evidence is one cycle</h2>
+    <p class="num">VNINDEX over the next 6 months: +0.6% with leverage in the top third of its past, +13.0% otherwise (t −2.1)</p>
+    <p class="note">Margin loans of 11 listed brokers over their equity, using only published reports, 2018 to 2026; 77 overlapping months.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../systemic-risk-vietnam/">How many stocks do you need to diversify? A lesson from 2022 in Vietnam</a></p></div>
+  </li>
+  <li id="C-margin-rate" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>The usual margin rate at Vietnam&#39;s ten largest brokers was about 13.5% a year in November 2026</h2>
+    <p class="num">10.4% to 14% a year; 6 of 10 brokers at 13.5%</p>
+    <p class="note">A comparison site&#39;s survey of the brokers&#39; own pages, read on 21 and 23 November 2026.</p>
+    <p class="note">Recheck by 30 June 2027. Used in: <a href="../vietnam-market-rules/">Backtesting Vietnamese stocks: T+2, price limits, taxes and fees in code</a></p></div>
+  </li>
+  <li id="C-margin-rules" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>Margin buyers must put up at least half, and brokers may not let the ratio fall under 30%</h2>
+    <p class="num">Initial margin at least 50%; maintenance at least 30%; a broker&#39;s total margin lending at most 200% of its equity</p>
+    <p class="note">Text of Decision 87/QĐ-UBCK (2017), in a copy published by a broker.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../systemic-risk-vietnam/">How many stocks do you need to diversify? A lesson from 2022 in Vietnam</a>, <a href="../vietnam-market-rules/">Backtesting Vietnamese stocks: T+2, price limits, taxes and fees in code</a></p></div>
+  </li>
+  <li id="C-market-explains-risk" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Adding factors did not forecast portfolio risk better than the market alone</h2>
+    <p class="num">Forecast error score −7.103 with factors, −7.105 with the market only (lower is better)</p>
+    <p class="note">Random five-stock baskets, out of sample, from 2020. Factors: size, value, momentum, foreign room and sectors.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../factor-investing-vietnam/">Value, quality or momentum: which factor works in Vietnam?</a></p></div>
+  </li>
+  <li id="C-momentum-2022" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>The strongest stocks at the end of 2021 fell harder than the rest in the next six months</h2>
+    <p class="num">−46% against −32% for all liquid stocks and −21% for VNINDEX. The basket of a year earlier: +48% against +32% and +26%</p>
+    <p class="note">Two of the 162 baskets, before costs.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../rolling-momentum-vietnam/">Does momentum investing work in Vietnam? Tested since 2013</a></p></div>
+  </li>
+  <li id="C-momentum-half" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Half of the strongest-stock baskets beat the market of liquid stocks and half did not</h2>
+    <p class="num">81 of 162 monthly baskets did better over their six months</p>
+    <p class="note">HOSE stocks trading at least 5bn VND a day, January 2013 to November 2026; strongest fifth by 6-month return, held 6 months, a sixth renewed each month; 0.4% cost. Rules written before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../rolling-momentum-vietnam/">Does momentum investing work in Vietnam? Tested since 2013</a></p></div>
+  </li>
+  <li id="C-momentum-no-edge" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Buying Vietnam&#39;s strongest stocks did not beat buying every liquid stock</h2>
+    <p class="num">6.1% a year against 7.2% for all liquid stocks (t −0.2) and 10.5% for VNINDEX; worst fall −56%, −48% and −43%</p>
+    <p class="note">HOSE stocks trading at least 5bn VND a day, January 2013 to November 2026; strongest fifth by 6-month return, held 6 months, a sixth renewed each month; 0.4% cost. Rules written before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../factor-investing-vietnam/">Value, quality or momentum: which factor works in Vietnam?</a>, <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a>, <a href="../rolling-momentum-vietnam/">Does momentum investing work in Vietnam? Tested since 2013</a></p></div>
+  </li>
   <li id="C-momentum-overlap" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
     <div><h2>Overlapping the purchases removed the luck of the starting month, not the risk</h2>
     <p class="num">One basket renewed every six months earned from 2.8% to 10.1% a year depending only on the starting month; overlapped, 5.5%</p>
     <p class="note">HOSE stocks trading at least 5bn VND a day, January 2013 to November 2026; strongest fifth by 6-month return, held 6 months, a sixth renewed each month; 0.4% cost. Rules written before the run. Same 162 months.</p>
-    <p class="note">Recheck by 31 December 2027. Used in: <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a></p></div>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a>, <a href="../rolling-momentum-vietnam/">Does momentum investing work in Vietnam? Tested since 2013</a></p></div>
+  </li>
+  <li id="C-momentum-trend" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Waiting for the index to be above its 200-day average did not rescue the strategy</h2>
+    <p class="num">In months that began above the average: 0.9% a month against 0.9% for all liquid stocks (t 0.3)</p>
+    <p class="note">HOSE stocks trading at least 5bn VND a day, January 2013 to November 2026; strongest fifth by 6-month return, held 6 months, a sixth renewed each month; 0.4% cost. Rules written before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../factor-investing-vietnam/">Value, quality or momentum: which factor works in Vietnam?</a>, <a href="../rolling-momentum-vietnam/">Does momentum investing work in Vietnam? Tested since 2013</a></p></div>
+  </li>
+  <li id="C-monthend-fix-faded" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Holdout</span></div>
+    <div><h2>The month-end hedging flow in EUR/USD stopped paying after 2014</h2>
+    <p class="num">+6.9 bp per trade in 2003–2014; −0.4 bp in 2015–2026</p>
+    <p class="note">120 and 142 month-ends, after a 1.2 bp round-trip cost.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../most-trading-ideas-fail/">Why do most trading strategies fail when you test them?</a></p></div>
+  </li>
+  <li id="C-no-short-no-t0" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>As of December 2026 Vietnam&#39;s share market has no short selling and no same-day selling</h2>
+    <p class="num">Not allowed for shares; the finance ministry&#39;s plan covers 2026 to 2028</p>
+    <p class="note">CafeF on the finance ministry&#39;s plan, November 2025; the depository chairman&#39;s remarks reported in December 2026.</p>
+    <p class="note">Recheck by 30 June 2027. Used in: <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a>, <a href="../vietnam-market-rules/">Backtesting Vietnamese stocks: T+2, price limits, taxes and fees in code</a></p></div>
   </li>
   <li id="C-noise-best-of-many" class="measured">
     <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
@@ -200,6 +571,13 @@
     <p class="note">Simulation on random daily returns, 252 days a year, 500 repeats, fixed seed. Plan written before the run; the script is in the post&#39;s download.</p>
     <p class="note">Recheck by 31 December 2028. Used in: <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a></p></div>
   </li>
+  <li id="C-noise-passed-gate" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
+    <div><h2>Two of three pass rules approved pure random noise</h2>
+    <p class="num">2 of 3 rules passed on 200,000 random draws</p>
+    <p class="note">We ran our own acceptance rules on data with no pattern in it.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../most-trading-ideas-fail/">Why do most trading strategies fail when you test them?</a></p></div>
+  </li>
   <li id="C-noise-reused-holdout" class="measured">
     <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
     <div><h2>Choosing among finalists on the holdout year makes noise pass the holdout</h2>
@@ -214,12 +592,40 @@
     <p class="note">Simulation of a strategy with a true Sharpe ratio of 1 and 15% volatility; 5,000 repeats, daily rebalancing, no costs, no financing. Twice Kelly here is about 13 times leverage.</p>
     <p class="note">Recheck by 31 December 2028. Used in: <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a></p></div>
   </li>
+  <li id="C-press-vs-notes" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
+    <div><h2>Adding up bond sales from the news gave a fraction of a company&#39;s real bond debt</h2>
+    <p class="num">about 9% of debt when adding up news reports, 48% in the statement notes</p>
+    <p class="note">One large listed company, its third-quarter 2026 statements, checked on 17 December 2026.</p>
+    <p class="note">Recheck by 31 March 2027. Used in: <a href="../counting-company-bond-debt/">How to find a company&#39;s bond debt in its financial statements</a>, <a href="../how-i-built-my-stock-research-desk/">Using AI agents for stock research: how I built a desk that runs daily</a></p></div>
+  </li>
   <li id="C-profit-jumps" class="measured">
     <div class="side"><span class="st">Holds</span><span>Holdout</span></div>
     <div><h2>Buying the biggest reported profit jumps trailed the market</h2>
     <p class="num">−3.34% per 60-session hold in the first period; −1.91% (t −1.19) in the second</p>
     <p class="note">Top 20 stocks by yearly profit growth each quarter, results for 2020 to 2022, then 2023 onwards, after 0.9% cost.</p>
-    <p class="note">Recheck by 31 December 2027. Used in: <a href="../seven-stock-rules-tested/">Do trailing stops work? Seven popular stock rules tested</a></p></div>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../insider-buying-and-buybacks/">Should you follow insider buying and share buybacks?</a>, <a href="../seven-stock-rules-tested/">Do trailing stops work? Seven popular stock rules tested</a></p></div>
+  </li>
+  <li id="C-program-luck" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
+    <div><h2>The ideas still standing are not many more than luck alone could leave</h2>
+    <p class="num">15 of 196 decided studies passed or became candidates; a 5% luck rate alone would leave about 10</p>
+    <p class="note">Our study registry, counted on 24 December 2026: 181 rejected, 9 candidates, 6 passed. Descriptive, open and abandoned studies are left out.</p>
+    <p class="note">Recheck by 31 March 2027. Used in: <a href="../validate-a-trading-strategy/">How to validate a trading strategy, from idea to forward test</a></p></div>
+  </li>
+  <li id="C-quality-alone-monthly" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Buying high-ROE baskets every month earned less than buying the index every month</h2>
+    <p class="num">5.5% a year against 10.5% for VNINDEX with estimated dividends</p>
+    <p class="note">Monthly purchases, 4/2019 to 11/2026, costs deducted, never sold. Rules written before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../factor-investing-vietnam/">Value, quality or momentum: which factor works in Vietnam?</a></p></div>
+  </li>
+  <li id="C-quality-fair-price" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Good companies at a below-normal valuation did better than the index in a short test, without proof</h2>
+    <p class="num">+6.7% a year over VNINDEX (t 1.2); +2.0% for all liquid stocks. Ahead of the index in 66% of the 126-session windows</p>
+    <p class="note">About 9 stocks at a time from 76 to 94 liquid names, 12/2021 to 4/2026, costs deducted, strict report delays; about 9 independent windows. High ROE, low debt, P/E below its own normal.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../factor-investing-vietnam/">Value, quality or momentum: which factor works in Vietnam?</a></p></div>
   </li>
   <li id="C-quantopian-888" class="sourced">
     <div class="side"><span class="st">Holds</span><span>External</span></div>
@@ -235,12 +641,33 @@
     <p class="note">Mid-sized HOSE stocks, 2013 to 2026, volume 1.5 times normal.</p>
     <p class="note">Recheck by 31 December 2027. Used in: <a href="../seven-stock-rules-tested/">Do trailing stops work? Seven popular stock rules tested</a></p></div>
   </li>
+  <li id="C-red-team-13" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
+    <div><h2>The red team lowered the expected value of nearly every deal</h2>
+    <p class="num">12 of 13 lowered, 1 raised, 1 closed</p>
+    <p class="note">One review of all 13 paper deals in December 2026. The causes were tallied by the desk itself; one deal can have several.</p>
+    <p class="note">Recheck by 31 March 2027. Used in: <a href="../how-i-built-my-stock-research-desk/">Using AI agents for stock research: how I built a desk that runs daily</a></p></div>
+  </li>
   <li id="C-registry-killers" class="measured">
     <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
     <div><h2>No edge even before costs was the most common cause of death</h2>
     <p class="num">100 of 181 rejections; costs killed 40, faded edges 15</p>
     <p class="note">Main cause recorded for each rejected study, counted on 22 December 2026.</p>
-    <p class="note">Recheck by 31 March 2027. Used in: <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a></p></div>
+    <p class="note">Recheck by 31 March 2027. Used in: <a href="../most-trading-ideas-fail/">Why do most trading strategies fail when you test them?</a>, <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a></p></div>
+  </li>
+  <li id="C-registry-verdicts" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
+    <div><h2>Most of our registered trading studies ended in rejection</h2>
+    <p class="num">275 studies: 181 rejected, 6 passed</p>
+    <p class="note">Our own study registry, counted on 22 December 2026. The rest are descriptive, open, candidates or abandoned.</p>
+    <p class="note">Recheck by 31 March 2027. Used in: <a href="../most-trading-ideas-fail/">Why do most trading strategies fail when you test them?</a>, <a href="../why-a-developer-chose-trading/">From developer to trading: three things I wish I had known earlier</a></p></div>
+  </li>
+  <li id="C-rule-changes" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>Vietnam&#39;s trading limits, price steps, lot size and settlement all changed between 2013 and 2022</h2>
+    <p class="num">Daily limits widened 15/1/2013; price steps cut 12/9/2016; HOSE round lot 10 to 100 on 4/1/2021; T+2 from 29/8/2022</p>
+    <p class="note">Press reports from the time of each change.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../vietnam-market-rules/">Backtesting Vietnamese stocks: T+2, price limits, taxes and fees in code</a></p></div>
   </li>
   <li id="C-rulebook-bloat" class="measured">
     <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
@@ -248,6 +675,34 @@
     <p class="num">95 lines to 955</p>
     <p class="note">Line count of the file&#39;s first version (11 July 2026) and its latest (5 December 2026).</p>
     <p class="note">Recheck by 31 March 2027. Used in: <a href="../build-your-agent-as-a-folder/">How to build an AI agent with Claude Code: a folder structure to copy</a></p></div>
+  </li>
+  <li id="C-sale-tax" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>Vietnam taxes every share sale by an individual at 0.1% of the sale value, gain or loss</h2>
+    <p class="num">0.1% of the selling price, each sale</p>
+    <p class="note">Article 54 of Decree 253/2026/NĐ-CP, published on the government&#39;s policy portal.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../vietnam-market-rules/">Backtesting Vietnamese stocks: T+2, price limits, taxes and fees in code</a></p></div>
+  </li>
+  <li id="C-sector-leaders-change" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>The leading sectors of one market cycle did not reliably lead the next</h2>
+    <p class="num">Rank correlation between one cycle and the next: +0.57, −0.02, −0.53, +0.14. Brokers ranked 9 of 10, then 1 of 14, 14 of 15 and 4 of 15</p>
+    <p class="note">Up to 15 sectors, equal weight, five VNINDEX cycles from 3/2013 to 11/2026. Exploratory.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../factor-investing-vietnam/">Value, quality or momentum: which factor works in Vietnam?</a></p></div>
+  </li>
+  <li id="C-sector-small-share" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>The sector explains only a small part of the difference between Vietnamese stocks</h2>
+    <p class="num">6 to 8 points of the spread between stocks beyond chance</p>
+    <p class="note">About 130 liquid stocks in 15 sectors at a time, March 2013 to November 2026, one to twelve months ahead. Exploratory.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../factor-investing-vietnam/">Value, quality or momentum: which factor works in Vietnam?</a>, <a href="../my-top-down-system/">Top-down investing: six questions to ask before picking a stock</a></p></div>
+  </li>
+  <li id="C-sector-strength-fades" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>A strong sector tended to stay ahead for about a quarter, and the effect was gone after a year</h2>
+    <p class="num">Rank link between the past 6 months and the next 3: +0.11 (t 2.8); about 0 at 12 months</p>
+    <p class="note">15 sectors, equal weight, monthly, 3/2013 to 11/2026. Exploratory.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../factor-investing-vietnam/">Value, quality or momentum: which factor works in Vietnam?</a></p></div>
   </li>
   <li id="C-seven-is-two-days" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
@@ -262,6 +717,13 @@
     <p class="num">24 of 24 rejected</p>
     <p class="note">The project&#39;s own lessons file, entry of 16 November 2026.</p>
     <p class="note">Recheck by 31 March 2027. Used in: <a href="../build-your-agent-as-a-folder/">How to build an AI agent with Claude Code: a folder structure to copy</a></p></div>
+  </li>
+  <li id="C-stocks-fall-together" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>On the market&#39;s worst days, almost every stock fell</h2>
+    <p class="num">In 66 sessions when VNINDEX lost at least 3%: 94% of liquid stocks fell and 46% lost at least 6.5% (medians). Ordinary session: 44% fell</p>
+    <p class="note">Stocks trading at least 10bn VND a day, 2014 to 11/2026; 23 to 149 names a year. Rules written before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../systemic-risk-vietnam/">How many stocks do you need to diversify? A lesson from 2022 in Vietnam</a></p></div>
   </li>
   <li id="C-stop-2025" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
@@ -282,7 +744,42 @@
     <div><h2>Shares bought in Vietnam can first be sold on the afternoon of the second session after purchase</h2>
     <p class="num">In the account before 13h on T+2, from 29/8/2022</p>
     <p class="note">Press report of the new settlement rules, 19 August 2022.</p>
-    <p class="note">Recheck by 31 December 2027. Used in: <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a>, <a href="../seven-percent-stop/">What stop-loss percentage works best? 7% vs 20%, with a calculator</a></p></div>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a>, <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a>, <a href="../seven-percent-stop/">What stop-loss percentage works best? 7% vs 20%, with a calculator</a>, <a href="../vietnam-market-rules/">Backtesting Vietnamese stocks: T+2, price limits, taxes and fees in code</a></p></div>
+  </li>
+  <li id="C-tape-hole" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
+    <div><h2>One hole in the data turned a rejected idea into a pass</h2>
+    <p class="num">+48.1 bp per trade with the bad row; +2.5 bp (30 trades, t 0.28) without it</p>
+    <p class="note">An overnight study on VN30 futures. The price file had no sessions for three months of 2023, so one &#39;overnight&#39; return of 14% was really three months long.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../validate-a-trading-strategy/">How to validate a trading strategy, from idea to forward test</a></p></div>
+  </li>
+  <li id="C-ten-stocks-enough" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Beyond about ten stocks, adding more barely reduced the swings or the 2022 fall</h2>
+    <p class="num">Median yearly volatility: 38% with 1 stock, 26% with 5, 23% with 10, 23% with 40. Median worst fall in 2022: −68%, −60%, −58%, −58%. VNINDEX: −40%</p>
+    <p class="note">Stocks trading at least 10bn VND a day, 2014 to 11/2026; 23 to 149 names a year. Rules written before the run. 2,000 random equal-weight baskets for each size, rebalanced daily, no costs.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../systemic-risk-vietnam/">How many stocks do you need to diversify? A lesson from 2022 in Vietnam</a></p></div>
+  </li>
+  <li id="C-tick-lot" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>Price steps on the Ho Chi Minh City exchange depend on the share price, and the round lot is 100 shares</h2>
+    <p class="num">10 dong below 10,000; 50 dong from 10,000 to 49,950; 100 dong from 50,000; round lot 100 shares</p>
+    <p class="note">A broker&#39;s published summary of the trading rules, September 2026.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../vietnam-market-rules/">Backtesting Vietnamese stocks: T+2, price limits, taxes and fees in code</a></p></div>
+  </li>
+  <li id="C-time-series-momentum" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>In 58 futures markets, a return tended to continue for up to a year, then partly reverse</h2>
+    <p class="num">58 instruments; persistence for 1 to 12 months</p>
+    <p class="note">Moskowitz, Ooi and Pedersen, Journal of Financial Economics, 2012; abstract.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a></p></div>
+  </li>
+  <li id="C-topdown-2020-miss" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Our top-down frame scored March 2020 as bad, and the market then rose strongly</h2>
+    <p class="num">VNINDEX +37% in the six months after a negative reading</p>
+    <p class="note">Replay of the frame over past months, 2008 to 2026.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../my-top-down-system/">Top-down investing: six questions to ask before picking a stock</a>, <a href="../systemic-risk-vietnam/">How many stocks do you need to diversify? A lesson from 2022 in Vietnam</a></p></div>
   </li>
   <li id="C-trailing-stops" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
@@ -290,6 +787,13 @@
     <p class="num">2.3 to 2.4 points lower than holding; chance of loss 56–58% against 50%; worst 5% −17% to −28% against −59%</p>
     <p class="note">9,375 twelve-month holdings, 2013 to 2024, stops of 15%, 20% and 25% from the peak, 0.4% cost.</p>
     <p class="note">Recheck by 31 December 2027. Used in: <a href="../seven-stock-rules-tested/">Do trailing stops work? Seven popular stock rules tested</a></p></div>
+  </li>
+  <li id="C-trend-indicators-passed" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>MACD, RSI above 50 and DMI passed the test; the 200-day average narrowly did not</h2>
+    <p class="num">Beat 97%, 96% and 93% of shifted copies since 2013; the 200-day average 84%, against a bar of 90%</p>
+    <p class="note">VNINDEX closes, June 2002 to December 2026; traded at the next close, 0.25% a switch, cash earns 5%, textbook settings. Rules written before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../moving-average-vs-indicators/">Which trading indicator works best? MA200, MACD, RSI and seven more compared</a></p></div>
   </li>
   <li id="C-trend-template" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
@@ -319,12 +823,124 @@
     <p class="note">9,375 twelve-month holdings of liquid HOSE stocks, 2013 to 2024.</p>
     <p class="note">Recheck by 31 December 2027. Used in: <a href="../seven-stock-rules-tested/">Do trailing stops work? Seven popular stock rules tested</a></p></div>
   </li>
+  <li id="C-value-within-sector" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Stocks cheap for their profitability tended to beat their own sector over six months</h2>
+    <p class="num">+4.9% in the first half and +2.3% in the second, per 6 months against the sector, after costs (t 2.3 for the ranking)</p>
+    <p class="note">100 large and mid names, 6/2019 to 11/2026, sectors with at least 6 names, strict report delays. Rules written before the run; one of 8 variants.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../factor-investing-vietnam/">Value, quality or momentum: which factor works in Vietnam?</a></p></div>
+  </li>
+  <li id="C-vn30f-basis" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>The gap between VN30F1M and the VN30 index halves as expiry approaches</h2>
+    <p class="num">Median gap 0.32% with 11 or more sessions left, 0.14% on expiry day; the future was below the index before the closing auction on 60% of days</p>
+    <p class="note">One-minute bars of VN30F1M from a broker&#39;s public chart data, 1,477 sessions with both series, May 2020 to December 2026. A description; no trading rule was tested.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a></p></div>
+  </li>
+  <li id="C-vn30f-clock" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>The last half hour of continuous trading is the busiest and widest part of the VN30F1M day</h2>
+    <p class="num">14:00 to 14:30: 20.4% of volume and a 0.60% range; 10:00 to 10:30: 9.5% and 0.30%</p>
+    <p class="note">One-minute bars of VN30F1M from a broker&#39;s public chart data, 1,945 sessions, August 2018 to December 2026. A description; no trading rule was tested.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a></p></div>
+  </li>
+  <li id="C-vn30f-contract" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>VN30 futures settle in cash against an average of the index over the last half hour</h2>
+    <p class="num">Multiplier 100,000 VND a point; tick 0.1; band 7%; last trading day the third Thursday; opens 8:45</p>
+    <p class="note">MBS&#39;s published summary of the contract rules, May 2025.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a></p></div>
+  </li>
+  <li id="C-vn30f-foreign-futures" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Holdout</span></div>
+    <div><h2>Foreign net buying of VN30 futures says nothing about the next session</h2>
+    <p class="num">Correlation with the next session: −0.02 in 2018 to 2022, +0.04 in 2023 to 2026</p>
+    <p class="note">Daily foreign futures volumes published by the Hanoi exchange, against the move from 14:25 to 14:25 the next session. Following only unusually large days (80, then 55) did not beat ordinary days either.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../vn30f1m-signals-tested/">Do gaps always fill? Four familiar signals tested on VN30F1M</a></p></div>
+  </li>
+  <li id="C-vn30f-gap-made-up" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Small opening gaps on VN30F1M fill about as often as a made-up level is reached</h2>
+    <p class="num">Reached by 14:25: 82.4% against 77.3% in 2018 to 2022; 80.7% against 80.4% in 2023 to 2026</p>
+    <p class="note">One-minute bars of VN30F1M from a broker&#39;s public chart data: 484 and 455 sessions with a gap under 0.3%. The made-up level is the same distance from the open, on the other side. No trade was simulated.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../vn30f1m-signals-tested/">Do gaps always fill? Four familiar signals tested on VN30F1M</a></p></div>
+  </li>
+  <li id="C-vn30f-gap-trade" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Holdout</span></div>
+    <div><h2>Trading toward the fill of small gaps on VN30F1M lost money after costs</h2>
+    <p class="num">−6.1 ticks a trade in 2018 to 2022 and −9.8 in 2023 to 2026; 53% and 48% reached the fill before the stop</p>
+    <p class="note">381 trades in each period, gaps under 0.3%, entry after the first minute, stop one gap beyond the open, costs of 6 to 7 ticks a trade. Rules fixed before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../vn30f1m-signals-tested/">Do gaps always fill? Four familiar signals tested on VN30F1M</a></p></div>
+  </li>
+  <li id="C-vn30f-night-share" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>About a quarter of VN30F1M price variance happens while the market is shut</h2>
+    <p class="num">27.1% of variance overnight, over 1,836 sessions</p>
+    <p class="note">One-minute bars of VN30F1M from a broker&#39;s public chart data, 1,945 sessions, August 2018 to December 2026. A description; no trading rule was tested.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a></p></div>
+  </li>
+  <li id="C-vn30f-roll" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Trading stays in the front contract until expiry day itself</h2>
+    <p class="num">The next month&#39;s share of both contracts&#39; volume: 0.5% with 5 sessions left, 17.6% on expiry day</p>
+    <p class="note">One-minute bars of VN30F1M from a broker&#39;s public chart data, 1,945 sessions, August 2018 to December 2026. A description; no trading rule was tested.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a></p></div>
+  </li>
+  <li id="C-vn30f-us-morning" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Holdout</span></div>
+    <div><h2>The S&amp;P 500 during the Vietnamese morning did not lead the VN30F1M afternoon</h2>
+    <p class="num">Correlation, 9:00 to 13:00 move against the afternoon: 0.13 in the first year, 0.00 in the second</p>
+    <p class="note">486 sessions, November 2024 to December 2026: 238 in the first year, 248 after. The S&amp;P 500 is a CFD price. The afternoon runs from 13:00 to 14:24.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../vn30f1m-signals-tested/">Do gaps always fill? Four familiar signals tested on VN30F1M</a></p></div>
+  </li>
+  <li id="C-vn30f-volatility-memory" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>A wide VN30F1M day is usually followed by another wide day</h2>
+    <p class="num">Median range next day: 0.98% after the calmest fifth of days, 1.75% after the widest fifth; 1.21% overall, and over 2.84% on one day in ten</p>
+    <p class="note">One-minute bars of VN30F1M from a broker&#39;s public chart data, 1,945 sessions, August 2018 to December 2026. A description; no trading rule was tested.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a></p></div>
+  </li>
+  <li id="C-vn30f-volume-oi" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>VN30 futures trade several times their open interest every day</h2>
+    <p class="num">219,121 contracts a day on average in September 2026; 39,543 open at the end of the month</p>
+    <p class="note">Hanoi Stock Exchange, monthly derivatives report, 7 October 2026.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a></p></div>
+  </li>
+  <li id="C-vn30f-who-trades" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>Brokers trading for themselves and foreigners make up a small part of index futures volume</h2>
+    <p class="num">May to September 2026: brokers 0.61% to 1.28% of volume, foreigners 3.51% to 5.77%</p>
+    <p class="note">Monthly figures from the Hanoi Stock Exchange, read on its site and in Stockbiz.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a>, <a href="../vn30f1m-signals-tested/">Do gaps always fill? Four familiar signals tested on VN30F1M</a></p></div>
+  </li>
+  <li id="C-volatility-deep-falls" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Stocks that moved the most were more likely to fall deeply within a year</h2>
+    <p class="num">24% of the most volatile fifth fell at least 40% within 12 months, against 13% of the rest</p>
+    <p class="note">96 larger names, 54 month ends, 2021 to 2026.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../factor-investing-vietnam/">Value, quality or momentum: which factor works in Vietnam?</a></p></div>
+  </li>
+  <li id="C-who-trades" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>Individuals make up roughly three quarters or more of trading in Vietnam</h2>
+    <p class="num">Individuals 75% to 80% of trading by one 2026 estimate; foreigners 12.46% on HOSE in 11/2026</p>
+    <p class="note">A fund manager&#39;s chief executive quoted by the finance ministry&#39;s magazine; HOSE&#39;s monthly figures reported by Báo Đấu thầu.</p>
+    <p class="note">Recheck by 30 June 2027. Used in: <a href="../vietnam-market-rules/">Backtesting Vietnamese stocks: T+2, price limits, taxes and fees in code</a></p></div>
+  </li>
   <li id="C-wide-not-richer" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
     <div><h2>A wider stop did not earn more on average</h2>
     <p class="num">Average 9.4% with a 7% stop, 9.1% with 20% (t −0.3); sold out in 78% of purchases against 53%; worst 5% −13% against −26%</p>
     <p class="note">9,375 twelve-month holdings of liquid HOSE stocks, 2013 to 2024. Rules written before the run. 0.4% cost; cash earns 5%.</p>
     <p class="note">Recheck by 31 December 2027. Used in: <a href="../seven-percent-stop/">What stop-loss percentage works best? 7% vs 20%, with a calculator</a></p></div>
+  </li>
+  <li id="C-world-link" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>VNINDEX has moved more closely with world stocks since 2017</h2>
+    <p class="num">Same-month correlation with the S&amp;P 500: 0.48 in 2007 to 2016, 0.60 in 2017 to 2026; with emerging markets 0.37 and 0.63</p>
+    <p class="note">240 monthly returns, 2007 to 2026.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../systemic-risk-vietnam/">How many stocks do you need to diversify? A lesson from 2022 in Vietnam</a></p></div>
   </li>
 </ol></div>
 </main>

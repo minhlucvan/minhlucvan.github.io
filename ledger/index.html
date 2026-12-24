@@ -46,12 +46,33 @@
 <div class="wrap">
 <dl class="grades"><div><dt>Dữ liệu để riêng</dt><dd>Kiểm tra trên dữ liệu để riêng trước khi chọn quy tắc.</dd></div><div><dt>Backtest</dt><dd>Kiểm tra trên dữ liệu quá khứ, không để riêng phần nào.</dd></div><div><dt>Tự kiểm tra</dt><dd>Phép đếm hoặc kiểm tra chính hệ thống của mình.</dd></div><div><dt>Bên ngoài</dt><dd>Số liệu do bên khác công bố, đã mở và đọc.</dd></div></dl>
 <ol class="ledger">
+  <li id="C-agree-holdout" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Khối ngoại mua cùng chiều ở cổ phiếu và futures trông có ích, rồi hỏng trên dữ liệu mới hơn</h2>
+    <p class="num">Tick mỗi lệnh sau phí, giữ ba phiên: +173 so với +13 trong 2018 đến 2022 (t 2,45), rồi −3 so với +27 trong 2023 đến 2026 (t −0,31)</p>
+    <p class="note">Những ngày dòng tiền ròng của khối ngoại ở cổ phiếu VN30 và ở futures VN30 cùng lớn bất thường và cùng chiều: 31 rồi 17 lệnh. So với những ngày chỉ dòng tiền cổ phiếu lớn. Giao dịch theo chiều dòng tiền. Holdout chỉ dùng một lần.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../quy-trinh-kiem-chung-chien-luoc-giao-dich/">Quy trình kiểm chứng chiến lược giao dịch, từ ý tưởng tới forward test</a></p></div>
+  </li>
+  <li id="C-agree-odds" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
+    <div><h2>Xác suất thành công được ghi là khoảng 4% trước khi chạy phép thử</h2>
+    <p class="num">Xác suất đạt ước tính: khoảng 4%, niêm phong khoảng năm giờ trước khi có kết quả</p>
+    <p class="note">Bản kế hoạch của nghiên cứu về dòng tiền khối ngoại, mã băm SHA-256 và hai mốc commit ngày 9/12/2026.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../quy-trinh-kiem-chung-chien-luoc-giao-dich/">Quy trình kiểm chứng chiến lược giao dịch, từ ý tưởng tới forward test</a></p></div>
+  </li>
+  <li id="C-always-cheap-bug" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
+    <div><h2>Lỗi đếm khiến phần định giá tháng nào cũng báo rẻ</h2>
+    <p class="num">Tháng nào cũng ra &#34;rẻ&#34;</p>
+    <p class="note">Phép xếp hạng định giá tính cả những năm không có dữ liệu. Phát hiện và sửa ngày 8/12/2026, kèm một phép thử để lỗi không quay lại.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../phan-tich-top-down-chung-khoan/">Phân tích top-down trong chứng khoán: sáu câu hỏi trước khi chọn cổ phiếu</a></p></div>
+  </li>
   <li id="C-anomaly-decay" class="sourced">
     <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
     <div><h2>Các tín hiệu cổ phiếu từng được công bố lời ít đi khi ra khỏi mẫu, và ít hơn nữa sau khi công bố</h2>
     <p class="num">Thấp hơn 26% khi ra khỏi mẫu và 58% sau khi công bố, trên 97 tín hiệu</p>
     <p class="note">McLean và Pontiff, Journal of Finance, tháng 2 năm 2016; đọc toàn văn.</p>
-    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a>, <a href="../quy-trinh-kiem-chung-chien-luoc-giao-dich/">Quy trình kiểm chứng chiến lược giao dịch, từ ý tưởng tới forward test</a></p></div>
   </li>
   <li id="C-backtest-45-tries" class="sourced">
     <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
@@ -60,12 +81,61 @@
     <p class="note">Bailey, Borwein, López de Prado và Zhu, Pseudo-Mathematics and Financial Charlatanism, 2014; đọc toàn văn.</p>
     <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a></p></div>
   </li>
+  <li id="C-bank-cycles" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Cổ phiếu ngân hàng giảm khoảng một nửa trong ba chu kỳ, có lần ngay khi lợi nhuận vẫn tăng</h2>
+    <p class="num">Ngân hàng ở mức trung vị, từ đỉnh tới đáy: −52% năm 2011, −47% năm 2018, −53% năm 2022. Lợi nhuận trung vị trong đợt giảm 2022: +29%</p>
+    <p class="note">3 ngân hàng năm 2011, 11 năm 2018, 16 năm 2022; giá đóng cửa đã điều chỉnh.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../da-dang-hoa-bao-nhieu-co-phieu/">Nên mua bao nhiêu mã cổ phiếu là đủ? Đa dạng hóa và đợt giảm 2022</a></p></div>
+  </li>
+  <li id="C-before-the-report" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Giữ cổ phiếu quanh ngày dự kiến ra báo cáo tài chính không lãi thêm</h2>
+    <p class="num">So với cổ phiếu thanh khoản trung bình, chưa trừ phí: +0,16% giai đoạn 2020 đến 2022, −0,10% giai đoạn 2023 đến 2026; 3.837 lần</p>
+    <p class="note">Mua 5 phiên trước ngày dự kiến, bán 5 phiên sau ngày đó.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../lanh-dao-mua-co-phieu-quy-co-nen-mua-theo/">Lãnh đạo đăng ký mua, công ty mua cổ phiếu quỹ: có nên mua theo?</a></p></div>
+  </li>
+  <li id="C-bond-note-required" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>Mẫu báo cáo yêu cầu công ty phát hành trái phiếu ghi rõ thời điểm phát hành, lãi suất và kỳ hạn</h2>
+    <p class="num">thời điểm phát hành, số lượng, lãi suất và kỳ hạn gốc, theo từng nhóm trái phiếu</p>
+    <p class="note">Mẫu thuyết minh B09-DN theo Thông tư 99/2025/TT-BTC, mục Trái phiếu phát hành; đọc trên bản mẫu được đăng lại. Bản tóm tắt thông tư của KPMG cũng nêu trái phiếu đã phát hành trong nhóm thuyết minh bắt buộc.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../cach-xem-no-trai-phieu-doanh-nghiep/">Cách xem nợ trái phiếu của một công ty trong báo cáo tài chính</a></p></div>
+  </li>
+  <li id="C-bottom-fishing-failed" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Cả ba cách bắt đáy theo sách giáo khoa trên VNINDEX đều trượt</h2>
+    <p class="num">Bollinger −4,7% mỗi năm, RSI 30/70 1,5%, stochastic 2,8%, so với 9,2% khi nắm giữ</p>
+    <p class="note">VNINDEX giá đóng cửa, 6/2002 đến 12/2026; khớp ở giá đóng cửa phiên sau, 0,25% mỗi lần đổi, tiền mặt hưởng 5%, thông số sách giáo khoa. Quy tắc viết trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../chi-bao-hieu-qua-nhat-vnindex/">Chỉ báo nào hiệu quả nhất trên VNINDEX? So MA200, MACD, RSI và Bollinger</a></p></div>
+  </li>
+  <li id="C-broker-fees" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>Phí môi giới tối đa 0,45% mỗi lần giao dịch, tự đặt lệnh online ở ba công ty lớn thì từ 0,08% đến 0,15%</h2>
+    <p class="num">Trần 0,45%; MBS 0,08%, VNDIRECT 0,10%, SSI 0,15% với tài khoản tự đặt lệnh online</p>
+    <p class="note">Trang biểu phí của chính ba công ty, đọc ngày 24/12/2026; mức trần theo báo Chính phủ đưa tin Thông tư 102/2021/TT-BTC.</p>
+    <p class="note">Kiểm tra lại trước 30/6/2027. Dùng trong: <a href="../backtest-chung-khoan-viet-nam/">Backtest chứng khoán Việt Nam: đưa T+2, biên độ, thuế và phí vào code</a></p></div>
+  </li>
+  <li id="C-buyback-windows" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Mua khi công ty bắt đầu mua cổ phiếu quỹ có kết quả tốt trước 2022 và kém từ đó</h2>
+    <p class="num">So với VNINDEX sau 20 phiên, chưa trừ phí: +1,7% giai đoạn 2015 đến 2021 (281 lần), −3,4% từ 2022 (69 lần). Ngày ngẫu nhiên: +1,4% và −0,9%</p>
+    <p class="note">Đăng ký mua cổ phiếu quỹ trên HOSE, mua ở giá đóng cửa ngày đầu tiên của đợt mua.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../lanh-dao-mua-co-phieu-quy-co-nen-mua-theo/">Lãnh đạo đăng ký mua, công ty mua cổ phiếu quỹ: có nên mua theo?</a></p></div>
+  </li>
   <li id="C-capitulation" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
     <div><h2>Mua đúng ngày bán tháo không đem lại lợi nhuận vượt trội</h2>
     <p class="num">−0,5% so với chỉ số sau 60 ngày, 766 sự kiện</p>
     <p class="note">414 cổ phiếu, 2012 đến 2026: đáy mới, giảm 4% và khối lượng gấp 2,5 lần bình thường, sau chi phí 0,6%.</p>
     <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../quy-tac-dau-tu-nao-hieu-qua/">Trailing stop, chốt lời từng phần, mua cổ phiếu mạnh: quy tắc nào hiệu quả?</a></p></div>
+  </li>
+  <li id="C-cash-behind-margin" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Tiền mặt nhàn rỗi của khách tại các công ty chứng khoán niêm yết trở nên nhỏ so với phần họ đang vay</h2>
+    <p class="num">Tiền mặt bằng 78% dư nợ ở quý 3 năm 2021, 17% ở quý 3 năm 2026, thấp nhất trong 35 quý</p>
+    <p class="note">Cộng báo cáo của tối đa 26 công ty chứng khoán niêm yết, 2018 đến 2026.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../da-dang-hoa-bao-nhieu-co-phieu/">Nên mua bao nhiêu mã cổ phiếu là đủ? Đa dạng hóa và đợt giảm 2022</a></p></div>
   </li>
   <li id="C-ceiling-crash-risk" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
@@ -88,6 +158,13 @@
     <p class="note">Cổ phiếu HOSE xếp hạng 31 đến 150 theo giá trị giao dịch, ba phiên liền đóng cửa tăng từ 6,5%, 2013 đến 11/2026; 337 lần. Đã trừ phí.</p>
     <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../co-nen-mua-co-phieu-tran/">Cổ phiếu trần nhiều phiên liên tiếp có nên mua không?</a></p></div>
   </li>
+  <li id="C-cheap-screen-zero" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
+    <div><h2>Không cổ phiếu nào trông rẻ đứng vững sau khi được xem kỹ</h2>
+    <p class="num">0 trên 31 được giữ làm ứng viên mạnh</p>
+    <p class="note">Lượt xem đầu tiên của một bộ lọc giá trị ngày 15/12/2026: 9 bị loại, 21 đưa vào theo dõi, 1 qua vòng đầu rồi trượt red team ngay trong ngày.</p>
+    <p class="note">Kiểm tra lại trước 31/3/2027. Dùng trong: <a href="../dung-ai-phan-tich-co-phieu/">Dùng AI phân tích cổ phiếu: cách mình dựng một desk nghiên cứu tự động</a></p></div>
+  </li>
   <li id="C-clock-original" class="sourced">
     <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
     <div><h2>Trong nghiên cứu gốc ở Mỹ, cổ phiếu tốt nhất ở pha Phục hồi và tệ nhất ở pha Đình lạm</h2>
@@ -100,7 +177,7 @@
     <div><h2>Bốn pha của đồng hồ tách được nửa năm tốt và xấu của VNINDEX, kể cả khi chỉ dùng số liệu thấy được lúc đó</h2>
     <p class="num">VNINDEX sáu tháng sau: Phục hồi +8,7%, Quá nóng +3,0%, Đình lạm −11,1%, Tái lạm phát +13,6%; tăng trong 74%, 56%, 28% và 79% số lần</p>
     <p class="note">VNINDEX cuối tháng, 12/2006 đến 11/2026, dùng đúng bản số liệu OECD công bố lúc đó (G7 và năm nền kinh tế lớn châu Á cho tăng trưởng, lạm phát Mỹ). Quy tắc viết trước khi chạy.</p>
-    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../dong-ho-dau-tu-merrill-lynch/">Đồng hồ đầu tư Merrill Lynch có đúng với chứng khoán Việt Nam không?</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../factor-investing-viet-nam/">Chọn cổ phiếu theo P/B thấp, ROE cao hay momentum? So các factor ở Việt Nam</a>, <a href="../dong-ho-dau-tu-merrill-lynch/">Đồng hồ đầu tư Merrill Lynch có đúng với chứng khoán Việt Nam không?</a></p></div>
   </li>
   <li id="C-clock-quadrant-failed" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
@@ -116,12 +193,152 @@
     <p class="note">VNINDEX cuối tháng, 12/2006 đến 11/2026, dùng đúng bản số liệu OECD công bố lúc đó (G7 và năm nền kinh tế lớn châu Á cho tăng trưởng, lạm phát Mỹ). Quy tắc viết trước khi chạy. Lúc khác gửi tiết kiệm 5%; 0,25% mỗi lần đổi, 27 lần đổi.</p>
     <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../dong-ho-dau-tu-merrill-lynch/">Đồng hồ đầu tư Merrill Lynch có đúng với chứng khoán Việt Nam không?</a></p></div>
   </li>
+  <li id="C-cme-gap" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Dữ liệu để riêng</span></div>
+    <div><h2>Bitcoin không lấp gap cuối tuần thường xuyên hơn một gap tưởng tượng</h2>
+    <p class="num">Lấp trước khi đóng cửa thứ Hai: 37% so với 37% của gap tưởng tượng, sau đó 24% so với 33%</p>
+    <p class="note">Các gap từ 1,5% trở lên trong hai năm: 19 cuối tuần, rồi 21. Đối chứng là mức giá cách cùng khoảng ở phía ngược lại.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../vi-sao-chien-luoc-giao-dich-that-bai/">Vì sao phần lớn chiến lược giao dịch thất bại khi đem kiểm chứng?</a></p></div>
+  </li>
+  <li id="C-correlation-years" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Mức độ các cổ phiếu đi cùng nhau thay đổi nhiều theo từng năm</h2>
+    <p class="num">Tương quan trung bình giữa hai mã: 0,31 tính chung các năm; 0,13 năm 2017, 0,41 năm 2022</p>
+    <p class="note">Cổ phiếu giao dịch từ 10 tỷ đồng mỗi ngày, 2014 đến 11/2026; 23 đến 149 mã mỗi năm. Quy tắc viết trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../da-dang-hoa-bao-nhieu-co-phieu/">Nên mua bao nhiêu mã cổ phiếu là đủ? Đa dạng hóa và đợt giảm 2022</a></p></div>
+  </li>
+  <li id="C-counting-red-flags" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Đếm số tín hiệu cảnh báo quốc tế cho kết quả trái ngược ở hai nửa dữ liệu</h2>
+    <p class="num">VNINDEX trong 6 tháng khi 2 trên 8 tín hiệu cùng bật: −21,8% giai đoạn 2007 đến 2016, +7,6% giai đoạn 2017 đến 2026</p>
+    <p class="note">240 tháng; giá dầu, lợi suất Mỹ, đô la, cổ phiếu chip, thị trường mới nổi, Nhật, giá gạo và độ biến động. Mang tính thăm dò.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../da-dang-hoa-bao-nhieu-co-phieu/">Nên mua bao nhiêu mã cổ phiếu là đủ? Đa dạng hóa và đợt giảm 2022</a></p></div>
+  </li>
+  <li id="C-desk-daily-log" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
+    <div><h2>Desk nghiên cứu ghi nhận công việc mỗi ngày kể từ khi chuyển sang cổ phiếu</h2>
+    <p class="num">632 lượt làm việc trong 18 ngày; 250 trên 264 việc được giao đã đóng</p>
+    <p class="note">Nhật ký công việc và hộp việc của chính desk, từ 6 đến 23/12/2026. Đây là số lượng, không phải chất lượng.</p>
+    <p class="note">Kiểm tra lại trước 31/1/2027. Dùng trong: <a href="../dung-ai-phan-tich-co-phieu/">Dùng AI phân tích cổ phiếu: cách mình dựng một desk nghiên cứu tự động</a></p></div>
+  </li>
+  <li id="C-desk-experiments" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
+    <div><h2>Chưa thay đổi phương pháp nào vượt qua thử nghiệm</h2>
+    <p class="num">29 đề xuất: 4 đang chạy, 1 đã bỏ, 0 được áp dụng</p>
+    <p class="note">Sổ thử nghiệm của desk, trạng thái mới nhất ngày 23/12/2026. Sửa lỗi là việc riêng và được làm ngay.</p>
+    <p class="note">Kiểm tra lại trước 31/1/2027. Dùng trong: <a href="../dung-ai-phan-tich-co-phieu/">Dùng AI phân tích cổ phiếu: cách mình dựng một desk nghiên cứu tự động</a></p></div>
+  </li>
+  <li id="C-desk-studies" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
+    <div><h2>Phần lớn nghiên cứu của desk đã xong, một số vẫn đang chạy</h2>
+    <p class="num">171 nghiên cứu: 136 đã xong, 35 đang chạy</p>
+    <p class="note">Trạng thái của từng ghi chú nghiên cứu, đếm ngày 23/12/2026.</p>
+    <p class="note">Kiểm tra lại trước 31/3/2027. Dùng trong: <a href="../dung-ai-phan-tich-co-phieu/">Dùng AI phân tích cổ phiếu: cách mình dựng một desk nghiên cứu tự động</a></p></div>
+  </li>
+  <li id="C-desk-unproven" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
+    <div><h2>Chưa nhận định nào của desk đến hạn chấm điểm</h2>
+    <p class="num">35 nhận định đang mở, 0 đến hạn</p>
+    <p class="note">Đợt tự rà soát độ chuẩn xác suất của desk ngày 20/12/2026. Đợt đầu tiên đến hạn vào tháng 6/2027.</p>
+    <p class="note">Kiểm tra lại trước 30/6/2027. Dùng trong: <a href="../dung-ai-phan-tich-co-phieu/">Dùng AI phân tích cổ phiếu: cách mình dựng một desk nghiên cứu tự động</a></p></div>
+  </li>
   <li id="C-desk-vault-size" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
     <div><h2>Kho tri thức của desk nghiên cứu có hàng nghìn ghi chú liên kết với nhau</h2>
     <p class="num">3.249 ghi chú, 26.546 liên kết, 847 commit</p>
     <p class="note">Tự đếm trong kho mã riêng của desk ngày 23/12/2026, một tháng sau commit đầu tiên.</p>
     <p class="note">Kiểm tra lại trước 31/3/2027. Dùng trong: <a href="../cach-xay-dung-ai-agent-claude-code/">Cách xây dựng AI agent với Claude Code bằng một thư mục</a></p></div>
+  </li>
+  <li id="C-dividend-tax" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>Cổ tức tiền mặt chịu thuế 5%, cổ tức bằng cổ phiếu thì tới lúc bán mới tính thuế</h2>
+    <p class="num">5% cổ tức tiền mặt, trừ trước khi trả</p>
+    <p class="note">Hướng dẫn thuế 2026 của một công ty chứng khoán, và nội dung Nghị định 253/2026/NĐ-CP trên một trang văn bản luật với phần cổ tức cổ phiếu.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../backtest-chung-khoan-viet-nam/">Backtest chứng khoán Việt Nam: đưa T+2, biên độ, thuế và phí vào code</a></p></div>
+  </li>
+  <li id="C-earnings-not-lead" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Lợi nhuận toàn thị trường tăng nhanh lên không cho thấy liên hệ rõ với sáu tháng sau</h2>
+    <p class="num">Tương quan với sáu tháng sau −0,05 (t −0,2)</p>
+    <p class="note">Lợi nhuận gộp của 92 công ty niêm yết, theo tháng, 2020 đến 2026; 71 tháng chồng nhau, khoảng 11 quãng độc lập.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../factor-investing-viet-nam/">Chọn cổ phiếu theo P/B thấp, ROE cao hay momentum? So các factor ở Việt Nam</a>, <a href="../phan-tich-top-down-chung-khoan/">Phân tích top-down trong chứng khoán: sáu câu hỏi trước khi chọn cổ phiếu</a></p></div>
+  </li>
+  <li id="C-ema-two-wins" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Dữ liệu để riêng</span></div>
+    <div><h2>Chỉ vào lệnh EMA sau hai lần cắt thắng liên tiếp không giúp ích trên VN30F1M</h2>
+    <p class="num">Win rate sau hai lần thắng so với mọi lần cắt: 42% so với 38% trong 2018 đến 2022, rồi 21% so với 35% trong 2023 đến 2026</p>
+    <p class="note">EMA 20 và 50 trên khung 5 phút, target gấp đôi stop: 1.765 lần cắt, trong đó 109 lần đi sau hai lần thắng (66, rồi 43). Với tỷ lệ này, giá đi ngẫu nhiên thắng 33%.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../gap-co-luon-duoc-lap-vn30f1m/">Gap có luôn được lấp không? Thử bốn signal quen thuộc trên VN30F1M</a></p></div>
+  </li>
+  <li id="C-factor-one-rule" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Chưa factor đơn lẻ nào vượt ngưỡng trên cổ phiếu Việt Nam, và P/B thấp là gần nhất</h2>
+    <p class="num">Chênh lệch mỗi năm so với mặt bằng chung, lần một và lần hai: P/B thấp +4,4 và +9,4 điểm; ROE cùng P/B +2,1 và +4,9; P/E thấp +0,8 và +6,0; momentum +0,3 và −6,0; ROE cao −4,0 và −3,1; ít biến động −6,5 và −2,0. t lớn nhất: 1,7</p>
+    <p class="note">Cuối tháng 8/2020 đến 8/2026, 51 đến 94 mã thanh khoản, một phần năm đứng đầu so với trung bình của tất cả, chia đều tiền, giữ 63 phiên; lần chạy thứ hai 12/2021 đến 4/2026, giữ 126 phiên, giả định báo cáo ra muộn hơn. Chưa trừ phí. Quy tắc viết trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../factor-investing-viet-nam/">Chọn cổ phiếu theo P/B thấp, ROE cao hay momentum? So các factor ở Việt Nam</a></p></div>
+  </li>
+  <li id="C-factor-turnover" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Giỏ momentum phải thay mã nhiều gần gấp đôi giỏ định giá thấp</h2>
+    <p class="num">43% số mã phải thay sau mỗi 63 phiên với momentum, 22% với P/B thấp, 19% với ROE cao</p>
+    <p class="note">Cuối tháng 8/2020 đến 8/2026, 51 đến 94 mã thanh khoản, một phần năm đứng đầu so với trung bình của tất cả, chia đều tiền, giữ 63 phiên.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../factor-investing-viet-nam/">Chọn cổ phiếu theo P/B thấp, ROE cao hay momentum? So các factor ở Việt Nam</a></p></div>
+  </li>
+  <li id="C-factor-years" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>P/B thấp, momentum và ít biến động đều có ba năm hơn và ba năm kém mặt bằng chung</h2>
+    <p class="num">Chênh lệch so với mặt bằng chung theo năm mua, 2021 đến 2026: P/B thấp +4, −4, +18, −4, +7, −3; ROE cao −5, −15, 0, +16, −12, −8; momentum +8, −15, −7, +5, −9, +15; ít biến động −24, +13, −25, +6, −2, +16 điểm phần trăm mỗi năm</p>
+    <p class="note">Cuối tháng 8/2020 đến 8/2026, 51 đến 94 mã thanh khoản, một phần năm đứng đầu so với trung bình của tất cả, chia đều tiền, giữ 63 phiên. Chưa trừ phí. Năm 2026 tính đến 8/2026.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../factor-investing-viet-nam/">Chọn cổ phiếu theo P/B thấp, ROE cao hay momentum? So các factor ở Việt Nam</a></p></div>
+  </li>
+  <li id="C-folk-days" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Không dịp nào trong 12 dịp văn hóa làm VNINDEX thay đổi một cách đáng tin</h2>
+    <p class="num">0 trên 12 dịp đạt; trị số t lớn nhất là 1,75</p>
+    <p class="note">VNINDEX, 2005 đến 2026. 11 dịp xét phiên liền trước ngày đó, 1 dịp xét cả tháng 7 âm lịch. Quy tắc viết trước.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../thang-co-hon-chung-khoan/">Tháng cô hồn có nên mua cổ phiếu không?</a></p></div>
+  </li>
+  <li id="C-foreign-room" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>Hết room thì lệnh mua của khối ngoại bị từ chối; với phần lớn ngân hàng, trần là 30%</h2>
+    <p class="num">30% vốn điều lệ một ngân hàng thương mại; tới 49% ở ngân hàng nhận chuyển giao bắt buộc</p>
+    <p class="note">Tạp chí của ngành ngân hàng trích Nghị định 69/2025/NĐ-CP; bản tóm tắt quy chế giao dịch của một công ty chứng khoán, tháng 9/2026.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../backtest-chung-khoan-viet-nam/">Backtest chứng khoán Việt Nam: đưa T+2, biên độ, thuế và phí vào code</a></p></div>
+  </li>
+  <li id="C-foreign-selling-no-signal" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Khối ngoại bán mạnh không báo trước một năm tốt hơn của VNINDEX</h2>
+    <p class="num">12 tháng sau khi khối ngoại bán mạnh nhất: +10,0%; sau các tháng bình thường: +16,7%; sau khi mua mạnh nhất: +2,2%</p>
+    <p class="note">Mua bán ròng 6 tháng trên 261 mã, 151 tháng, 2013 đến 2026, chia năm nhóm.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../da-dang-hoa-bao-nhieu-co-phieu/">Nên mua bao nhiêu mã cổ phiếu là đủ? Đa dạng hóa và đợt giảm 2022</a></p></div>
+  </li>
+  <li id="C-forum-after-buzz" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Sau khi diễn đàn nhắc nhiều, tuần kế tiếp không có gì rõ, còn tháng kế tiếp tùy giai đoạn</h2>
+    <p class="num">So với các mã ngẫu nhiên: 5 phiên sau +0,2% và +0,3%; 20 phiên sau +0,1% giai đoạn 2021 đến 2023 và +1,4% giai đoạn 2024 đến 2026 (t 2,3)</p>
+    <p class="note">1.387 lần số bài về một mã tăng vọt, chưa trừ phí.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../co-phieu-nong-tren-dien-dan/">Có nên mua cổ phiếu đang nóng trên diễn đàn?</a></p></div>
+  </li>
+  <li id="C-forum-follows-price" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Diễn đàn nhắc nhiều đến một mã đúng tuần giá đã tăng</h2>
+    <p class="num">Trong tuần số bài tăng vọt, cổ phiếu hơn các mã ngẫu nhiên 3,0% giai đoạn 2021 đến 2023 và 3,2% giai đoạn 2024 đến 2026</p>
+    <p class="note">1,18 triệu bài đăng về 854 mã trên một diễn đàn lớn, 11/2020 đến 2026; 1.387 lần tăng vọt.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../co-phieu-nong-tren-dien-dan/">Có nên mua cổ phiếu đang nóng trên diễn đàn?</a></p></div>
+  </li>
+  <li id="C-forward-slow" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Sổ forward rất lâu mới cho thấy edge đã mất</h2>
+    <p class="num">Ngưỡng dừng phát hiện edge đã mất ở 14% trường hợp sau 20 lệnh, 36% sau 120, 52% sau 250 và 70% sau 500</p>
+    <p class="note">20.000 chiến lược giả lập. Edge trong backtest bằng 0,15 độ lệch chuẩn mỗi lệnh (t khoảng 3 trên 400 lệnh) rồi biến mất. Ngưỡng dừng là mức drawdown mà chiến lược còn edge chỉ vượt qua 5% số lần.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../quy-trinh-kiem-chung-chien-luoc-giao-dich/">Quy trình kiểm chứng chiến lược giao dịch, từ ý tưởng tới forward test</a></p></div>
+  </li>
+  <li id="C-forward-too-early" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
+    <div><h2>Những lần chấm đầu tiên của sổ giao dịch giả lập chưa kết luận được gì</h2>
+    <p class="num">Mọi ứng viên đều chờ tiếp ở cả hai lần chấm cuối năm 2026; chưa cái nào có quá 3 lệnh forward</p>
+    <p class="note">Bảng chấm hàng tuần các sổ giả lập, so với giới hạn đã viết trước.</p>
+    <p class="note">Kiểm tra lại trước 31/3/2027. Dùng trong: <a href="../quy-trinh-kiem-chung-chien-luoc-giao-dich/">Quy trình kiểm chứng chiến lược giao dịch, từ ý tưởng tới forward test</a></p></div>
   </li>
   <li id="C-fund-survivorship" class="sourced">
     <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
@@ -130,6 +347,13 @@
     <p class="note">Carhart, Carpenter, Lynch và Musto, Mutual Fund Survivorship, 2002; đọc toàn văn.</p>
     <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a></p></div>
   </li>
+  <li id="C-ghost-month" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>VNINDEX trong tháng 7 âm lịch nhỉnh hơn một chút, không kém đi</h2>
+    <p class="num">Hơn ngày thường 0,07% mỗi phiên (t 1,0). Tăng trong 13 trên 22 năm; năm ở mức trung vị +0,6%, so với +0,4% của các tháng âm lịch khác</p>
+    <p class="note">VNINDEX, 2005 đến 2026, bỏ tháng nhuận.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../thang-co-hon-chung-khoan/">Tháng cô hồn có nên mua cổ phiếu không?</a></p></div>
+  </li>
   <li id="C-good-shaken" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
     <div><h2>Gần một nửa số lượt mua thắng đậm từng lỗ quá 7% trước đó</h2>
@@ -137,19 +361,54 @@
     <p class="note">9.375 lượt nắm giữ 12 tháng cổ phiếu HOSE thanh khoản, 2013 đến 2024. Quy tắc viết trước khi chạy.</p>
     <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../nen-cat-lo-bao-nhieu-phan-tram/">Nên cắt lỗ bao nhiêu phần trăm: 7% hay 20%?</a></p></div>
   </li>
+  <li id="C-gotobi-faded" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Dữ liệu để riêng</span></div>
+    <div><h2>Hiệu ứng ngày thanh toán Tokyo ở USD/JPY đã phai sau giai đoạn khám phá</h2>
+    <p class="num">+2,11 bp so với đối chứng (t 2,30) giai đoạn 2003–2016; +0,61 bp (t 0,75) giai đoạn 2017–2026</p>
+    <p class="note">Giá theo giờ, chi phí khứ hồi 1,5 bp, kế hoạch được niêm phong trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../vi-sao-chien-luoc-giao-dich-that-bai/">Vì sao phần lớn chiến lược giao dịch thất bại khi đem kiểm chứng?</a></p></div>
+  </li>
   <li id="C-hindsight-selection" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
     <div><h2>Chọn sự kiện bằng thông tin về sau đã tạo ra một hiệu ứng không có thật</h2>
     <p class="num">+1,496 ATR khi có thông tin về sau; −0,025 ATR (p 0,567) khi bỏ đi</p>
     <p class="note">Cùng các sự kiện mức giá, chấm điểm từ hai điểm bắt đầu khác nhau.</p>
-    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../vi-sao-chien-luoc-giao-dich-that-bai/">Vì sao phần lớn chiến lược giao dịch thất bại khi đem kiểm chứng?</a>, <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a></p></div>
+  </li>
+  <li id="C-hnx-to-hose" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>Từ 28/12/2026 toàn bộ cổ phiếu niêm yết trên HNX sang giao dịch ở HOSE, theo biên độ 7%</h2>
+    <p class="num">299 mã; biên độ từ 10% xuống 7%; nghỉ giao dịch hai ngày 24 và 25/12</p>
+    <p class="note">Báo đưa thông báo của sở giao dịch và thông báo khách hàng của hai công ty chứng khoán, tháng 12/2026, đọc trước ngày chuyển.</p>
+    <p class="note">Kiểm tra lại trước 29/12/2026. Dùng trong: <a href="../backtest-chung-khoan-viet-nam/">Backtest chứng khoán Việt Nam: đưa T+2, biên độ, thuế và phí vào code</a></p></div>
   </li>
   <li id="C-hose-limit-7" class="sourced">
     <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
     <div><h2>Cổ phiếu trên HOSE chỉ được lên xuống tối đa 7% trong một phiên thường</h2>
     <p class="num">Cộng trừ 7% so với giá tham chiếu</p>
     <p class="note">Bài báo ngày 12/11/2026 dẫn Quyết định 22/QĐ-HĐTV ngày 16/3/2026.</p>
-    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../co-nen-mua-co-phieu-tran/">Cổ phiếu trần nhiều phiên liên tiếp có nên mua không?</a>, <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a>, <a href="../nen-cat-lo-bao-nhieu-phan-tram/">Nên cắt lỗ bao nhiêu phần trăm: 7% hay 20%?</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../co-nen-mua-co-phieu-tran/">Cổ phiếu trần nhiều phiên liên tiếp có nên mua không?</a>, <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a>, <a href="../nen-cat-lo-bao-nhieu-phan-tram/">Nên cắt lỗ bao nhiêu phần trăm: 7% hay 20%?</a>, <a href="../backtest-chung-khoan-viet-nam/">Backtest chứng khoán Việt Nam: đưa T+2, biên độ, thuế và phí vào code</a></p></div>
+  </li>
+  <li id="C-hose-sessions" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>HOSE khớp lệnh định kỳ lúc mở và đóng cửa, trong hai đợt đó không được hủy hay sửa lệnh</h2>
+    <p class="num">Mở cửa 9:00 đến 9:15; liên tục tới 11:30 và 13:00 đến 14:30; đóng cửa 14:30 đến 14:45</p>
+    <p class="note">Bản tóm tắt quy chế giao dịch do một công ty chứng khoán công bố, tháng 9/2026.</p>
+    <p class="note">Kiểm tra lại trước 30/6/2027. Dùng trong: <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a>, <a href="../backtest-chung-khoan-viet-nam/">Backtest chứng khoán Việt Nam: đưa T+2, biên độ, thuế và phí vào code</a></p></div>
+  </li>
+  <li id="C-insider-buy-notices" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Cổ phiếu không hơn VNINDEX sau khi người nội bộ đăng ký mua</h2>
+    <p class="num">Sau 20 phiên, chưa trừ phí: −0,2% giai đoạn 2016 đến 2021 và −0,2% giai đoạn 2022 đến 2026; 1.675 lần đăng ký</p>
+    <p class="note">Đăng ký mua trên sàn của người nội bộ và người liên quan, công bố trước thời gian mua; không tính cổ phiếu thưởng, phát hành cho nhân viên và quyền mua.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../lanh-dao-mua-co-phieu-quy-co-nen-mua-theo/">Lãnh đạo đăng ký mua, công ty mua cổ phiếu quỹ: có nên mua theo?</a></p></div>
+  </li>
+  <li id="C-jt-momentum" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>Ở Mỹ, mua nhóm từng thắng và bán nhóm từng thua có lời trong 3 đến 12 tháng</h2>
+    <p class="num">Lợi nhuận dương rõ rệt khi giữ từ ba đến mười hai tháng</p>
+    <p class="note">Jegadeesh và Titman, Journal of Finance, 1993; phần tóm tắt.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2029. Dùng trong: <a href="../momentum-chung-khoan-viet-nam/">Mua nhóm cổ phiếu mạnh nhất có lời hơn không? Thử momentum trên HOSE</a></p></div>
   </li>
   <li id="C-last-cycle-winners" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
@@ -163,7 +422,14 @@
     <div><h2>Vào một ngành khi cơn sốt đã rõ chỉ còn ít lãi và một cú rơi lớn</h2>
     <p class="num">Trung vị còn +7% trước đỉnh, rồi −18,5% trong 12 tháng, 39 cơn sốt</p>
     <p class="note">18 ngành, 2014 đến 2026. Cơn sốt nghĩa là vượt chỉ số 30% trong sáu tháng.</p>
-    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../quy-tac-dau-tu-nao-hieu-qua/">Trailing stop, chốt lời từng phần, mua cổ phiếu mạnh: quy tắc nào hiệu quả?</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../factor-investing-viet-nam/">Chọn cổ phiếu theo P/B thấp, ROE cao hay momentum? So các factor ở Việt Nam</a>, <a href="../quy-tac-dau-tu-nao-hieu-qua/">Trailing stop, chốt lời từng phần, mua cổ phiếu mạnh: quy tắc nào hiệu quả?</a></p></div>
+  </li>
+  <li id="C-leaders-own-buys" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Lệnh mua do chính lãnh đạo đăng ký cũng không khá hơn</h2>
+    <p class="num">So với VNINDEX sau 20 phiên, chưa trừ phí: +0,5% giai đoạn 2016 đến 2021 (218 lần), −1,5% giai đoạn 2022 đến 2026 (273 lần, t −2,2)</p>
+    <p class="note">Đăng ký mua cho chính mình của chủ tịch, tổng giám đốc và thành viên hội đồng quản trị.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../lanh-dao-mua-co-phieu-quy-co-nen-mua-theo/">Lãnh đạo đăng ký mua, công ty mua cổ phiếu quỹ: có nên mua theo?</a></p></div>
   </li>
   <li id="C-lessons-waiting" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
@@ -179,12 +445,117 @@
     <p class="note">Cùng 9.375 lượt nắm giữ 12 tháng.</p>
     <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../quy-tac-dau-tu-nao-hieu-qua/">Trailing stop, chốt lời từng phần, mua cổ phiếu mạnh: quy tắc nào hiệu quả?</a></p></div>
   </li>
+  <li id="C-ma-length-does-not-carry-over" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Độ dài trung bình lời nhất trước 2013 không còn lời nhất sau đó</h2>
+    <p class="num">29 độ dài từ 20 đến 300 phiên: trước 2013 lời nhất là 30 phiên (31,1%/năm), từ 2013 là 140 phiên (10,1%/năm); tương quan thứ hạng giữa hai giai đoạn −0,62</p>
+    <p class="note">VNINDEX giá đóng cửa, 8/2002 đến 12/2026; trung bình đơn giản, khớp ở giá đóng cửa phiên sau, 0,25% mỗi lần đổi, tiền mặt hưởng 5%. Chạy sau khi đã biết kết quả chính.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../chi-bao-hieu-qua-nhat-vnindex/">Chỉ báo nào hiệu quả nhất trên VNINDEX? So MA200, MACD, RSI và Bollinger</a></p></div>
+  </li>
+  <li id="C-ma200-false-alarms" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Phần lớn lần bán theo trung bình 200 ngày là báo động giả, và một lần gánh cho tất cả</h2>
+    <p class="num">44 lần bán từ 2013, 29 lần phải mua lại trong hai tuần; chỉ một lần mua lại thấp hơn từ 5%: ra ở 1.385 tháng 4/2022, vào lại ở 1.091 tháng 6/2023</p>
+    <p class="note">VNINDEX giá đóng cửa, 6/2002 đến 12/2026; khớp ở giá đóng cửa phiên sau, 0,25% mỗi lần đổi, tiền mặt hưởng 5%, thông số sách giáo khoa. Quy tắc viết trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../chi-bao-hieu-qua-nhat-vnindex/">Chỉ báo nào hiệu quả nhất trên VNINDEX? So MA200, MACD, RSI và Bollinger</a></p></div>
+  </li>
+  <li id="C-ma200-month-end" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Chỉ xem trung bình 200 ngày vào cuối tháng thì số lần bán giảm gần ba phần tư</h2>
+    <p class="num">12 lần bán so với 44 từ 2013; 8,9% mỗi năm so với 9,6%; mức sụt lớn nhất −27% so với −29%</p>
+    <p class="note">VNINDEX giá đóng cửa, 6/2002 đến 12/2026; khớp ở giá đóng cửa phiên sau, 0,25% mỗi lần đổi, tiền mặt hưởng 5%, thông số sách giáo khoa. Quy tắc viết trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../chi-bao-hieu-qua-nhat-vnindex/">Chỉ báo nào hiệu quả nhất trên VNINDEX? So MA200, MACD, RSI và Bollinger</a></p></div>
+  </li>
+  <li id="C-ma200-since-2013" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Từ 2013, trung bình 200 ngày lời ít hơn nắm giữ một chút nhưng cú sụt lớn nhất nhẹ hơn nhiều</h2>
+    <p class="num">9,6% mỗi năm so với 10,7%; mức sụt lớn nhất −29% so với −45%</p>
+    <p class="note">VNINDEX giá đóng cửa, 6/2002 đến 12/2026; khớp ở giá đóng cửa phiên sau, 0,25% mỗi lần đổi, tiền mặt hưởng 5%, thông số sách giáo khoa. Quy tắc viết trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../factor-investing-viet-nam/">Chọn cổ phiếu theo P/B thấp, ROE cao hay momentum? So các factor ở Việt Nam</a>, <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a>, <a href="../chi-bao-hieu-qua-nhat-vnindex/">Chỉ báo nào hiệu quả nhất trên VNINDEX? So MA200, MACD, RSI và Bollinger</a></p></div>
+  </li>
+  <li id="C-margin-funding" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>Công ty chứng khoán vay vào khoảng 7% rồi cho khách vay margin khoảng 11,5% một năm</h2>
+    <p class="num">Quý 3/2026, mười công ty lớn: lãi cho vay bình quân 11,5%, chi phí vốn vay 7%; dư nợ margin khoảng 99% vốn chủ sở hữu toàn ngành</p>
+    <p class="note">Báo cáo ngành của một công ty chứng khoán do báo đưa lại, và số liệu FiinTrade do VnEconomy đưa.</p>
+    <p class="note">Kiểm tra lại trước 30/6/2027. Dùng trong: <a href="../backtest-chung-khoan-viet-nam/">Backtest chứng khoán Việt Nam: đưa T+2, biên độ, thuế và phí vào code</a></p></div>
+  </li>
+  <li id="C-margin-one-cycle" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Đòn bẩy của công ty chứng khoán ở mức cao thường đi trước nửa năm yếu hơn, nhưng bằng chứng chỉ là một chu kỳ</h2>
+    <p class="num">VNINDEX trong 6 tháng sau: +0,6% khi đòn bẩy thuộc một phần ba cao nhất so với quá khứ, +13,0% khi không (t −2,1)</p>
+    <p class="note">Dư nợ margin của 11 công ty chứng khoán niêm yết chia vốn chủ sở hữu, chỉ dùng báo cáo đã công bố, 2018 đến 2026; 77 tháng chồng nhau.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../da-dang-hoa-bao-nhieu-co-phieu/">Nên mua bao nhiêu mã cổ phiếu là đủ? Đa dạng hóa và đợt giảm 2022</a></p></div>
+  </li>
+  <li id="C-margin-rate" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>Lãi margin phổ biến ở mười công ty chứng khoán lớn nhất khoảng 13,5% một năm vào tháng 11/2026</h2>
+    <p class="num">10,4% đến 14% một năm; 6 trên 10 công ty ở mức 13,5%</p>
+    <p class="note">Khảo sát của một trang so sánh từ trang chính thức của các công ty, đọc ngày 21 và 23/11/2026.</p>
+    <p class="note">Kiểm tra lại trước 30/6/2027. Dùng trong: <a href="../backtest-chung-khoan-viet-nam/">Backtest chứng khoán Việt Nam: đưa T+2, biên độ, thuế và phí vào code</a></p></div>
+  </li>
+  <li id="C-margin-rules" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>Vay margin phải có ít nhất một nửa là tiền mình, và tỷ lệ duy trì không được dưới 30%</h2>
+    <p class="num">Ký quỹ ban đầu tối thiểu 50%; duy trì tối thiểu 30%; tổng cho vay của một công ty tối đa 200% vốn chủ sở hữu</p>
+    <p class="note">Nguyên văn Quyết định 87/QĐ-UBCK (2017), bản do một công ty chứng khoán đăng.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../da-dang-hoa-bao-nhieu-co-phieu/">Nên mua bao nhiêu mã cổ phiếu là đủ? Đa dạng hóa và đợt giảm 2022</a>, <a href="../backtest-chung-khoan-viet-nam/">Backtest chứng khoán Việt Nam: đưa T+2, biên độ, thuế và phí vào code</a></p></div>
+  </li>
+  <li id="C-market-explains-risk" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Thêm các factor không giúp dự báo rủi ro danh mục tốt hơn chỉ dùng thị trường</h2>
+    <p class="num">Điểm sai số dự báo −7,103 khi có factor, −7,105 khi chỉ dùng thị trường (thấp hơn là tốt hơn)</p>
+    <p class="note">Các giỏ năm cổ phiếu chọn ngẫu nhiên, ngoài mẫu, từ 2020. Các factor: quy mô, giá trị, momentum, room ngoại và ngành.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../factor-investing-viet-nam/">Chọn cổ phiếu theo P/B thấp, ROE cao hay momentum? So các factor ở Việt Nam</a></p></div>
+  </li>
+  <li id="C-momentum-2022" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Nhóm mạnh nhất cuối năm 2021 rơi đau hơn phần còn lại trong sáu tháng sau</h2>
+    <p class="num">−46% so với −32% của mọi mã thanh khoản và −21% của VNINDEX. Giỏ trước đó một năm: +48% so với +32% và +26%</p>
+    <p class="note">Hai trong 162 giỏ, chưa trừ phí.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../momentum-chung-khoan-viet-nam/">Mua nhóm cổ phiếu mạnh nhất có lời hơn không? Thử momentum trên HOSE</a></p></div>
+  </li>
+  <li id="C-momentum-half" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Đúng một nửa số giỏ cổ phiếu mạnh nhất hơn mặt bằng chung, một nửa thì không</h2>
+    <p class="num">81 trong 162 giỏ hằng tháng làm tốt hơn trong sáu tháng của nó</p>
+    <p class="note">Cổ phiếu HOSE giao dịch từ 5 tỷ đồng mỗi ngày, 1/2013 đến 11/2026; một phần năm mạnh nhất theo 6 tháng, giữ 6 tháng, mỗi tháng thay một phần sáu; phí 0,4%. Quy tắc viết trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../momentum-chung-khoan-viet-nam/">Mua nhóm cổ phiếu mạnh nhất có lời hơn không? Thử momentum trên HOSE</a></p></div>
+  </li>
+  <li id="C-momentum-no-edge" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Mua nhóm cổ phiếu mạnh nhất không hơn mua đều mọi mã thanh khoản</h2>
+    <p class="num">6,1% mỗi năm so với 7,2% của mọi mã thanh khoản (t −0,2) và 10,5% của VNINDEX; mức sụt lớn nhất −56%, −48% và −43%</p>
+    <p class="note">Cổ phiếu HOSE giao dịch từ 5 tỷ đồng mỗi ngày, 1/2013 đến 11/2026; một phần năm mạnh nhất theo 6 tháng, giữ 6 tháng, mỗi tháng thay một phần sáu; phí 0,4%. Quy tắc viết trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../factor-investing-viet-nam/">Chọn cổ phiếu theo P/B thấp, ROE cao hay momentum? So các factor ở Việt Nam</a>, <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a>, <a href="../momentum-chung-khoan-viet-nam/">Mua nhóm cổ phiếu mạnh nhất có lời hơn không? Thử momentum trên HOSE</a></p></div>
+  </li>
   <li id="C-momentum-overlap" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
     <div><h2>Mua gối đầu bớt được may rủi của tháng bắt đầu, không bớt được rủi ro thị trường</h2>
     <p class="num">Thay cả giỏ mỗi sáu tháng thì lời từ 2,8% đến 10,1% mỗi năm chỉ tùy tháng bắt đầu; gối đầu thì 5,5%</p>
     <p class="note">Cổ phiếu HOSE giao dịch từ 5 tỷ đồng mỗi ngày, 1/2013 đến 11/2026; một phần năm mạnh nhất theo 6 tháng, giữ 6 tháng, mỗi tháng thay một phần sáu; phí 0,4%. Quy tắc viết trước khi chạy. Cùng 162 tháng.</p>
-    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a>, <a href="../momentum-chung-khoan-viet-nam/">Mua nhóm cổ phiếu mạnh nhất có lời hơn không? Thử momentum trên HOSE</a></p></div>
+  </li>
+  <li id="C-momentum-trend" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Chờ VNINDEX nằm trên trung bình 200 ngày cũng không cứu được cách này</h2>
+    <p class="num">Những tháng bắt đầu khi chỉ số nằm trên trung bình: 0,9% mỗi tháng so với 0,9% của mọi mã thanh khoản (t 0,3)</p>
+    <p class="note">Cổ phiếu HOSE giao dịch từ 5 tỷ đồng mỗi ngày, 1/2013 đến 11/2026; một phần năm mạnh nhất theo 6 tháng, giữ 6 tháng, mỗi tháng thay một phần sáu; phí 0,4%. Quy tắc viết trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../factor-investing-viet-nam/">Chọn cổ phiếu theo P/B thấp, ROE cao hay momentum? So các factor ở Việt Nam</a>, <a href="../momentum-chung-khoan-viet-nam/">Mua nhóm cổ phiếu mạnh nhất có lời hơn không? Thử momentum trên HOSE</a></p></div>
+  </li>
+  <li id="C-monthend-fix-faded" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Dữ liệu để riêng</span></div>
+    <div><h2>Dòng tiền phòng hộ cuối tháng ở EUR/USD ngừng sinh lời sau 2014</h2>
+    <p class="num">+6,9 bp mỗi lệnh giai đoạn 2003–2014; −0,4 bp giai đoạn 2015–2026</p>
+    <p class="note">120 và 142 lần cuối tháng, sau chi phí khứ hồi 1,2 bp.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../vi-sao-chien-luoc-giao-dich-that-bai/">Vì sao phần lớn chiến lược giao dịch thất bại khi đem kiểm chứng?</a></p></div>
+  </li>
+  <li id="C-no-short-no-t0" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>Tới tháng 12/2026, thị trường cổ phiếu Việt Nam chưa có bán khống, chưa bán được hàng mua trong ngày</h2>
+    <p class="num">Chưa cho phép với cổ phiếu; kế hoạch của Bộ Tài chính nằm trong giai đoạn 2026 đến 2028</p>
+    <p class="note">CafeF về kế hoạch của Bộ Tài chính, tháng 11/2025; phát biểu của chủ tịch trung tâm lưu ký, báo đưa tháng 12/2026.</p>
+    <p class="note">Kiểm tra lại trước 30/6/2027. Dùng trong: <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a>, <a href="../backtest-chung-khoan-viet-nam/">Backtest chứng khoán Việt Nam: đưa T+2, biên độ, thuế và phí vào code</a></p></div>
   </li>
   <li id="C-noise-best-of-many" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
@@ -200,6 +571,13 @@
     <p class="note">Mô phỏng trên lợi nhuận ngày ngẫu nhiên, 252 ngày mỗi năm, lặp 500 lần, cố định seed. Kế hoạch viết trước khi chạy; script nằm trong gói tải về của bài.</p>
     <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a></p></div>
   </li>
+  <li id="C-noise-passed-gate" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
+    <div><h2>Hai trong ba quy tắc duyệt đã chấp nhận nhiễu ngẫu nhiên</h2>
+    <p class="num">2 trong 3 quy tắc cho đạt trên 200.000 mẫu ngẫu nhiên</p>
+    <p class="note">Chúng tôi chạy chính quy tắc duyệt của mình trên dữ liệu không có quy luật nào.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../vi-sao-chien-luoc-giao-dich-that-bai/">Vì sao phần lớn chiến lược giao dịch thất bại khi đem kiểm chứng?</a></p></div>
+  </li>
   <li id="C-noise-reused-holdout" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
     <div><h2>Chọn giữa các chiến lược vào chung kết bằng năm để riêng thì nhiễu cũng qua được năm đó</h2>
@@ -214,12 +592,40 @@
     <p class="note">Mô phỏng một chiến lược có Sharpe thật bằng 1, biến động 15%; lặp 5.000 lần, cân lại mỗi ngày, không tính phí và lãi vay. Gấp đôi Kelly ở đây là đòn bẩy khoảng 13 lần.</p>
     <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a></p></div>
   </li>
+  <li id="C-press-vs-notes" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
+    <div><h2>Cộng các đợt phát hành trên báo ra thấp hơn nhiều so với dư nợ trái phiếu thật</h2>
+    <p class="num">khoảng 9% nợ vay khi cộng từ tin báo, 48% theo thuyết minh báo cáo tài chính</p>
+    <p class="note">Một doanh nghiệp niêm yết lớn, báo cáo tài chính quý 3/2026, kiểm tra ngày 17/12/2026.</p>
+    <p class="note">Kiểm tra lại trước 31/3/2027. Dùng trong: <a href="../cach-xem-no-trai-phieu-doanh-nghiep/">Cách xem nợ trái phiếu của một công ty trong báo cáo tài chính</a>, <a href="../dung-ai-phan-tich-co-phieu/">Dùng AI phân tích cổ phiếu: cách mình dựng một desk nghiên cứu tự động</a></p></div>
+  </li>
   <li id="C-profit-jumps" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Dữ liệu để riêng</span></div>
     <div><h2>Mua nhóm tăng lợi nhuận mạnh nhất sau khi công bố thua thị trường</h2>
     <p class="num">−3,34% mỗi lượt giữ 60 phiên ở giai đoạn đầu; −1,91% (t −1,19) ở giai đoạn sau</p>
     <p class="note">20 cổ phiếu tăng lợi nhuận mạnh nhất mỗi quý, kết quả 2020 đến 2022, rồi từ 2023, sau chi phí 0,9%.</p>
-    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../quy-tac-dau-tu-nao-hieu-qua/">Trailing stop, chốt lời từng phần, mua cổ phiếu mạnh: quy tắc nào hiệu quả?</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../lanh-dao-mua-co-phieu-quy-co-nen-mua-theo/">Lãnh đạo đăng ký mua, công ty mua cổ phiếu quỹ: có nên mua theo?</a>, <a href="../quy-tac-dau-tu-nao-hieu-qua/">Trailing stop, chốt lời từng phần, mua cổ phiếu mạnh: quy tắc nào hiệu quả?</a></p></div>
+  </li>
+  <li id="C-program-luck" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
+    <div><h2>Số ý tưởng còn lại không nhiều hơn bao nhiêu so với số có thể lọt nhờ may</h2>
+    <p class="num">15 trên 196 nghiên cứu đã có kết luận là đạt hoặc ứng viên; riêng tỷ lệ may rủi 5% đã để lọt khoảng 10</p>
+    <p class="note">Sổ nghiên cứu của mình, đếm ngày 24/12/2026: 181 bị loại, 9 ứng viên, 6 đạt. Không tính nghiên cứu mô tả, đang mở và bỏ dở.</p>
+    <p class="note">Kiểm tra lại trước 31/3/2027. Dùng trong: <a href="../quy-trinh-kiem-chung-chien-luoc-giao-dich/">Quy trình kiểm chứng chiến lược giao dịch, từ ý tưởng tới forward test</a></p></div>
+  </li>
+  <li id="C-quality-alone-monthly" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Mua đều hằng tháng nhóm ROE cao lời ít hơn mua đều chỉ số</h2>
+    <p class="num">5,5% mỗi năm so với 10,5% của VNINDEX có cộng cổ tức ước tính</p>
+    <p class="note">Mua hằng tháng, 4/2019 đến 11/2026, đã trừ phí, không bán ra. Quy tắc viết trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../factor-investing-viet-nam/">Chọn cổ phiếu theo P/B thấp, ROE cao hay momentum? So các factor ở Việt Nam</a></p></div>
+  </li>
+  <li id="C-quality-fair-price" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Công ty tốt ở mức định giá thấp hơn thường lệ làm tốt hơn chỉ số trong một phép thử ngắn, chưa đủ để chứng minh</h2>
+    <p class="num">+6,7% mỗi năm so với VNINDEX (t 1,2); +2,0% với mọi mã thanh khoản. Hơn chỉ số trong 66% số quãng 126 phiên</p>
+    <p class="note">Khoảng 9 cổ phiếu mỗi lần, chọn từ 76 đến 94 mã thanh khoản, 12/2021 đến 4/2026, đã trừ phí, giả định báo cáo ra muộn; khoảng 9 quãng độc lập. ROE cao, nợ thấp, P/E thấp hơn mức thường lệ của chính nó.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../factor-investing-viet-nam/">Chọn cổ phiếu theo P/B thấp, ROE cao hay momentum? So các factor ở Việt Nam</a></p></div>
   </li>
   <li id="C-quantopian-888" class="sourced">
     <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
@@ -235,12 +641,33 @@
     <p class="note">Cổ phiếu vừa trên HOSE, 2013 đến 2026, khối lượng gấp 1,5 lần bình thường.</p>
     <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../quy-tac-dau-tu-nao-hieu-qua/">Trailing stop, chốt lời từng phần, mua cổ phiếu mạnh: quy tắc nào hiệu quả?</a></p></div>
   </li>
+  <li id="C-red-team-13" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
+    <div><h2>Red team hạ giá trị kỳ vọng của gần như mọi thương vụ</h2>
+    <p class="num">12 trên 13 bị hạ, 1 được nâng, 1 bị đóng</p>
+    <p class="note">Một đợt rà soát cả 13 thương vụ giả lập trong tháng 12/2026. Desk tự phân loại nguyên nhân; một thương vụ có thể có nhiều nguyên nhân.</p>
+    <p class="note">Kiểm tra lại trước 31/3/2027. Dùng trong: <a href="../dung-ai-phan-tich-co-phieu/">Dùng AI phân tích cổ phiếu: cách mình dựng một desk nghiên cứu tự động</a></p></div>
+  </li>
   <li id="C-registry-killers" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
     <div><h2>Không có lợi thế ngay cả trước chi phí là nguyên nhân thất bại phổ biến nhất</h2>
     <p class="num">100 trên 181 lần bác bỏ; chi phí loại 40, lợi thế phai nhạt loại 15</p>
     <p class="note">Nguyên nhân chính được ghi cho từng nghiên cứu bị bác bỏ, đếm ngày 22/12/2026.</p>
-    <p class="note">Kiểm tra lại trước 31/3/2027. Dùng trong: <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/3/2027. Dùng trong: <a href="../vi-sao-chien-luoc-giao-dich-that-bai/">Vì sao phần lớn chiến lược giao dịch thất bại khi đem kiểm chứng?</a>, <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a></p></div>
+  </li>
+  <li id="C-registry-verdicts" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
+    <div><h2>Phần lớn nghiên cứu giao dịch đã đăng ký của chúng tôi bị bác bỏ</h2>
+    <p class="num">275 nghiên cứu: 181 bị bác bỏ, 6 đạt</p>
+    <p class="note">Sổ đăng ký nghiên cứu nội bộ, đếm ngày 22/12/2026. Phần còn lại là mô tả, đang mở, ứng viên hoặc bỏ dở.</p>
+    <p class="note">Kiểm tra lại trước 31/3/2027. Dùng trong: <a href="../vi-sao-chien-luoc-giao-dich-that-bai/">Vì sao phần lớn chiến lược giao dịch thất bại khi đem kiểm chứng?</a>, <a href="../tu-developer-sang-trading/">Từ developer sang trading: ba điều mình ước đã biết sớm hơn</a></p></div>
+  </li>
+  <li id="C-rule-changes" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>Biên độ, bước giá, lô chẵn và thời gian hàng về đều đã đổi trong khoảng 2013 đến 2022</h2>
+    <p class="num">Nới biên độ 15/1/2013; chia nhỏ bước giá 12/9/2016; lô chẵn HOSE từ 10 lên 100 ngày 4/1/2021; T+2 từ 29/8/2022</p>
+    <p class="note">Báo đưa tin đúng thời điểm từng lần đổi.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../backtest-chung-khoan-viet-nam/">Backtest chứng khoán Việt Nam: đưa T+2, biên độ, thuế và phí vào code</a></p></div>
   </li>
   <li id="C-rulebook-bloat" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
@@ -248,6 +675,34 @@
     <p class="num">Từ 95 dòng lên 955</p>
     <p class="note">Số dòng của bản đầu tiên (11/7/2026) và bản mới nhất (5/12/2026).</p>
     <p class="note">Kiểm tra lại trước 31/3/2027. Dùng trong: <a href="../cach-xay-dung-ai-agent-claude-code/">Cách xây dựng AI agent với Claude Code bằng một thư mục</a></p></div>
+  </li>
+  <li id="C-sale-tax" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>Cá nhân bán cổ phiếu nộp thuế 0,1% trên giá trị bán, lãi hay lỗ đều nộp</h2>
+    <p class="num">0,1% trên giá bán, từng lần bán</p>
+    <p class="note">Điều 54 Nghị định 253/2026/NĐ-CP, đăng trên cổng thông tin chính sách của Chính phủ.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../backtest-chung-khoan-viet-nam/">Backtest chứng khoán Việt Nam: đưa T+2, biên độ, thuế và phí vào code</a></p></div>
+  </li>
+  <li id="C-sector-leaders-change" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Ngành dẫn đầu chu kỳ này không chắc dẫn đầu chu kỳ sau</h2>
+    <p class="num">Tương quan thứ hạng giữa hai chu kỳ liền nhau: +0,57, −0,02, −0,53, +0,14. Nhóm chứng khoán xếp hạng 9 trên 10, rồi 1 trên 14, 14 trên 15 và 4 trên 15</p>
+    <p class="note">Tối đa 15 ngành, chia đều tiền, năm chu kỳ VNINDEX từ 3/2013 đến 11/2026. Mang tính thăm dò.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../factor-investing-viet-nam/">Chọn cổ phiếu theo P/B thấp, ROE cao hay momentum? So các factor ở Việt Nam</a></p></div>
+  </li>
+  <li id="C-sector-small-share" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Ngành chỉ giải thích một phần nhỏ sự khác nhau giữa các cổ phiếu Việt Nam</h2>
+    <p class="num">6 đến 8 điểm phần trăm của độ chênh giữa các cổ phiếu, sau khi trừ phần ngẫu nhiên</p>
+    <p class="note">Khoảng 130 cổ phiếu thanh khoản trong 15 ngành mỗi thời điểm, 3/2013 đến 11/2026, khung một đến mười hai tháng. Mang tính thăm dò.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../factor-investing-viet-nam/">Chọn cổ phiếu theo P/B thấp, ROE cao hay momentum? So các factor ở Việt Nam</a>, <a href="../phan-tich-top-down-chung-khoan/">Phân tích top-down trong chứng khoán: sáu câu hỏi trước khi chọn cổ phiếu</a></p></div>
+  </li>
+  <li id="C-sector-strength-fades" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Ngành đang mạnh thường còn mạnh thêm khoảng một quý, và sau một năm thì hết</h2>
+    <p class="num">Tương quan thứ hạng giữa 6 tháng trước và 3 tháng sau: +0,11 (t 2,8); khoảng 0 ở khung 12 tháng</p>
+    <p class="note">15 ngành, chia đều tiền, theo tháng, 3/2013 đến 11/2026. Mang tính thăm dò.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../factor-investing-viet-nam/">Chọn cổ phiếu theo P/B thấp, ROE cao hay momentum? So các factor ở Việt Nam</a></p></div>
   </li>
   <li id="C-seven-is-two-days" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
@@ -262,6 +717,13 @@
     <p class="num">24 trên 24 bị bác bỏ</p>
     <p class="note">File bài học của chính dự án, mục ngày 16/11/2026.</p>
     <p class="note">Kiểm tra lại trước 31/3/2027. Dùng trong: <a href="../cach-xay-dung-ai-agent-claude-code/">Cách xây dựng AI agent với Claude Code bằng một thư mục</a></p></div>
+  </li>
+  <li id="C-stocks-fall-together" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Trong những phiên xấu nhất, gần như cổ phiếu nào cũng giảm</h2>
+    <p class="num">Trong 66 phiên VNINDEX giảm từ 3%: 94% số mã thanh khoản giảm và 46% giảm từ 6,5% (trung vị). Phiên thường: 44% số mã giảm</p>
+    <p class="note">Cổ phiếu giao dịch từ 10 tỷ đồng mỗi ngày, 2014 đến 11/2026; 23 đến 149 mã mỗi năm. Quy tắc viết trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../da-dang-hoa-bao-nhieu-co-phieu/">Nên mua bao nhiêu mã cổ phiếu là đủ? Đa dạng hóa và đợt giảm 2022</a></p></div>
   </li>
   <li id="C-stop-2025" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
@@ -282,7 +744,42 @@
     <div><h2>Cổ phiếu mua ở Việt Nam sớm nhất là chiều T+2 mới bán được</h2>
     <p class="num">Về tài khoản trước 13h ngày T+2, từ 29/8/2022</p>
     <p class="note">Báo đưa tin quy chế thanh toán mới, 19/8/2022.</p>
-    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a>, <a href="../nen-cat-lo-bao-nhieu-phan-tram/">Nên cắt lỗ bao nhiêu phần trăm: 7% hay 20%?</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a>, <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a>, <a href="../nen-cat-lo-bao-nhieu-phan-tram/">Nên cắt lỗ bao nhiêu phần trăm: 7% hay 20%?</a>, <a href="../backtest-chung-khoan-viet-nam/">Backtest chứng khoán Việt Nam: đưa T+2, biên độ, thuế và phí vào code</a></p></div>
+  </li>
+  <li id="C-tape-hole" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
+    <div><h2>Một lỗ hổng dữ liệu biến một ý tưởng bị loại thành đạt</h2>
+    <p class="num">+48,1 bp mỗi lệnh khi có dòng lỗi; +2,5 bp (30 lệnh, t 0,28) khi bỏ đi</p>
+    <p class="note">Một nghiên cứu giữ qua đêm trên futures VN30. File giá thiếu ba tháng của năm 2023, nên một mức tăng &#39;qua đêm&#39; 14% thật ra dài ba tháng.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../quy-trinh-kiem-chung-chien-luoc-giao-dich/">Quy trình kiểm chứng chiến lược giao dịch, từ ý tưởng tới forward test</a></p></div>
+  </li>
+  <li id="C-ten-stocks-enough" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Từ khoảng mười mã trở lên, thêm mã gần như không giảm được độ rung hay cú sụt năm 2022</h2>
+    <p class="num">Độ biến động mỗi năm, trung vị: 38% với 1 mã, 26% với 5 mã, 23% với 10 mã, 23% với 40 mã. Mức sụt lớn nhất năm 2022, trung vị: −68%, −60%, −58%, −58%. VNINDEX: −40%</p>
+    <p class="note">Cổ phiếu giao dịch từ 10 tỷ đồng mỗi ngày, 2014 đến 11/2026; 23 đến 149 mã mỗi năm. Quy tắc viết trước khi chạy. 2.000 giỏ ngẫu nhiên chia đều cho mỗi cỡ, cân lại mỗi ngày, chưa trừ phí.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../da-dang-hoa-bao-nhieu-co-phieu/">Nên mua bao nhiêu mã cổ phiếu là đủ? Đa dạng hóa và đợt giảm 2022</a></p></div>
+  </li>
+  <li id="C-tick-lot" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>Bước giá trên HOSE thay đổi theo thị giá, lô chẵn là 100 cổ phiếu</h2>
+    <p class="num">10 đồng khi giá dưới 10.000; 50 đồng từ 10.000 đến 49.950; 100 đồng từ 50.000; lô chẵn 100 cổ phiếu</p>
+    <p class="note">Bản tóm tắt quy chế giao dịch do một công ty chứng khoán công bố, tháng 9/2026.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../backtest-chung-khoan-viet-nam/">Backtest chứng khoán Việt Nam: đưa T+2, biên độ, thuế và phí vào code</a></p></div>
+  </li>
+  <li id="C-time-series-momentum" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>Trên 58 thị trường tương lai, lợi nhuận có xu hướng tiếp diễn tới một năm rồi đảo lại một phần</h2>
+    <p class="num">58 sản phẩm; tiếp diễn trong 1 đến 12 tháng</p>
+    <p class="note">Moskowitz, Ooi và Pedersen, Journal of Financial Economics, 2012; phần tóm tắt.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a></p></div>
+  </li>
+  <li id="C-topdown-2020-miss" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Khung top-down chấm tháng 3/2020 là xấu, sau đó thị trường tăng mạnh</h2>
+    <p class="num">VNINDEX tăng 37% trong sáu tháng sau khi khung chấm tiêu cực</p>
+    <p class="note">Chấm lại quá khứ bằng khung này, 2008 đến 2026.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../phan-tich-top-down-chung-khoan/">Phân tích top-down trong chứng khoán: sáu câu hỏi trước khi chọn cổ phiếu</a>, <a href="../da-dang-hoa-bao-nhieu-co-phieu/">Nên mua bao nhiêu mã cổ phiếu là đủ? Đa dạng hóa và đợt giảm 2022</a></p></div>
   </li>
   <li id="C-trailing-stops" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
@@ -290,6 +787,13 @@
     <p class="num">Thấp hơn nắm giữ 2,3 đến 2,4 điểm; xác suất lỗ 56–58% so với 50%; nhóm 5% tệ nhất −17% đến −28% so với −59%</p>
     <p class="note">9.375 lượt nắm giữ 12 tháng, 2013 đến 2024, cắt lỗ 15%, 20% và 25% từ đỉnh, chi phí 0,4%.</p>
     <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../quy-tac-dau-tu-nao-hieu-qua/">Trailing stop, chốt lời từng phần, mua cổ phiếu mạnh: quy tắc nào hiệu quả?</a></p></div>
+  </li>
+  <li id="C-trend-indicators-passed" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>MACD, RSI trên 50 và DMI qua được bài thử; trung bình 200 ngày thì trượt sát nút</h2>
+    <p class="num">Từ 2013 hơn 97%, 96% và 93% số bản dời ngày; trung bình 200 ngày hơn 84%, trong khi ngưỡng là 90%</p>
+    <p class="note">VNINDEX giá đóng cửa, 6/2002 đến 12/2026; khớp ở giá đóng cửa phiên sau, 0,25% mỗi lần đổi, tiền mặt hưởng 5%, thông số sách giáo khoa. Quy tắc viết trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../chi-bao-hieu-qua-nhat-vnindex/">Chỉ báo nào hiệu quả nhất trên VNINDEX? So MA200, MACD, RSI và Bollinger</a></p></div>
   </li>
   <li id="C-trend-template" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
@@ -319,12 +823,124 @@
     <p class="note">9.375 lượt nắm giữ 12 tháng các cổ phiếu HOSE thanh khoản, 2013 đến 2024.</p>
     <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../quy-tac-dau-tu-nao-hieu-qua/">Trailing stop, chốt lời từng phần, mua cổ phiếu mạnh: quy tắc nào hiệu quả?</a></p></div>
   </li>
+  <li id="C-value-within-sector" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Cổ phiếu rẻ so với khả năng sinh lời thường hơn chính ngành của nó trong sáu tháng</h2>
+    <p class="num">+4,9% ở nửa đầu và +2,3% ở nửa sau, mỗi 6 tháng so với ngành, đã trừ phí (t 2,3 cho phép xếp hạng)</p>
+    <p class="note">100 mã lớn và vừa, 6/2019 đến 11/2026, ngành có ít nhất 6 mã, giả định báo cáo ra muộn. Quy tắc viết trước khi chạy; là một trong 8 biến thể.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../factor-investing-viet-nam/">Chọn cổ phiếu theo P/B thấp, ROE cao hay momentum? So các factor ở Việt Nam</a></p></div>
+  </li>
+  <li id="C-vn30f-basis" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Khoảng chênh giữa VN30F1M và chỉ số VN30 còn khoảng một nửa khi tới ngày đáo hạn</h2>
+    <p class="num">Chênh trung vị 0,32% khi còn từ 11 phiên, 0,14% vào ngày đáo hạn; trước đợt ATC, hợp đồng nằm dưới chỉ số trong 60% số ngày</p>
+    <p class="note">Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán, 1.477 phiên có đủ hai chuỗi, 5/2020 đến 12/2026. Chỉ mô tả, không thử quy tắc giao dịch nào.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a></p></div>
+  </li>
+  <li id="C-vn30f-clock" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Nửa giờ khớp liên tục cuối cùng là lúc VN30F1M giao dịch nhiều nhất và dao động rộng nhất</h2>
+    <p class="num">14:00 đến 14:30: 20,4% khối lượng, range 0,60%; 10:00 đến 10:30: 9,5% và 0,30%</p>
+    <p class="note">Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán, 1.945 phiên, 8/2018 đến 12/2026. Chỉ mô tả, không thử quy tắc giao dịch nào.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a></p></div>
+  </li>
+  <li id="C-vn30f-contract" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>Hợp đồng tương lai VN30 thanh toán bằng tiền, theo trung bình chỉ số trong nửa giờ cuối</h2>
+    <p class="num">Hệ số nhân 100.000 đồng mỗi điểm; bước giá 0,1; biên độ 7%; giao dịch cuối vào thứ Năm thứ ba; mở cửa 8:45</p>
+    <p class="note">Bản tóm tắt quy định hợp đồng do MBS công bố, 5/2025.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a></p></div>
+  </li>
+  <li id="C-vn30f-foreign-futures" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Dữ liệu để riêng</span></div>
+    <div><h2>Khối ngoại mua bán ròng hợp đồng VN30 không cho biết gì về phiên kế tiếp</h2>
+    <p class="num">Tương quan với phiên kế tiếp: −0,02 trong 2018 đến 2022, +0,04 trong 2023 đến 2026</p>
+    <p class="note">Khối lượng hợp đồng của khối ngoại do HNX công bố hằng ngày, so với thay đổi giá từ 14:25 đến 14:25 phiên sau. Chỉ theo những ngày lớn bất thường (80, rồi 55 ngày) cũng không hơn ngày thường.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../gap-co-luon-duoc-lap-vn30f1m/">Gap có luôn được lấp không? Thử bốn signal quen thuộc trên VN30F1M</a></p></div>
+  </li>
+  <li id="C-vn30f-gap-made-up" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Gap mở cửa nhỏ của VN30F1M được lấp thường xuyên gần bằng một mức giá tự đặt ra</h2>
+    <p class="num">Chạm trước 14:25: 82,4% so với 77,3% trong 2018 đến 2022; 80,7% so với 80,4% trong 2023 đến 2026</p>
+    <p class="note">Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán: 484 và 455 phiên có gap dưới 0,3%. Mức tự đặt ra cách giá mở cửa cùng khoảng, ở phía đối diện. Không mô phỏng giao dịch.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../gap-co-luon-duoc-lap-vn30f1m/">Gap có luôn được lấp không? Thử bốn signal quen thuộc trên VN30F1M</a></p></div>
+  </li>
+  <li id="C-vn30f-gap-trade" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Dữ liệu để riêng</span></div>
+    <div><h2>Giao dịch theo hướng lấp gap nhỏ trên VN30F1M lỗ sau phí</h2>
+    <p class="num">−6,1 tick mỗi lệnh trong 2018 đến 2022 và −9,8 trong 2023 đến 2026; 53% và 48% chạm mức lấp trước stop</p>
+    <p class="note">381 lệnh mỗi giai đoạn, gap dưới 0,3%, vào lệnh sau phút đầu, stop cách giá mở cửa thêm một lần gap, chi phí 6 đến 7 tick mỗi lệnh. Quy tắc chốt trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../gap-co-luon-duoc-lap-vn30f1m/">Gap có luôn được lấp không? Thử bốn signal quen thuộc trên VN30F1M</a></p></div>
+  </li>
+  <li id="C-vn30f-night-share" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Khoảng một phần tư phương sai của VN30F1M xảy ra lúc thị trường đóng cửa</h2>
+    <p class="num">27,1% phương sai nằm ở phần overnight, trên 1.836 phiên</p>
+    <p class="note">Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán, 1.945 phiên, 8/2018 đến 12/2026. Chỉ mô tả, không thử quy tắc giao dịch nào.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a></p></div>
+  </li>
+  <li id="C-vn30f-roll" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Giao dịch ở lại hợp đồng tháng hiện tại cho tới đúng ngày đáo hạn</h2>
+    <p class="num">Phần của hợp đồng tháng sau trong khối lượng hai hợp đồng: 0,5% khi còn 5 phiên, 17,6% vào ngày đáo hạn</p>
+    <p class="note">Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán, 1.945 phiên, 8/2018 đến 12/2026. Chỉ mô tả, không thử quy tắc giao dịch nào.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a></p></div>
+  </li>
+  <li id="C-vn30f-us-morning" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Dữ liệu để riêng</span></div>
+    <div><h2>S&amp;P 500 trong buổi sáng Việt Nam không dẫn dắt VN30F1M buổi chiều</h2>
+    <p class="num">Tương quan giữa thay đổi từ 9:00 đến 13:00 và buổi chiều: 0,13 ở năm đầu, 0,00 ở năm sau</p>
+    <p class="note">486 phiên, từ tháng 11/2024 đến tháng 12/2026: 238 phiên năm đầu, 248 phiên sau đó. S&amp;P 500 lấy theo giá CFD. Buổi chiều tính từ 13:00 đến 14:24.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../gap-co-luon-duoc-lap-vn30f1m/">Gap có luôn được lấp không? Thử bốn signal quen thuộc trên VN30F1M</a></p></div>
+  </li>
+  <li id="C-vn30f-volatility-memory" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Sau một phiên VN30F1M dao động rộng thường là một phiên rộng nữa</h2>
+    <p class="num">Range trung vị phiên sau: 0,98% sau nhóm phiên lặng nhất, 1,75% sau nhóm rộng nhất; tính chung 1,21%, và một phần mười số phiên vượt 2,84%</p>
+    <p class="note">Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán, 1.945 phiên, 8/2018 đến 12/2026. Chỉ mô tả, không thử quy tắc giao dịch nào.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a></p></div>
+  </li>
+  <li id="C-vn30f-volume-oi" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>Mỗi phiên, hợp đồng tương lai VN30 giao dịch gấp nhiều lần số hợp đồng đang mở</h2>
+    <p class="num">Bình quân 219.121 hợp đồng mỗi phiên trong tháng Chín năm 2026; 39.543 hợp đồng mở vào cuối tháng</p>
+    <p class="note">Sở Giao dịch Chứng khoán Hà Nội, bản tin phái sinh tháng, 7/10/2026.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a></p></div>
+  </li>
+  <li id="C-vn30f-who-trades" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>Tự doanh công ty chứng khoán và khối ngoại chỉ chiếm phần nhỏ khối lượng phái sinh chỉ số</h2>
+    <p class="num">Từ tháng Năm đến tháng Chín năm 2026: tự doanh 0,61% đến 1,28% khối lượng, khối ngoại 3,51% đến 5,77%</p>
+    <p class="note">Số liệu hằng tháng của Sở Giao dịch Chứng khoán Hà Nội, đọc trên trang của Sở và Stockbiz.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a>, <a href="../gap-co-luon-duoc-lap-vn30f1m/">Gap có luôn được lấp không? Thử bốn signal quen thuộc trên VN30F1M</a></p></div>
+  </li>
+  <li id="C-volatility-deep-falls" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Cổ phiếu biến động mạnh dễ rơi sâu trong năm sau hơn</h2>
+    <p class="num">24% nhóm biến động mạnh nhất từng rơi ít nhất 40% trong 12 tháng, so với 13% ở phần còn lại</p>
+    <p class="note">96 mã lớn, 54 thời điểm cuối tháng, 2021 đến 2026.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../factor-investing-viet-nam/">Chọn cổ phiếu theo P/B thấp, ROE cao hay momentum? So các factor ở Việt Nam</a></p></div>
+  </li>
+  <li id="C-who-trades" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>Nhà đầu tư cá nhân chiếm khoảng ba phần tư giá trị giao dịch trở lên</h2>
+    <p class="num">Cá nhân 75% đến 80% giao dịch theo một ước tính năm 2026; khối ngoại 12,46% trên HOSE tháng 11/2026</p>
+    <p class="note">Tổng giám đốc một công ty quản lý quỹ, tạp chí của ngành tài chính dẫn lời; số liệu tháng của HOSE do Báo Đấu thầu đưa.</p>
+    <p class="note">Kiểm tra lại trước 30/6/2027. Dùng trong: <a href="../backtest-chung-khoan-viet-nam/">Backtest chứng khoán Việt Nam: đưa T+2, biên độ, thuế và phí vào code</a></p></div>
+  </li>
   <li id="C-wide-not-richer" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
     <div><h2>Cắt lỗ rộng hơn không làm lời trung bình cao hơn</h2>
     <p class="num">Trung bình 9,4% với mức 7%, 9,1% với mức 20% (t −0,3); bị bán 78% số lượt so với 53%; nhóm 5% tệ nhất −13% so với −26%</p>
     <p class="note">9.375 lượt nắm giữ 12 tháng cổ phiếu HOSE thanh khoản, 2013 đến 2024. Quy tắc viết trước khi chạy. Phí 0,4%; tiền mặt hưởng 5%.</p>
     <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../nen-cat-lo-bao-nhieu-phan-tram/">Nên cắt lỗ bao nhiêu phần trăm: 7% hay 20%?</a></p></div>
+  </li>
+  <li id="C-world-link" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>VNINDEX đi sát chứng khoán thế giới hơn từ năm 2017</h2>
+    <p class="num">Tương quan trong cùng tháng với S&amp;P 500: 0,48 giai đoạn 2007 đến 2016, 0,60 giai đoạn 2017 đến 2026; với nhóm thị trường mới nổi 0,37 và 0,63</p>
+    <p class="note">240 tháng lợi nhuận, 2007 đến 2026.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../da-dang-hoa-bao-nhieu-co-phieu/">Nên mua bao nhiêu mã cổ phiếu là đủ? Đa dạng hóa và đợt giảm 2022</a></p></div>
   </li>
 </ol></div>
 </main>

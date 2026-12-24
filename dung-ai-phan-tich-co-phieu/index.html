@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dùng AI phân tích cổ phiếu: cách mình dựng một desk nghiên cứu tự động</title>
+<meta name="description" content="AI agent đọc báo cáo, định giá và phản biện lẫn nhau được mỗi ngày, còn có chọn được cổ phiếu tốt hay không thì đến giờ vẫn chưa biết. Đây là cách desk của mình làm việc trên tài khoản giả lập, chỗ nó từng sai, và một agent phản biện để bạn chép về.">
+<meta property="og:title" content="Dùng AI phân tích cổ phiếu: cách mình dựng một desk nghiên cứu tự động">
+<meta property="og:description" content="AI agent đọc báo cáo, định giá và phản biện lẫn nhau được mỗi ngày, còn có chọn được cổ phiếu tốt hay không thì đến giờ vẫn chưa biết. Đây là cách desk của mình làm việc trên tài khoản giả lập, chỗ nó từng sai, và một agent phản biện để bạn chép về.">
+<meta property="og:site_name" content="The Solo Quant">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta name="robots" content="max-image-preview:large">
+<meta name="google-site-verification" content="AYrQxWs_HVjciAcaRntGKkKWUL1UUP0igblLdlPh4zs">
+<meta property="article:published_time" content="2026-12-24">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Dùng AI phân tích cổ phiếu: cách mình dựng một desk nghiên cứu tự động", "description": "AI agent đọc báo cáo, định giá và phản biện lẫn nhau được mỗi ngày, còn có chọn được cổ phiếu tốt hay không thì đến giờ vẫn chưa biết. Đây là cách desk của mình làm việc trên tài khoản giả lập, chỗ nó từng sai, và một agent phản biện để bạn chép về.", "abstract": "Agent đọc báo cáo, định giá và phản biện được mỗi ngày. Có chọn được cổ phiếu tốt không thì chưa biết.", "url": "https://minhlucvan.github.io/dung-ai-phan-tich-co-phieu/", "mainEntityOfPage": "https://minhlucvan.github.io/dung-ai-phan-tich-co-phieu/", "inLanguage": "vi", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "articleSection": "AI agent", "image": "https://minhlucvan.github.io/dung-ai-phan-tich-co-phieu/cover.webp", "author": {"@type": "Person", "name": "Minh Luc Van", "url": "https://minhlucvan.github.io/about/"}, "publisher": {"@type": "Organization", "name": "The Solo Quant", "url": "https://minhlucvan.github.io/", "logo": "https://minhlucvan.github.io/static/icon-180.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AI agent", "item": "https://minhlucvan.github.io/ai-agent/"}, {"@type": "ListItem", "position": 2, "name": "Dùng AI phân tích cổ phiếu: cách mình dựng một desk nghiên cứu tự động"}]}]}</script>
+<meta property="og:image" content="https://minhlucvan.github.io/static/share.vi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://minhlucvan.github.io/dung-ai-phan-tich-co-phieu/">
+<link rel="alternate" hreflang="en" href="https://minhlucvan.github.io/en/how-i-built-my-stock-research-desk/">
+<link rel="alternate" hreflang="vi" href="https://minhlucvan.github.io/dung-ai-phan-tich-co-phieu/">
+<link rel="alternate" hreflang="x-default" href="https://minhlucvan.github.io/dung-ai-phan-tich-co-phieu/">
+<link rel="alternate" type="application/atom+xml" title="The Solo Quant (vi)" href="../feed.xml">
+<link rel="icon" href="../static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../static/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung</a>
+<header class="topbar wrap">
+  <a class="name" href="../"><img src="../static/logo.svg" alt="" width="34" height="34">The Solo Quant</a>
+  <nav aria-label="Chính">
+<a href="../ai-agent/" aria-current="true">AI agent</a>
+<a href="../quant/">Quant</a>
+<a href="../dau-tu/">Đầu tư</a>
+<a href="../chia-se/">Chia sẻ</a>
+    <a href="../about/">Giới thiệu</a>
+  </nav>
+  <a class="lang" href="../en/how-i-built-my-stock-research-desk/" hreflang="en" lang="en">English</a>
+</header>
+<main id="main">
+<article>
+<header class="wrap title">
+  <p class="where"><a href="../ai-agent/">AI agent</a> <a class="quiet" href="../ai-agent/#inside-the-system">Bên trong hệ thống, phần 1</a></p>
+  <h1>Dùng AI phân tích cổ phiếu: cách mình dựng một desk nghiên cứu tự động</h1>
+  <p class="abstract">AI agent đọc báo cáo, định giá và phản biện lẫn nhau được mỗi ngày, còn có chọn được cổ phiếu tốt hay không thì đến giờ vẫn chưa biết. Đây là cách desk của mình làm việc trên tài khoản giả lập, chỗ nó từng sai, và một agent phản biện để bạn chép về.</p>
+  <p class="by"><span>Minh Luc Van</span> <time datetime="2026-12-24">24/12/2026</time> <span>4 phút đọc</span><br>Bài viết là chia sẻ cá nhân, không phải lời khuyên đầu tư hay mua bán. Kết quả trong quá khứ không dự báo tương lai.</p>
+</header>
+<figure class="wrap photo"><img src="cover.webp" alt="Hình minh họa tạo bằng AI: ghế trống mà bút vẫn viết, và sọt giấy bỏ đi thì đầy tràn." width="1600" height="686"><figcaption class="cap">Hình minh họa tạo bằng AI: ghế trống mà bút vẫn viết, và sọt giấy bỏ đi thì đầy tràn.</figcaption></figure><div class="wrap"><div class="body"><div class="cited"><aside><p id="ev-1"><b>1</b> <span>Desk nghiên cứu ghi nhận công việc mỗi ngày kể từ khi chuyển sang cổ phiếu.</span> Nhật ký công việc và hộp việc của chính desk, từ 6 đến 23/12/2026. Đây là số lượng, không phải chất lượng. <a href="../ledger/#C-desk-daily-log">Kiểm tra lại trước 31/1/2027</a></p></aside><p>Từ khi chuyển sang cổ phiếu Việt Nam, desk này làm vài chục lượt việc mỗi ngày, kể cả cuối tuần.<sup class="ev"><a href="#ev-1" title="Desk nghiên cứu ghi nhận công việc mỗi ngày kể từ khi chuyển sang cổ phiếu">1</a></sup> Như vậy mới chỉ nói lên là nó chăm. Mọi giao dịch đều là giả lập, desk không nối với công ty chứng khoán nào, và mình chưa có bằng chứng là nó giúp kiếm lời.</p>
+</div><p>Về mặt kỹ thuật thì đây là một thư mục chạy bằng Claude Code, vẫn năm phần như mình đã tả trong bài <a href="../cach-xay-dung-ai-agent-claude-code/">Cách xây dựng AI agent với Claude Code bằng một thư mục</a>, chỉ lớn hơn. <a href="https://vn-desk-terminal.vercel.app">Bản demo</a> và <a href="https://github.com/minhlucvan/vn-desk-terminal/tree/main/desk">toàn bộ phương pháp</a> đều công khai. Muốn hiểu nó làm việc ra sao thì dễ nhất là đi theo một ý tưởng, từ lúc còn là mẩu tin cho tới lúc có kết luận.</p>
+<figure class="pic"><img src="duong-di.vi.svg" alt="Một ý tưởng đi qua nghiên cứu, red team, cổng kiểm soát bằng code, vận hành giả lập, rồi được thực tế chấm điểm"><figcaption>Các bước chính của một ý tưởng trong desk. Kết quả chấm điểm quay lại phần nghiên cứu.</figcaption></figure>
+<h2 id="đọc-đúng-nhưng-đọc-nhầm-nguồn">Đọc đúng, nhưng đọc nhầm nguồn</h2>
+<p>Ý tưởng bắt đầu từ một sự kiện: một mẩu tin, một báo cáo tài chính, một chính sách mới. Nhóm nghiên cứu viết nó thành giả thuyết, kèm luôn điều gì xảy ra thì giả thuyết sai. Phần phân tích đi từ kinh tế vĩ mô xuống ngành, rồi xuống công ty. Định giá thì làm theo kịch bản, với xác suất xuất phát từ những trường hợp tương tự trong quá khứ, và mọi con số đều do một bộ lệnh tính ra.</p>
+<div class="cited"><aside><p id="ev-2"><b>2</b> <span>Cộng các đợt phát hành trên báo ra thấp hơn nhiều so với dư nợ trái phiếu thật.</span> Một doanh nghiệp niêm yết lớn, báo cáo tài chính quý 3/2026, kiểm tra ngày 17/12/2026. <a href="../ledger/#C-press-vs-notes">Kiểm tra lại trước 31/3/2027</a></p></aside><p>Tin tức ở đây chỉ được coi là dữ liệu, và mình học được một bài về chuyện này. Có lần desk ghi trái phiếu chiếm khoảng 9% nợ vay của một doanh nghiệp lớn, bằng cách cộng các đợt phát hành mà báo có đưa. Cùng ngày hôm đó, đọc tới phần thuyết minh trong bản scan báo cáo tài chính thì con số là 48%.<sup class="ev"><a href="#ev-2" title="Cộng các đợt phát hành trên báo ra thấp hơn nhiều so với dư nợ trái phiếu thật">2</a></sup></p>
+</div><p>Mô hình không bịa số nào cả, nó đọc đúng, chỉ có điều nguồn đó không trả lời được câu hỏi. Bây giờ quy trình bắt đọc thuyết minh trước. Số chỉ có trên báo thì bị đánh dấu chưa kiểm chứng và không được dùng để kết luận. Mỗi dữ kiện trong kho cũng là một ghi chú riêng, có nguồn, trạng thái và ngày phải kiểm tra lại. Chuyện này mình kể kỹ hơn trong bài <a href="../cach-xem-no-trai-phieu-doanh-nghiep/">Cách xem nợ trái phiếu của một công ty trong báo cáo tài chính</a>.</p>
+<div class="cited"><aside><p id="ev-3"><b>3</b> <span>Không cổ phiếu nào trông rẻ đứng vững sau khi được xem kỹ.</span> Lượt xem đầu tiên của một bộ lọc giá trị ngày 15/12/2026: 9 bị loại, 21 đưa vào theo dõi, 1 qua vòng đầu rồi trượt red team ngay trong ngày. <a href="../ledger/#C-cheap-screen-zero">Kiểm tra lại trước 31/3/2027</a></p></aside><p>Phần lớn ý tưởng dừng lại đâu đó giữa đường. Trong một lần chạy, bộ lọc giá trị đưa ra cả danh sách dài cổ phiếu trông rẻ, xem kỹ thì không mã nào còn là ứng viên mạnh.<sup class="ev"><a href="#ev-3" title="Không cổ phiếu nào trông rẻ đứng vững sau khi được xem kỹ">3</a></sup> Nhiều mã rẻ chỉ vì lợi nhuận đang ở đỉnh chu kỳ, hoặc vừa có một khoản thu bất thường. Đó mới là một bộ lọc trong một ngày, và loại chúng đi có đúng hay không thì phải chờ giá về sau mới biết.</p>
+</div><h2 id="giao-cho-một-agent-không-viết-bài-đi-tìm-chỗ-sai">Giao cho một agent không viết bài đi tìm chỗ sai</h2>
+<p>Để một agent làm từ đầu tới cuối thì nó hay tự thuyết phục chính nó: chọn cổ phiếu, viết lý do, rồi tự duyệt lệnh. Vì vậy bản nghiên cứu viết xong phải qua tay red team, một agent độc lập. Nó không tham gia viết luận điểm, chỉ được đọc, và phải kết thúc bằng một trong ba chữ: giữ, sửa hoặc bỏ.</p>
+<div class="cited"><aside><p id="ev-4"><b>4</b> <span>Red team hạ giá trị kỳ vọng của gần như mọi thương vụ.</span> Một đợt rà soát cả 13 thương vụ giả lập trong tháng 12/2026. Desk tự phân loại nguyên nhân; một thương vụ có thể có nhiều nguyên nhân. <a href="../ledger/#C-red-team-13">Kiểm tra lại trước 31/3/2027</a></p></aside><p>Mình từng cho nó soát lại toàn bộ các thương vụ giả lập đang có. Gần như thương vụ nào cũng bị hạ giá trị kỳ vọng, một cái bị đóng.<sup class="ev"><a href="#ev-4" title="Red team hạ giá trị kỳ vọng của gần như mọi thương vụ">4</a></sup> Có bản nghiên cứu chẳng có góc nhìn gì khác số đông, có bản xác định sai loại thương vụ, có bản coi lợi nhuận bất thường là bình thường. Hay gặp nhất là thừa nhận giá có thể giảm, nhưng không ghi ra một mức giảm ngang với những gì từng xảy ra. Còn ước tính thấp hơn có đúng hơn không thì chưa biết, vì lúc đó chưa thương vụ nào có kết quả.</p>
+</div><p>Qua được red team, ý tưởng tới một cổng do code giữ, nơi kiểm tra giá, mức lỗ xấu nhất và tỷ trọng. Lọt cổng rồi mới tới nhóm vận hành. Nhóm này theo dõi tin và danh mục, đặt lệnh giả lập, chưa có luận điểm thì không được mua. Nhóm này cũng không viết nhận định, như nhóm nghiên cứu không đặt lệnh. Hai nhóm chạy trong các phiên Claude Code riêng và chỉ trao đổi qua file.</p>
+<p>Phía trên còn một nhóm kiểm soát, giao mục tiêu tuần, chấm công việc mỗi ngày và khởi động lại chỗ nào bị kẹt. Hạn mức rủi ro thì do mình đặt. Việc gì ngoài luật phải vào hộp chờ duyệt, và không agent nào được duyệt yêu cầu của chính nó.</p>
+<h2 id="phần-chấm-điểm-thì-còn-phải-chờ">Phần chấm điểm thì còn phải chờ</h2>
+<div class="cited"><aside><p id="ev-5"><b>5</b> <span>Chưa nhận định nào của desk đến hạn chấm điểm.</span> Đợt tự rà soát độ chuẩn xác suất của desk ngày 20/12/2026. Đợt đầu tiên đến hạn vào tháng 6/2027. <a href="../ledger/#C-desk-unproven">Kiểm tra lại trước 30/6/2027</a></p></aside><p>Nhận định nào cũng kèm xác suất, để sau này thực tế chấm. Khổ nỗi mỗi nhận định phải nhiều tháng mới đến hạn, và lúc viết bài này chưa cái nào đến hạn cả.<sup class="ev"><a href="#ev-5" title="Chưa nhận định nào của desk đến hạn chấm điểm">5</a></sup> Kết quả giả lập trong thời gian ngắn thì không có nhiều ý nghĩa, nên mình không nêu ở đây.</p>
+</div><div class="cited"><aside><p id="ev-6"><b>6</b> <span>Phần lớn nghiên cứu của desk đã xong, một số vẫn đang chạy.</span> Trạng thái của từng ghi chú nghiên cứu, đếm ngày 23/12/2026. <a href="../ledger/#C-desk-studies">Kiểm tra lại trước 31/3/2027</a></p><p id="ev-7"><b>7</b> <span>Chưa thay đổi phương pháp nào vượt qua thử nghiệm.</span> Sổ thử nghiệm của desk, trạng thái mới nhất ngày 23/12/2026. Sửa lỗi là việc riêng và được làm ngay. <a href="../ledger/#C-desk-experiments">Kiểm tra lại trước 31/1/2027</a></p></aside><p>Phần lớn nghiên cứu thì đã xong<sup class="ev"><a href="#ev-6" title="Phần lớn nghiên cứu của desk đã xong, một số vẫn đang chạy">6</a></sup>, nhưng xong nghĩa là đã có kết luận, và kết luận thường gặp là ý tưởng không đứng vững. Desk còn có một nhóm chuyên tìm điểm yếu trong phương pháp để đề xuất sửa, mỗi lần một thay đổi. Lỗi thông thường thì sửa ngay, còn đổi phương pháp phải qua thử nghiệm, và tới giờ chưa thay đổi nào qua được, phần lớn còn đang chờ tới lượt thử.<sup class="ev"><a href="#ev-7" title="Chưa thay đổi phương pháp nào vượt qua thử nghiệm">7</a></sup> Vậy nên mình cũng chưa thể nói là desk biết tự cải tiến.</p>
+</div><p>Điều kiện dừng mình đã viết sẵn. Đến cuối năm 2028, nếu desk không bằng được một danh mục đơn giản gồm 60% chỉ số và 40% tiền gửi thì mình dừng, chuyển sang quỹ chỉ số với tiền gửi.</p>
+<p>Desk này cũng đã đổi hướng một lần rồi. Ban đầu nó được dựng để giao dịch giả lập phái sinh trong ngày. Sau một thời gian mình dừng phần đó và chuyển sang cổ phiếu, còn dữ liệu, sổ ghi và lịch giao dịch thì dùng lại được.</p>
+<h2 id="thử-với-một-công-ty-trước">Thử với một công ty trước</h2>
+<p>Ai cần tín hiệu mua bán thì desk kiểu này không hợp, vì câu nó trả lời nhiều nhất là chưa phải lúc. Nó còn đòi thời gian đọc: agent viết nhanh hơn mình đọc, và lỗi cũng dồn lại nhanh như vậy. Nếu bạn chỉ theo dõi vài mã thì một skill nghiên cứu với một agent phản biện là đủ, không cần dựng cả bốn nhóm.</p>
+<p>Lấy thư mục mẫu trong <a href="../cach-xay-dung-ai-agent-claude-code/">bài trước</a>, chọn một công ty bạn hiểu rõ, đặt báo cáo tài chính gần nhất vào <code>vault/sources/</code>. Viết một skill <code>research</code> bắt agent đọc cả báo cáo lẫn thuyết minh, viết ba kịch bản có xác suất, và nói rõ điều gì sẽ chứng minh nhận định sai. Rồi lưu agent dưới đây vào <code>.claude/agents/red-team.md</code>:</p>
+<pre><code>---
+name: red-team
+description: Phản biện một bản nghiên cứu trước khi lưu. Chỉ đọc, không sửa.
+tools: Read, Grep, Glob
+---
+Bạn không tham gia viết bản nghiên cứu này. Việc của bạn là tìm chỗ sai.
+Chỉ xét những gì đã viết và những gì kiểm tra được. Trả lời từng câu:
+
+1. Góc nhìn này khác số đông ở đâu? Nếu không khác, nói thẳng.
+2. Dữ kiện nào chưa có nguồn gốc rõ, hoặc chỉ lấy từ báo chí?
+3. Kịch bản xấu có tệ bằng lần tệ nhất trong lịch sử công ty không?
+4. Lợi nhuận đang dùng là bình thường, hay là đỉnh hoặc khoản bất thường?
+5. Còn lý do nào khác giải thích được mức giá này?
+
+Mỗi phản biện kèm bằng chứng và điều gì sẽ trả lời được nó.
+Kết thúc bằng một chữ: GIỮ, SỬA hoặc BỎ.
+</code></pre>
+<p>Cuối cùng, ghi một dự báo kiểm chứng được, ví dụ doanh thu quý tới có vượt một mức cụ thể không, rồi chờ. Khi một công ty chạy đã ổn thì thêm công ty thứ hai. Lớp kiểm soát chỉ cần tới khi agent viết nhiều hơn mức bạn đọc kịp.</p>
+</div>
+<aside class="ask"><h2>Hỏi bạn đọc</h2><p>Với một desk như thế này, câu hỏi đầu tiên bạn muốn nó trả lời về một công ty là gì?</p>
+</aside></div>
+</article>
+<section class="band grey"><div class="wrap"><h2>Câu hỏi gần với bài này</h2><div class="near"><article><h3><a href="../cach-xay-dung-ai-agent-claude-code/">Cách xây dựng AI agent với Claude Code bằng một thư mục</a></h3><p>Một thư mục năm phần, không cần framework riêng. Có bản mẫu để tải về.</p></article><article><h3><a href="../co-nen-mua-co-phieu-tran/">Cổ phiếu trần nhiều phiên liên tiếp có nên mua không?</a></h3><p>Trên giấy thì lời. Theo giá thật sự mua được và sau phí thì không còn gì.</p></article><article><h3><a href="../cach-xem-no-trai-phieu-doanh-nghiep/">Cách xem nợ trái phiếu của một công ty trong báo cáo tài chính</a></h3><p>Trong thuyết minh, mục vay và nợ thuê tài chính, cộng cả ngắn hạn lẫn dài hạn.</p></article></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div class="who"><img src="../static/logo-light.svg" alt="" width="34" height="34"><p>Solo quant ở đây là một cách làm: lấy tư duy hệ thống và định lượng làm nền tảng. Mình không tự nhận là quant chính hiệu, có bằng cấp hay làm ở một firm nào.</p></div>
+  <p class="links">
+    <a href="../about/">Thêm về mình</a>
+    <a href="../ledger/">Sổ bằng chứng</a>
+<a href="../feed.xml">Feed</a><a href="https://github.com/minhlucvan">GitHub</a><a href="https://www.linkedin.com/in/minh-luc-van-2880b5113/">LinkedIn</a>  </p>
+</div></footer>
+</body>
+</html>
