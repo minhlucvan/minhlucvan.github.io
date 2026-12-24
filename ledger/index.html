@@ -46,6 +46,13 @@
 <div class="wrap">
 <dl class="grades"><div><dt>Dữ liệu để riêng</dt><dd>Kiểm tra trên dữ liệu để riêng trước khi chọn quy tắc.</dd></div><div><dt>Backtest</dt><dd>Kiểm tra trên dữ liệu quá khứ, không để riêng phần nào.</dd></div><div><dt>Tự kiểm tra</dt><dd>Phép đếm hoặc kiểm tra chính hệ thống của mình.</dd></div><div><dt>Bên ngoài</dt><dd>Số liệu do bên khác công bố, đã mở và đọc.</dd></div></dl>
 <ol class="ledger">
+  <li id="C-a50-night" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Phần còn lại của biến động đêm China A50 sau khi Việt Nam mở cửa không đủ bù chi phí</h2>
+    <p class="num">Trước phí +5,0 và +6,4 tick mỗi lệnh trong 2018 đến 2022 và 2023 đến 2026; chi phí 7,1 tick. Khoảng một nửa biến động đêm đã nằm trong giá mở cửa</p>
+    <p class="note">Đi theo những đêm China A50 biến động lớn trên VN30F1M trong phiên sáng: 470 và 296 lệnh.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../edge-trong-trading-la-gi/">Edge trong trading là gì, và làm sao biết nó có thật?</a></p></div>
+  </li>
   <li id="C-agree-holdout" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
     <div><h2>Khối ngoại mua cùng chiều ở cổ phiếu và futures trông có ích, rồi hỏng trên dữ liệu mới hơn</h2>
@@ -115,6 +122,13 @@
     <p class="num">Trần 0,45%; MBS 0,08%, VNDIRECT 0,10%, SSI 0,15% với tài khoản tự đặt lệnh online</p>
     <p class="note">Trang biểu phí của chính ba công ty, đọc ngày 24/12/2026; mức trần theo báo Chính phủ đưa tin Thông tư 102/2021/TT-BTC.</p>
     <p class="note">Kiểm tra lại trước 30/6/2027. Dùng trong: <a href="../backtest-chung-khoan-viet-nam/">Backtest chứng khoán Việt Nam: đưa T+2, biên độ, thuế và phí vào code</a></p></div>
+  </li>
+  <li id="C-btc-weekend" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Bitcoin cuối tuần không nói gì về VN30F1M thứ Hai, rồi trông rất đẹp trong 17 ngày</h2>
+    <p class="num">+4,9 tick mỗi lệnh so với +1,2 ở các thứ Hai tương tự trong 2018 đến 2022 (40 lệnh); +79,4 so với +4,7 trong 2023 đến 2026 (17 lệnh, 71% thắng, t 1,79)</p>
+    <p class="note">Đi theo hướng của bitcoin khi cuối tuần biến động từ 5% trở lên. Đã trừ chi phí.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../edge-trong-trading-la-gi/">Edge trong trading là gì, và làm sao biết nó có thật?</a></p></div>
   </li>
   <li id="C-buyback-windows" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
@@ -256,6 +270,13 @@
     <p class="note">Tự đếm trong kho mã riêng của desk ngày 23/12/2026, một tháng sau commit đầu tiên.</p>
     <p class="note">Kiểm tra lại trước 31/3/2027. Dùng trong: <a href="../cach-xay-dung-ai-agent-claude-code/">Cách xây dựng AI agent với Claude Code bằng một thư mục</a></p></div>
   </li>
+  <li id="C-dividend-cash" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>VN30F1M không tăng quanh ngày các công ty VN30 trả cổ tức tiền mặt</h2>
+    <p class="num">16 ngày trả cổ tức dồn trong 2024 đến 2026: −153,8 tick mỗi lệnh long ba phiên, so với +6,4 ở phiên thường (t −1,93)</p>
+    <p class="note">Những ngày có từ hai công ty VN30 trở lên trả cổ tức. Đã trừ chi phí. Phiên bản tính theo độ lớn cổ tức thì không khác phiên thường.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../edge-trong-trading-la-gi/">Edge trong trading là gì, và làm sao biết nó có thật?</a></p></div>
+  </li>
   <li id="C-dividend-tax" class="sourced">
     <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
     <div><h2>Cổ tức tiền mặt chịu thuế 5%, cổ tức bằng cổ phiếu thì tới lúc bán mới tính thuế</h2>
@@ -387,7 +408,7 @@
     <div><h2>Hiệu ứng ngày thanh toán Tokyo ở USD/JPY đã phai sau giai đoạn khám phá</h2>
     <p class="num">+2,11 bp so với đối chứng (t 2,30) giai đoạn 2003–2016; +0,61 bp (t 0,75) giai đoạn 2017–2026</p>
     <p class="note">Giá theo giờ, chi phí khứ hồi 1,5 bp, kế hoạch được niêm phong trước khi chạy.</p>
-    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../vi-sao-chien-luoc-giao-dich-that-bai/">Vì sao phần lớn chiến lược giao dịch thất bại khi đem kiểm chứng?</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../edge-trong-trading-la-gi/">Edge trong trading là gì, và làm sao biết nó có thật?</a>, <a href="../vi-sao-chien-luoc-giao-dich-that-bai/">Vì sao phần lớn chiến lược giao dịch thất bại khi đem kiểm chứng?</a></p></div>
   </li>
   <li id="C-grossman-stiglitz" class="sourced">
     <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
@@ -478,7 +499,7 @@
     <div><h2>Độ dài trung bình lời nhất trước 2013 không còn lời nhất sau đó</h2>
     <p class="num">29 độ dài từ 20 đến 300 phiên: trước 2013 lời nhất là 30 phiên (31,1%/năm), từ 2013 là 140 phiên (10,1%/năm); tương quan thứ hạng giữa hai giai đoạn −0,62</p>
     <p class="note">VNINDEX giá đóng cửa, 8/2002 đến 12/2026; trung bình đơn giản, khớp ở giá đóng cửa phiên sau, 0,25% mỗi lần đổi, tiền mặt hưởng 5%. Chạy sau khi đã biết kết quả chính.</p>
-    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../chi-bao-hieu-qua-nhat-vnindex/">Chỉ báo nào hiệu quả nhất trên VNINDEX? So MA200, MACD, RSI và Bollinger</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../edge-trong-trading-la-gi/">Edge trong trading là gì, và làm sao biết nó có thật?</a>, <a href="../chi-bao-hieu-qua-nhat-vnindex/">Chỉ báo nào hiệu quả nhất trên VNINDEX? So MA200, MACD, RSI và Bollinger</a></p></div>
   </li>
   <li id="C-ma200-false-alarms" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
@@ -627,6 +648,13 @@
     <p class="note">Một doanh nghiệp niêm yết lớn, báo cáo tài chính quý 3/2026, kiểm tra ngày 17/12/2026.</p>
     <p class="note">Kiểm tra lại trước 31/3/2027. Dùng trong: <a href="../cach-xem-no-trai-phieu-doanh-nghiep/">Cách xem nợ trái phiếu của một công ty trong báo cáo tài chính</a>, <a href="../dung-ai-phan-tich-co-phieu/">Dùng AI phân tích cổ phiếu: cách mình dựng một desk nghiên cứu tự động</a></p></div>
   </li>
+  <li id="C-prior-and-pass" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
+    <div><h2>Ý tưởng vốn ít khả năng đúng thì đạt một phép thử rồi vẫn thường là sai</h2>
+    <p class="num">Tỷ lệ ý tưởng đạt là thật sau một phép thử: 14%, 46% và 84% khi ban đầu có 1%, 5% và 25% là thật; sau phép thử độc lập thứ hai: 72%, 93% và 99%</p>
+    <p class="note">Phép tính, không phải dữ liệu thị trường. Giả định một phép thử để lọt 5% ý tưởng vô dụng và 80% ý tưởng thật.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../edge-trong-trading-la-gi/">Edge trong trading là gì, và làm sao biết nó có thật?</a></p></div>
+  </li>
   <li id="C-profit-jumps" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Dữ liệu để riêng</span></div>
     <div><h2>Mua nhóm tăng lợi nhuận mạnh nhất sau khi công bố thua thị trường</h2>
@@ -688,7 +716,7 @@
     <div><h2>Phần lớn nghiên cứu giao dịch đã đăng ký của chúng tôi bị bác bỏ</h2>
     <p class="num">275 nghiên cứu: 181 bị bác bỏ, 6 đạt</p>
     <p class="note">Sổ đăng ký nghiên cứu nội bộ, đếm ngày 22/12/2026. Phần còn lại là mô tả, đang mở, ứng viên hoặc bỏ dở.</p>
-    <p class="note">Kiểm tra lại trước 31/3/2027. Dùng trong: <a href="../thuyet-thi-truong-hieu-qua/">Thuyết thị trường hiệu quả và cách tìm edge ở chứng khoán Việt Nam</a>, <a href="../vi-sao-chien-luoc-giao-dich-that-bai/">Vì sao phần lớn chiến lược giao dịch thất bại khi đem kiểm chứng?</a>, <a href="../tu-developer-sang-trading/">Từ developer sang trading: ba điều mình ước đã biết sớm hơn</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/3/2027. Dùng trong: <a href="../thuyet-thi-truong-hieu-qua/">Thuyết thị trường hiệu quả và cách tìm edge ở chứng khoán Việt Nam</a>, <a href="../edge-trong-trading-la-gi/">Edge trong trading là gì, và làm sao biết nó có thật?</a>, <a href="../vi-sao-chien-luoc-giao-dich-that-bai/">Vì sao phần lớn chiến lược giao dịch thất bại khi đem kiểm chứng?</a>, <a href="../tu-developer-sang-trading/">Từ developer sang trading: ba điều mình ước đã biết sớm hơn</a></p></div>
   </li>
   <li id="C-rule-changes" class="sourced">
     <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
@@ -857,6 +885,13 @@
     <p class="num">Lợi nhuận trung vị 0; 61% từng rơi ít nhất 30% từ đỉnh</p>
     <p class="note">9.375 lượt nắm giữ 12 tháng các cổ phiếu HOSE thanh khoản, 2013 đến 2024.</p>
     <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../quy-tac-dau-tu-nao-hieu-qua/">Trailing stop, chốt lời từng phần, mua cổ phiếu mạnh: quy tắc nào hiệu quả?</a></p></div>
+  </li>
+  <li id="C-up-down-model" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Mô hình cho xác suất tăng, đi ngang, giảm không hơn gì tần suất thường gặp</h2>
+    <p class="num">Kỹ năng so với tần suất thường gặp: −0,2% và −0,8% cho hai mô hình trong 2023 đến 2026; số không nghĩa là không có kỹ năng</p>
+    <p class="note">Bản mình dựng lại từ một phương pháp được quảng bá: hướng VNINDEX năm phiên từ độ nhiễu, trend, dòng tiền, vị trí trong range và độ lệch. 967 phiên, chấm bằng ranked probability score.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../edge-trong-trading-la-gi/">Edge trong trading là gì, và làm sao biết nó có thật?</a></p></div>
   </li>
   <li id="C-value-within-sector" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
