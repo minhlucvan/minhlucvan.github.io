@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Có nên mua cổ phiếu trần nhiều phiên liên tiếp? · The Solo Quant</title>
+<meta name="description" content="Trên giấy thì cổ phiếu trần ba phiên liền còn hơn VNINDEX trên 5% trong 20 phiên sau đó. Tính theo giá thật sự mua được và trừ phí thì không còn gì, trong khi khả năng gặp một cú giảm sâu cao hơn gấp đôi mua ngày thường.">
+<meta property="og:title" content="Có nên mua cổ phiếu trần nhiều phiên liên tiếp?">
+<meta property="og:description" content="Trên giấy thì cổ phiếu trần ba phiên liền còn hơn VNINDEX trên 5% trong 20 phiên sau đó. Tính theo giá thật sự mua được và trừ phí thì không còn gì, trong khi khả năng gặp một cú giảm sâu cao hơn gấp đôi mua ngày thường.">
+<meta property="og:site_name" content="The Solo Quant">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://minhlucvan.github.io/static/share.vi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://minhlucvan.github.io/co-nen-mua-co-phieu-tran/">
+<link rel="alternate" hreflang="en" href="https://minhlucvan.github.io/en/backtest-prices-you-cannot-get/">
+<link rel="alternate" hreflang="vi" href="https://minhlucvan.github.io/co-nen-mua-co-phieu-tran/">
+<link rel="alternate" hreflang="x-default" href="https://minhlucvan.github.io/co-nen-mua-co-phieu-tran/">
+<link rel="alternate" type="application/atom+xml" title="The Solo Quant (vi)" href="../feed.xml">
+<link rel="icon" href="../static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../static/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung</a>
+<header class="topbar wrap">
+  <a class="name" href="../index.html"><img src="../static/logo.svg" alt="" width="34" height="34">The Solo Quant</a>
+  <nav aria-label="Chính">
+<a href="../ai-agent/index.html">AI agent</a>
+<a href="../quant/index.html" aria-current="true">Quant</a>
+<a href="../dau-tu/index.html">Đầu tư</a>
+<a href="../chia-se/index.html">Chia sẻ</a>
+    <a href="../about/index.html">Giới thiệu</a>
+  </nav>
+  <a class="lang" href="../en/backtest-prices-you-cannot-get/index.html" hreflang="en" lang="en">English</a>
+</header>
+<main id="main">
+<article>
+<header class="wrap title">
+  <p class="where"><a href="../quant/index.html">Quant</a></p>
+  <h1>Có nên mua cổ phiếu trần nhiều phiên liên tiếp?</h1>
+  <p class="abstract">Trên giấy thì cổ phiếu trần ba phiên liền còn hơn VNINDEX trên 5% trong 20 phiên sau đó. Tính theo giá thật sự mua được và trừ phí thì không còn gì, trong khi khả năng gặp một cú giảm sâu cao hơn gấp đôi mua ngày thường.</p>
+  <p class="by"><span>Minh Luc Van</span> <time datetime="2026-12-24">24/12/2026</time> <span>3 phút đọc</span><br>Bài viết là chia sẻ cá nhân, không phải lời khuyên đầu tư hay mua bán. Kết quả trong quá khứ không dự báo tương lai.</p>
+</header>
+<figure class="lead tone-plate"><div class="wrap"><div class="art" role="img" aria-label="Ba phiên trần liên tiếp, rồi giá mở cửa nhảy lên trên giá đóng cửa hôm trước. Vạch xanh là mức giá đầu tiên người mua có thể khớp."><svg viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg"><rect class="ink" x="200" y="330" width="70" height="60"/><rect class="ink" x="310" y="270" width="70" height="60"/><rect class="ink" x="420" y="210" width="70" height="60"/><rect class="blue" x="590" y="120" width="70" height="8"/><rect class="grey" x="590" y="128" width="70" height="40"/><rect class="grey" x="680" y="150" width="70" height="46"/><rect class="grey" x="770" y="170" width="70" height="30"/><rect class="grey" x="860" y="186" width="70" height="44"/><path class="line" d="M160 390L1040 390"/></svg></div><figcaption class="cap">Ba phiên trần liên tiếp, rồi giá mở cửa nhảy lên trên giá đóng cửa hôm trước. Vạch xanh là mức giá đầu tiên người mua có thể khớp.</figcaption></div></figure>
+<div class="wrap"><div class="body"><div class="cited"><aside><p id="ev-1"><b>1</b> <span>Cổ phiếu trên HOSE chỉ được lên xuống tối đa 7% trong một phiên thường.</span> Bài báo ngày 12/11/2026 dẫn Quyết định 22/QĐ-HĐTV ngày 16/3/2026. <a href="../ledger/index.html#C-hose-limit-7">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Mua một mã đang trần liên tục có lý lẽ nghe khá ổn. Mỗi phiên, một cổ phiếu HOSE chỉ được tăng tối đa 7% so với giá tham chiếu.<sup class="ev"><a href="#ev-1" title="Cổ phiếu trên HOSE chỉ được lên xuống tối đa 7% trong một phiên thường">1</a></sup> Khi giá đã chạm trần mà vẫn nhiều người muốn mua, bên bán gần như trống và lệnh mua phải xếp hàng. Giá không lên thêm được trong phiên, nên có thể phần lực mua còn lại sẽ dồn sang những phiên sau.</p>
+</div><p>Mình viết quy tắc ra trước khi chạy. Lấy nhóm cổ phiếu tầm giữa trên HOSE, xếp theo giá trị giao dịch, chờ một mã đóng cửa sát trần ba phiên liền thì mua và giữ 20 phiên. Kết quả đem so với VNINDEX trong cùng khoảng thời gian, để khỏi nhầm một thị trường đang lên với edge (lợi thế thật) của quy tắc. Trên dữ liệu từ năm 2013 đến cuối năm 2026, mức hơn trung bình là 5,3%.</p>
+<p>Con số ấy dựa trên một giả định rất quen: khớp ngay tại giá đóng cửa của phiên có signal (tín hiệu mua). Backtest hay viết như vậy vì dễ code và dữ liệu nào cũng có giá đóng cửa. Nhưng với cổ phiếu trần, đó lại là lúc gần như không có ai bán. Mình giữ nguyên tập sự kiện và tính lại, mỗi lần đổi một giả định cho gần với giao dịch thật hơn.</p>
+<figure class="bars"><div class="row"><span class="lab">Giá đóng cửa phiên trần thứ ba</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:100.00%"></i></span><span class="val">5,3%</span></span></div><div class="row"><span class="lab">Chỉ tính các mã mua được sáng hôm sau</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:69.81%"></i></span><span class="val">3,7%</span></span></div><div class="row"><span class="lab">Mua ở giá mở cửa hôm sau</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:16.98%"></i></span><span class="val">0,9%</span></span></div><div class="row"><span class="lab">Trừ thêm phí và slippage</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:0.00%"></i></span><span class="val">0,0%</span></span></div><figcaption>Mức hơn VNINDEX trung bình sau 20 phiên, theo từng giả định về giá mua.</figcaption></figure><h2 id="phần-lãi-nằm-trong-đêm-trước-khi-mình-kịp-mua">Phần lãi nằm trong đêm, trước khi mình kịp mua</h2>
+<p>Trước hết phải bỏ những mã mà sáng hôm sau mở cửa đã ở giá trần, vì lúc đó cũng không mua được. Số này chỉ chiếm khoảng một phần tám, nhưng lại là nhóm tăng mạnh nhất về sau, nên bỏ đi là mức hơn VNINDEX tụt hẳn. Đây là một dạng selection bias (thiên lệch do cách chọn mẫu) nằm ngay trong việc khớp lệnh. Mã nào nhiều người muốn bán thì lệnh của mình khớp, mã nào không ai chịu bán thì mình trượt. Backtest mua đều tất cả, còn thị trường chỉ giao cho mình phần kém hơn.</p>
+<p>Những mã còn lại thì mua được, nhưng không phải ở giá hôm trước. Trung bình chúng mở cửa cao hơn giá đóng cửa phiên trần thứ ba khoảng 2,5%, và đây là chỗ khoản lãi mất nhiều nhất. Phần tăng qua đêm thuộc về người đang giữ cổ phiếu. Người mới mua phải trả nó ngay từ đầu, rồi sau đó hầu như không còn gì để hưởng: tính từ giá mở cửa, mức hơn VNINDEX chưa tới 1%.</p>
+<div class="cited"><aside><p id="ev-2"><b>2</b> <span>Sau ba phiên trần, khoản lãi trên giấy biến mất khi tính theo giá mua được.</span> Cổ phiếu HOSE xếp hạng 31 đến 150 theo giá trị giao dịch, ba phiên liền đóng cửa tăng từ 6,5%, 2013 đến 11/2026; 337 lần. <a href="../ledger/index.html#C-ceiling-paper-gain">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Phí môi giới, thuế bán và slippage (chênh lệch giữa giá dự tính và giá khớp) lấy nốt chỗ đó, vì mỗi vòng mua bán tốn gần 1%. Kết quả cuối cùng là con số không.<sup class="ev"><a href="#ev-2" title="Sau ba phiên trần, khoản lãi trên giấy biến mất khi tính theo giá mua được">2</a></sup> Ngay cả số không này có lẽ vẫn còn lạc quan. Dữ liệu theo ngày không cho biết ở giá mở cửa mua được bao nhiêu cổ phiếu, và mẫu chỉ gồm những công ty còn niêm yết.</p>
+</div><p>Nếu mình chỉ nhớ trừ phí mà để nguyên giá đóng cửa, backtest vẫn báo lãi hơn 4% mỗi lượt. Trông nó đã có vẻ cẩn thận, và lỗi chính thì vẫn nằm im trong đó.</p>
+<h2 id="lãi-thì-hết-cú-giảm-sâu-thì-còn">Lãi thì hết, cú giảm sâu thì còn</h2>
+<div class="cited"><aside><p id="ev-3"><b>3</b> <span>Cổ phiếu mua sau ba phiên trần giảm sâu thường gấp đôi bình thường.</span> Cổ phiếu HOSE xếp hạng 31 đến 150 theo giá trị giao dịch, ba phiên liền đóng cửa tăng từ 6,5%, 2013 đến 11/2026; 337 lần. So với 20.597 lượt mua thường. <a href="../ledger/index.html#C-ceiling-crash-risk">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Trung bình bằng không dễ làm người ta nghĩ mua kiểu này cùng lắm là hòa. Thực ra trong 60 phiên sau khi mua, khả năng có lúc giá đóng cửa thấp hơn giá mua quá 30% là khoảng một phần sáu, cao hơn gấp đôi so với mua cùng nhóm cổ phiếu vào ngày bất kỳ.<sup class="ev"><a href="#ev-3" title="Cổ phiếu mua sau ba phiên trần giảm sâu thường gấp đôi bình thường">3</a></sup></p>
+</div><figure class="bars"><div class="row"><span class="lab">Mua sau ba phiên trần</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:100.00%"></i></span><span class="val">16%</span></span></div><div class="row"><span class="lab">Mua ngày bất kỳ</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:43.75%"></i></span><span class="val">7%</span></span></div><figcaption>Khả năng cổ phiếu giảm quá 30% so với giá mua trong 60 phiên.</figcaption></figure><p>Tỷ lệ thật có lẽ còn cao hơn. Mẫu không có những mã đã hủy niêm yết, trong khi một cổ phiếu từng bị đẩy trần nhiều phiên rồi sụp đổ chính là loại dễ vắng mặt. Dân quant gọi đó là survivorship bias (chỉ nhìn thấy những mã sống sót), và ở nhóm này thì khó mà bỏ qua.</p>
+<div class="cited"><aside><p id="ev-4"><b>4</b> <span>Mua sau ba phiên trần cho kết quả kém trước 2020 và tốt sau đó.</span> Cổ phiếu HOSE xếp hạng 31 đến 150 theo giá trị giao dịch, ba phiên liền đóng cửa tăng từ 6,5%, 2013 đến 11/2026; 337 lần. Đã trừ phí. <a href="../ledger/index.html#C-ceiling-two-eras">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Con số trung bình còn che một chuyện nữa. So với mua cùng nhóm vào ngày thường, quy tắc này kém hẳn trong giai đoạn 2013 đến 2019, rồi hơn hẳn từ năm 2020.<sup class="ev"><a href="#ev-4" title="Mua sau ba phiên trần cho kết quả kém trước 2020 và tốt sau đó">4</a></sup> Ai chỉ có dữ liệu vài năm gần đây sẽ thấy một quy tắc tốt. Mình không có cơ sở để nói giai đoạn nào giống tương lai hơn, nên không tin con số gộp của cả hai.</p>
+</div><h2 id="phiếu-hỏi-về-giá-khớp">Phiếu hỏi về giá khớp</h2>
+<p>Mình mới thử một kiểu mua với một thời gian giữ, nên kết quả không cho biết người đang có sẵn cổ phiếu nên làm gì. Còn chuyện giá khớp thì theo mình, signal nào xuất hiện lúc giá đang chạy mạnh cũng nên bị hỏi, vì giá đẹp nhất thường rơi vào lúc ít người chịu giao dịch với mình nhất. Mấy câu dưới đây nên trả lời trước khi xem Sharpe hay lợi nhuận.</p>
+<pre><code class="language-prompt">KIỂM TRA GIÁ KHỚP
+
+1. Signal biết được lúc nào?
+   ____ (giờ, phiên)
+2. Giá đầu tiên đặt lệnh được
+   sau lúc đó?  ____
+3. Lúc đó giá có ở trần, sàn
+   hay không có bên bán?
+   [ ] Có: bỏ lượt mua này
+4. Chạy lại ba lần:
+   a. giá của signal       ____
+   b. giá ở câu 2          ____
+   c. b, trừ phí, slippage ____
+5. Lượt bị bỏ có lãi hơn
+   lượt khớp được?         ____
+   Nếu có: phần lãi đó
+   không thuộc về mình.
+</code></pre>
+<p>Câu 5 hay bị bỏ qua. Nếu các lượt không khớp được có kết quả tốt hơn hẳn, một backtest cho rằng lúc nào cũng khớp sẽ đẹp hơn thực tế, kể cả khi mức giá được ghi đúng.</p>
+</div>
+<aside class="ask"><h2>Hỏi bạn đọc</h2><p>Backtest của bạn đang giả định khớp ở giá nào, và lúc đó có ai bán cho bạn không?</p>
+</aside></div>
+</article>
+<section class="band grey"><div class="wrap"><h2>Câu hỏi gần với bài này</h2><div class="near"><article><h3><a href="../loi-thuong-gap-khi-backtest/index.html">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a></h3><p>Thử đủ nhiều thì số ngẫu nhiên cũng cho backtest đẹp. Có bảy câu hỏi để tự kiểm tra.</p></article><article><h3><a href="../cach-xay-dung-ai-agent-claude-code/index.html">Cách xây dựng AI agent với Claude Code bằng một thư mục</a></h3><p>Một thư mục năm phần, không cần framework riêng. Có bản mẫu để tải về.</p></article><article><h3><a href="../dong-ho-dau-tu-merrill-lynch/index.html">Đồng hồ đầu tư Merrill Lynch có đúng với chứng khoán Việt Nam không?</a></h3><p>Đúng một phần: những tháng báo Đình lạm thường đi trước một nửa năm xấu.</p></article></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div class="who"><img src="../static/logo-light.svg" alt="" width="34" height="34"><p>Solo quant ở đây là một cách làm: lấy tư duy hệ thống và định lượng làm nền tảng. Mình không tự nhận là quant chính hiệu, có bằng cấp hay làm ở một firm nào.</p></div>
+  <p class="links">
+    <a href="../about/index.html">Thêm về mình</a>
+    <a href="../ledger/index.html">Sổ bằng chứng</a>
+<a href="../feed.xml">Feed</a><a href="https://github.com/minhlucvan">GitHub</a><a href="https://www.linkedin.com/in/minh-luc-van-2880b5113/">LinkedIn</a>  </p>
+</div></footer>
+</body>
+</html>

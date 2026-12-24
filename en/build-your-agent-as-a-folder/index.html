@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to build an AI agent with Claude Code, using one folder · The Solo Quant</title>
+<meta name="description" content="An AI agent that works every day can be just a folder with five parts and no framework of its own, and there is a starter folder to download and run. Four of the parts are fairly easy to build; the one that helps an agent improve over time I have not fully solved.">
+<meta property="og:title" content="How to build an AI agent with Claude Code, using one folder">
+<meta property="og:description" content="An AI agent that works every day can be just a folder with five parts and no framework of its own, and there is a starter folder to download and run. Four of the parts are fairly easy to build; the one that helps an agent improve over time I have not fully solved.">
+<meta property="og:site_name" content="The Solo Quant">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://minhlucvan.github.io/static/share.en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://minhlucvan.github.io/en/build-your-agent-as-a-folder/">
+<link rel="alternate" hreflang="en" href="https://minhlucvan.github.io/en/build-your-agent-as-a-folder/">
+<link rel="alternate" hreflang="vi" href="https://minhlucvan.github.io/cach-xay-dung-ai-agent-claude-code/">
+<link rel="alternate" hreflang="x-default" href="https://minhlucvan.github.io/cach-xay-dung-ai-agent-claude-code/">
+<link rel="alternate" type="application/atom+xml" title="The Solo Quant (en)" href="../../en/feed.xml">
+<link rel="icon" href="../../static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../static/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar wrap">
+  <a class="name" href="../../en/index.html"><img src="../../static/logo.svg" alt="" width="34" height="34">The Solo Quant</a>
+  <nav aria-label="Main">
+<a href="../../en/ai-agents/index.html" aria-current="true">AI agents</a>
+<a href="../../en/quant/index.html">Quant</a>
+<a href="../../en/investing/index.html">Investing</a>
+<a href="../../en/notes/index.html">Notes</a>
+    <a href="../../en/about/index.html">About</a>
+  </nav>
+  <a class="lang" href="../../cach-xay-dung-ai-agent-claude-code/index.html" hreflang="vi" lang="vi">Tiếng Việt</a>
+</header>
+<main id="main">
+<article>
+<header class="wrap title">
+  <p class="where"><a href="../ai-agents/index.html">AI agents</a> <a class="quiet" href="../ai-agents/index.html#build-an-agent">Build your own agent, part 1</a></p>
+  <h1>How to build an AI agent with Claude Code, using one folder</h1>
+  <p class="abstract">An AI agent that works every day can be just a folder with five parts and no framework of its own, and there is a starter folder to download and run. Four of the parts are fairly easy to build; the one that helps an agent improve over time I have not fully solved.</p>
+  <p class="by"><span>Minh Luc Van</span> <time datetime="2026-12-24">24 December 2026</time> <span>6 min read</span> <a href="../../cach-xay-dung-ai-agent-claude-code/index.html" hreflang="vi">The Vietnamese version is the original</a><br>This article shares my personal views. It is not investment advice or a recommendation to buy or sell. Past results do not predict future ones.</p>
+</header>
+<figure class="wrap photo"><img src="cover.webp" alt="Illustration made with AI: a whole workshop inside one folder, with a blue thread carrying results back to where the work began." width="1600" height="686"><figcaption class="cap">Illustration made with AI: a whole workshop inside one folder, with a blue thread carrying results back to where the work began.</figcaption></figure><div class="wrap"><div class="body"><p>&quot;An agent is a folder&quot; is hard to picture, so here is <a href="agent-folder.zip">a starter folder (.zip)</a> to open and look around in. It holds a small forecasting agent: you ask about something that is going to happen, it gives a probability and a reason, and when the date comes the answer is checked against reality. It is free to use and change, and needs only Python 3.10 or later and Claude Code. Unzipped, it looks like this:</p>
+<pre><code>your-agent/
+├── CLAUDE.md          1. rules: who the agent is, what it must not do
+├── .claude/skills/    2. skills: the steps for each kind of work
+├── tools/             3. tools: every calculation, every write
+├── vault/             4. vault: what the agent has learned
+└── records/           5. learning loop: the record that reality grades
+</code></pre>
+<p>It is all text files and a few small scripts. Open the folder with Claude Code, and it reads the files and works by them. Over the past few months I have built agents for stock research, property valuation, video and software in this way.</p>
+<p>This works because tools such as Claude Code, Codex and Gemini CLI already do the difficult engineering: calling tools, reading files, running commands, asking for permission. What they don't know is your work, meaning what matters, which step comes first, which figures can be trusted, and what went wrong last time. All of that can be written down in files. Git then lets you review and undo changes, a better model can take over the same folder, and a new agent can start as a copy. My crypto research desk began as a copy of the stock desk.</p>
+<p>Some jobs should not be done this way, and it is better to know that before giving up an evening. A product serving thousands of people who need fast, cheap answers deserves proper software. Each turn takes an agent from a few seconds to several minutes, so anything that needs an instant response is a poor fit too. And data from clients who must be kept apart does not belong in one folder, since anyone who can open it can see everything.</p>
+<h2 id="read-claudemd-and-the-permissions-before-running-anything">Read <code>CLAUDE.md</code> and the permissions before running anything</h2>
+<p><code>CLAUDE.md</code> is the file Claude Code reads first. It should hold only what is always true: who the agent is, a few hard rules, and where to find the rest. Rules should be short enough to remember. The one I use most is &quot;the agent judges, the script keeps the numbers&quot;.</p>
+<div class="cited"><aside><p id="ev-1"><b>1</b> <span>My oldest agent&#x27;s rule file grew ten times longer.</span> Line count of the file&#x27;s first version (11 July 2026) and its latest (5 December 2026). <a href="../ledger/index.html#C-rulebook-bloat">Recheck by 31 March 2027</a></p></aside><p>This file swells easily, and I let mine swell. With my oldest agent, every lesson went in here, and within a few months it had grown from under a hundred lines to ten times that.<sup class="ev"><a href="#ev-1" title="My oldest agent&#x27;s rule file grew ten times longer">1</a></sup> I never measured what the extra length cost, but by then it was still describing a design I had dropped. That is why the starter folder has a script that reports an error once the rule file passes 100 lines.</p>
+</div><p>Next, read <code>.claude/settings.json</code>, which says what the agent is allowed to do. It may edit its own skills and notes, but an agent that can edit its own folder can also break it. Here, Claude Code refuses if the agent turns its file-editing tools on the record or the rule file. I tried both, and both were blocked. Recording the outcome of a forecast waits for your approval, and a script detects any line of the record that was edited by hand.</p>
+<p>There are still holes. File permissions do not stop every shell command, and tools other than Claude Code do not read this permission file. So don't let an agent send messages, spend money or place orders without your approval.</p>
+<p>When you have read both, open a terminal in the folder, run <code>git init</code> and make a first commit, so there is something to go back to. Then run <code>python3 tools/test_agent.py</code>. The last line should be <code>OK</code>.</p>
+<h2 id="type-start-and-make-a-first-forecast">Type &quot;start&quot; and make a first forecast</h2>
+<p>Type <code>claude</code>, then enter &quot;start&quot;. Pick a few small things that will be settled within the week, such as whether it will rain or whether a task will be done on time.</p>
+<p>From here the agent follows a skill, a file that lists the steps for one kind of work, with an introduction that tells it when the skill applies. General advice like &quot;research this carefully&quot; has little effect. A good skill says which command to run, where the result goes and what counts as finished. One step in the forecasting skill reads:</p>
+<blockquote>
+<p>Write the strongest reason you could be wrong. Move the probability if it carries weight.</p>
+</blockquote>
+<p>Once it has a probability, the agent does not write to the record itself. It has to call a script in <code>tools/</code>. A language model can get a sum wrong and still sound certain, so scores, valuations and statistics are left to scripts, and the scripts need tests. The script also acts as a gatekeeper: it turns away a forecast with no reason, and it will not change an outcome once recorded.</p>
+<div class="cited"><aside><p id="ev-2"><b>2</b> <span>My research desk&#x27;s vault holds thousands of linked notes.</span> Our own count of the desk&#x27;s private repository on 23 December 2026, one month after its first commit. <a href="../ledger/index.html#C-desk-vault-size">Recheck by 31 March 2027</a></p></aside><p>That leaves <code>vault/</code>, a set of linked markdown notes with one idea in each. The agent reads the index and then opens only what it needs, and you can read it in Obsidian or any editor. On the first evening it is almost empty. It can fill up fast: my research desk's vault had several thousand notes within a month.<sup class="ev"><a href="#ev-2" title="My research desk&#x27;s vault holds thousands of linked notes">2</a></sup> That many notes does not make it good. What makes it usable is that I settled on a few types of note beforehand, with a template for each and a source for every claim.</p>
+</div><h2 id="when-a-forecast-falls-due-let-reality-grade-it">When a forecast falls due, let reality grade it</h2>
+<p>By now you have an agent that can do the work. Whether it does the work better next month depends on what happens when a forecast falls due and you enter &quot;score&quot;.</p>
+<figure class="pic"><img src="vong-hoc.en.svg" alt="The learning loop: the agent works and records, reality grades, a lesson is written if needed, the failing step is fixed, and the cycle repeats"><figcaption>An agent's learning loop. The grade has to come from outside the model.</figcaption></figure>
+<p>The grade has to come from outside the model. For a forecast, that is whether the thing happened. For other work it might be an actual sale price, a test result, a client's response, or your decision to approve or reject. An agent that grades itself only grows more confident in what it has wrong. The first few results say little either, so change nothing because of the score until there are 20 of them.</p>
+<div class="cited"><aside><p id="ev-3"><b>3</b> <span>My reviewer agents rejected every idea, several without searching.</span> The project&#x27;s own lessons file, entry of 16 November 2026. <a href="../ledger/index.html#C-skeptic-no-search">Recheck by 31 March 2027</a></p></aside><p>A lesson is worth writing only when the results show that the way of working has to change, and writing it down is not yet learning. I found this out from a group of agents whose job was to challenge ideas. In the first round they rejected every single one, which looked very strict. When I checked, several of them had not searched for evidence at all.<sup class="ev"><a href="#ev-3" title="My reviewer agents rejected every idea, several without searching">3</a></sup></p>
+</div><p>I don't think a line saying &quot;search more carefully next time&quot; would have changed anything, so I changed the process instead: each agent must run three searches of its own and link to its evidence, or its vote does not count. Since then I have held to one principle, that a lesson which changes no step is only a note.</p>
+<p>Where you make the fix matters too. If a check can catch the problem, add a check. If not, change the tool, and after that a step in the skill. A new sentence in the rule file comes last, and it is exactly how mine grew ten times longer.</p>
+<div class="cited"><aside><p id="ev-4"><b>4</b> <span>None of my research desk&#x27;s lesson notes had changed a step yet.</span> Status field of every lesson note, counted on 23 December 2026. <a href="../ledger/index.html#C-lessons-waiting">Recheck by 31 January 2027</a></p></aside><p>I am not good at this yet. As I write, the lessons in my research desk's vault are all still marked &quot;proposed&quot;, and none has become a new step.<sup class="ev"><a href="#ev-4" title="None of my research desk&#x27;s lesson notes had changed a step yet">4</a></sup> Writing the lesson is not hard. Turning it into a real change is where the effort goes.</p>
+</div><h2 id="swap-the-forecasts-for-your-own-work">Swap the forecasts for your own work</h2>
+<p>Once this feels familiar, take the forecasting out and put your own work in. Choose something that repeats often and has a measurable result, because without a result the loop has nothing to grade. For the first two weeks, sit with the agent and correct it often. The model can be replaced at any time, so the effort belongs in what is written down in the folder.</p>
+<p><em>A longer version is <a href="https://www.linkedin.com/pulse/build-your-ai-agent-folder-minh-luc-van-66oac/">on LinkedIn</a>.</em></p>
+</div>
+<aside class="ask"><h2>A question for you</h2><p>Do you have a task that repeats every week and has a measurable result? It may be a good fit for a first agent.</p>
+</aside></div>
+</article>
+<section class="band grey"><div class="wrap"><h2>Related questions</h2><div class="near"><article><h3><a href="../backtest-prices-you-cannot-get/index.html">Should you buy stocks after several limit-up days?</a></h3><p>On paper it pays. At prices you could really get, after costs, nothing is left.</p></article><article><h3><a href="../my-investment-clock/index.html">Does the Merrill Lynch investment clock work in Vietnam?</a></h3><p>Partly: months marked Stagflation have usually come before a bad half-year.</p></article><article><h3><a href="../quant-trader-traps/index.html">Can you trust a good backtest? Common mistakes and how to check</a></h3><p>Try enough of them and random numbers give a fine backtest too. Seven questions help you check yours.</p></article></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div class="who"><img src="../../static/logo-light.svg" alt="" width="34" height="34"><p>Solo quant here is a way of working, built on systematic and quantitative thinking. I don&#39;t claim to be a professional quant with a degree in it or a job at a firm.</p></div>
+  <p class="links">
+    <a href="../../en/about/index.html">More about me</a>
+    <a href="../../en/ledger/index.html">Evidence ledger</a>
+<a href="../../en/feed.xml">Feed</a><a href="https://github.com/minhlucvan">GitHub</a><a href="https://www.linkedin.com/in/minh-luc-van-2880b5113/">LinkedIn</a>  </p>
+</div></footer>
+</body>
+</html>

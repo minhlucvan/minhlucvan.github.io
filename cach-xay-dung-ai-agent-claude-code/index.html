@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cách xây dựng AI agent với Claude Code bằng một thư mục · The Solo Quant</title>
+<meta name="description" content="Một AI agent làm việc hằng ngày có thể chỉ là một thư mục có năm phần, không cần framework riêng; bạn tải thư mục mẫu về và chạy được luôn. Bốn phần đầu dựng tương đối dễ, còn phần giúp agent làm tốt lên theo thời gian thì mình vẫn chưa giải quyết trọn vẹn.">
+<meta property="og:title" content="Cách xây dựng AI agent với Claude Code bằng một thư mục">
+<meta property="og:description" content="Một AI agent làm việc hằng ngày có thể chỉ là một thư mục có năm phần, không cần framework riêng; bạn tải thư mục mẫu về và chạy được luôn. Bốn phần đầu dựng tương đối dễ, còn phần giúp agent làm tốt lên theo thời gian thì mình vẫn chưa giải quyết trọn vẹn.">
+<meta property="og:site_name" content="The Solo Quant">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://minhlucvan.github.io/static/share.vi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://minhlucvan.github.io/cach-xay-dung-ai-agent-claude-code/">
+<link rel="alternate" hreflang="en" href="https://minhlucvan.github.io/en/build-your-agent-as-a-folder/">
+<link rel="alternate" hreflang="vi" href="https://minhlucvan.github.io/cach-xay-dung-ai-agent-claude-code/">
+<link rel="alternate" hreflang="x-default" href="https://minhlucvan.github.io/cach-xay-dung-ai-agent-claude-code/">
+<link rel="alternate" type="application/atom+xml" title="The Solo Quant (vi)" href="../feed.xml">
+<link rel="icon" href="../static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../static/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung</a>
+<header class="topbar wrap">
+  <a class="name" href="../index.html"><img src="../static/logo.svg" alt="" width="34" height="34">The Solo Quant</a>
+  <nav aria-label="Chính">
+<a href="../ai-agent/index.html" aria-current="true">AI agent</a>
+<a href="../quant/index.html">Quant</a>
+<a href="../dau-tu/index.html">Đầu tư</a>
+<a href="../chia-se/index.html">Chia sẻ</a>
+    <a href="../about/index.html">Giới thiệu</a>
+  </nav>
+  <a class="lang" href="../en/build-your-agent-as-a-folder/index.html" hreflang="en" lang="en">English</a>
+</header>
+<main id="main">
+<article>
+<header class="wrap title">
+  <p class="where"><a href="../ai-agent/index.html">AI agent</a> <a class="quiet" href="../ai-agent/index.html#build-an-agent">Tự xây AI agent, phần 1</a></p>
+  <h1>Cách xây dựng AI agent với Claude Code bằng một thư mục</h1>
+  <p class="abstract">Một AI agent làm việc hằng ngày có thể chỉ là một thư mục có năm phần, không cần framework riêng; bạn tải thư mục mẫu về và chạy được luôn. Bốn phần đầu dựng tương đối dễ, còn phần giúp agent làm tốt lên theo thời gian thì mình vẫn chưa giải quyết trọn vẹn.</p>
+  <p class="by"><span>Minh Luc Van</span> <time datetime="2026-12-24">24/12/2026</time> <span>5 phút đọc</span><br>Bài viết là chia sẻ cá nhân, không phải lời khuyên đầu tư hay mua bán. Kết quả trong quá khứ không dự báo tương lai.</p>
+</header>
+<figure class="wrap photo"><img src="cover.webp" alt="Hình minh họa tạo bằng AI: cả một xưởng làm việc nằm gọn trong một thư mục, sợi dây xanh đưa kết quả quay lại chỗ bắt đầu." width="1600" height="686"><figcaption class="cap">Hình minh họa tạo bằng AI: cả một xưởng làm việc nằm gọn trong một thư mục, sợi dây xanh đưa kết quả quay lại chỗ bắt đầu.</figcaption></figure><div class="wrap"><div class="body"><p>Nói &quot;agent là một thư mục&quot; thì hơi khó hình dung, nên mình để sẵn <a href="agent-folder.zip">một thư mục mẫu (.zip)</a> cho bạn mở ra xem. Đó là một agent dự báo nhỏ: bạn hỏi một việc sắp xảy ra, nó đưa ra xác suất kèm lý do, đến hạn thì đối chiếu với thực tế. Dùng và sửa tùy ý, chỉ cần có Python 3.10 trở lên và Claude Code. Giải nén ra sẽ thấy thế này:</p>
+<pre><code>agent-cua-ban/
+├── CLAUDE.md          1. luật: agent là ai, không được làm gì
+├── .claude/skills/    2. skill: từng việc làm theo các bước nào
+├── tools/             3. công cụ: mọi phép tính, mọi lần ghi sổ
+├── vault/             4. kho tri thức: những gì agent đã học
+└── records/           5. vòng học: sổ ghi để thực tế chấm điểm
+</code></pre>
+<p>Tất cả là file văn bản và vài script nhỏ. Mở thư mục bằng Claude Code thì nó đọc các file này rồi làm theo. Trong mấy tháng qua, mình dựng agent nghiên cứu cổ phiếu, định giá nhà đất, làm video và viết phần mềm đều theo kiểu đó.</p>
+<p>Làm được vậy là vì những công cụ như Claude Code, Codex hay Gemini CLI đã lo xong phần kỹ thuật khó: gọi công cụ, đọc file, chạy lệnh, xin quyền. Cái chúng chưa biết là công việc của bạn, chẳng hạn điều gì quan trọng, bước nào làm trước, nguồn số liệu nào tin được, lần trước sai ở đâu. Mấy điều này viết ra file được, mà đã là file thì có Git để xem lại và hoàn tác, đổi sang mô hình khác vẫn dùng tiếp, cần agent mới thì chép ra rồi sửa. Desk nghiên cứu crypto của mình bắt đầu từ bản sao của desk cổ phiếu.</p>
+<p>Có những việc không nên làm kiểu này, và nên biết trước khi bỏ ra một buổi tối. Sản phẩm phục vụ hàng nghìn người cần câu trả lời nhanh và rẻ thì nên viết phần mềm đàng hoàng. Mỗi lượt agent mất từ vài giây đến vài phút, nên việc cần phản hồi tức thì cũng không hợp. Dữ liệu của nhiều khách hàng thì đừng để chung một chỗ, vì ai mở được thư mục là xem được hết.</p>
+<h2 id="đọc-claudemd-và-file-quyền-trước-khi-chạy">Đọc <code>CLAUDE.md</code> và file quyền trước khi chạy</h2>
+<p><code>CLAUDE.md</code> là file Claude Code đọc đầu tiên. Trong đó chỉ nên có những điều lúc nào cũng đúng: agent là ai, vài luật cứng, và muốn tìm gì thì vào đâu. Luật nên ngắn đủ để nhớ. Câu mình dùng nhiều nhất là &quot;agent phán đoán, script giữ con số&quot;.</p>
+<div class="cited"><aside><p id="ev-1"><b>1</b> <span>File luật của agent cũ nhất dài ra gấp mười lần.</span> Số dòng của bản đầu tiên (11/7/2026) và bản mới nhất (5/12/2026). <a href="../ledger/index.html#C-rulebook-bloat">Kiểm tra lại trước 31/3/2027</a></p></aside><p>File này rất dễ phình, và mình đã để nó phình thật. Với agent lâu đời nhất, cứ rút ra bài học nào là mình lại thêm vào đây, nên từ chưa tới một trăm dòng, sau vài tháng nó dài gấp mười.<sup class="ev"><a href="#ev-1" title="File luật của agent cũ nhất dài ra gấp mười lần">1</a></sup> Mình không đo xem dài như vậy thì hại bao nhiêu, chỉ biết đến lúc đó nó còn đang mô tả một thiết kế đã bỏ. Vì vậy thư mục mẫu có một script báo lỗi khi file luật vượt quá 100 dòng.</p>
+</div><p>File nên đọc tiếp là <code>.claude/settings.json</code>, nơi ghi agent được phép làm gì. Agent được sửa skill và ghi chú của mình, nhưng một agent sửa được thư mục của chính nó thì cũng làm hỏng được. Ở đây, khi nó dùng công cụ sửa file với sổ ghi hoặc file luật thì Claude Code từ chối. Mình đã thử cả hai, đều bị chặn. Ghi kết quả một dự báo thì phải chờ bạn duyệt, còn nếu có dòng nào trong sổ bị sửa bằng tay thì script phát hiện ra.</p>
+<p>Mấy lớp này vẫn hở. Quyền sửa file không chặn được mọi lệnh shell, và công cụ khác ngoài Claude Code thì không đọc file quyền này. Cho nên việc gửi tin nhắn, chi tiền hay đặt lệnh thì đừng để agent tự làm khi bạn chưa duyệt.</p>
+<p>Đọc xong, mở terminal trong thư mục, chạy <code>git init</code> rồi commit lần đầu để có chỗ quay về. Chạy tiếp <code>python3 tools/test_agent.py</code>, dòng cuối phải là <code>OK</code>.</p>
+<h2 id="gõ-bắt-đầu-và-đưa-ra-dự-báo-đầu-tiên">Gõ &quot;bắt đầu&quot; và đưa ra dự báo đầu tiên</h2>
+<p>Gõ <code>claude</code>, rồi nhập &quot;bắt đầu&quot;. Chọn vài việc nhỏ có kết quả ngay trong tuần, như trời có mưa không, hay một việc có xong đúng hạn không.</p>
+<p>Lúc này agent làm theo skill, tức là file ghi từng bước của một loại việc, có phần giới thiệu ở đầu để nó biết khi nào cần dùng tới. Dặn chung chung kiểu &quot;hãy nghiên cứu kỹ&quot; ít có tác dụng. Skill tốt nói rõ chạy lệnh nào, lưu kết quả ở đâu, thế nào là xong. Trong skill dự báo có một bước như sau:</p>
+<blockquote>
+<p>Viết một lý do mạnh nhất khiến bạn sai. Điều chỉnh xác suất nếu lý do đó đủ nặng.</p>
+</blockquote>
+<p>Có xác suất rồi, agent không tự ghi vào sổ mà phải gọi script trong <code>tools/</code>. Mô hình ngôn ngữ có thể tính sai mà vẫn trả lời rất tự tin, nên điểm số, định giá, thống kê đều để script tính, và script thì phải có test. Script còn làm luôn việc gác cổng: dự báo không kèm lý do thì nó không nhận, kết quả đã ghi rồi thì nó không sửa.</p>
+<div class="cited"><aside><p id="ev-2"><b>2</b> <span>Kho tri thức của desk nghiên cứu có hàng nghìn ghi chú liên kết với nhau.</span> Tự đếm trong kho mã riêng của desk ngày 23/12/2026, một tháng sau commit đầu tiên. <a href="../ledger/index.html#C-desk-vault-size">Kiểm tra lại trước 31/3/2027</a></p></aside><p>Phần còn lại là <code>vault/</code>, các ghi chú markdown nối với nhau bằng liên kết, mỗi ghi chú một ý. Agent đọc mục lục trước rồi mới mở những cái cần, còn bạn thì đọc bằng Obsidian hay trình soạn thảo nào cũng được. Buổi đầu kho gần như trống. Sau đó thì kho có thể đầy lên rất nhanh: kho của desk nghiên cứu có vài nghìn ghi chú chỉ sau một tháng.<sup class="ev"><a href="#ev-2" title="Kho tri thức của desk nghiên cứu có hàng nghìn ghi chú liên kết với nhau">2</a></sup> Nhiều như vậy không có nghĩa là tốt. Kho dùng được là nhờ mình định trước vài loại ghi chú, mỗi loại một mẫu, và nhận định nào cũng phải dẫn nguồn.</p>
+</div><h2 id="đến-hạn-để-thực-tế-chấm">Đến hạn, để thực tế chấm</h2>
+<p>Tới đây đã có một agent làm được việc. Tháng sau nó có làm tốt hơn không thì tùy vào việc bạn làm khi dự báo đến hạn: nhập &quot;chấm điểm&quot;.</p>
+<figure class="pic"><img src="vong-hoc.vi.svg" alt="Vòng học: agent làm việc và ghi sổ, thực tế chấm điểm, rút bài học khi cần, sửa bước để lọt lỗi, rồi quay lại"><figcaption>Vòng học của một agent. Điểm phải đến từ bên ngoài mô hình.</figcaption></figure>
+<p>Điểm phải đến từ bên ngoài mô hình. Với agent dự báo thì đó là chuyện đã xảy ra hay không; với việc khác có thể là giá bán thực tế, kết quả test, phản hồi của khách hàng, hoặc việc bạn duyệt hay từ chối. Để agent tự chấm mình thì vòng này chỉ làm nó tự tin hơn vào những điều sai. Vài kết quả đầu cũng chưa nói lên gì, nên chưa đủ 20 kết quả thì đừng thay đổi gì vì điểm số.</p>
+<div class="cited"><aside><p id="ev-3"><b>3</b> <span>Các agent phản biện bác bỏ mọi ý tưởng, nhiều agent không hề tìm kiếm.</span> File bài học của chính dự án, mục ngày 16/11/2026. <a href="../ledger/index.html#C-skeptic-no-search">Kiểm tra lại trước 31/3/2027</a></p></aside><p>Khi kết quả cho thấy cách làm cần đổi thì mới viết bài học, và viết xong vẫn chưa phải là học. Mình hiểu ra điều này từ một nhóm agent được giao việc phản biện ý tưởng. Đợt đầu, chúng bác bỏ sạch, trông rất nghiêm khắc. Kiểm tra lại thì có mấy agent chẳng hề đi tìm bằng chứng.<sup class="ev"><a href="#ev-3" title="Các agent phản biện bác bỏ mọi ý tưởng, nhiều agent không hề tìm kiếm">3</a></sup></p>
+</div><p>Ghi thêm một câu &quot;lần sau tìm kiếm kỹ hơn&quot; thì theo mình chẳng đổi được gì, nên mình sửa quy trình: mỗi agent phải tự tìm kiếm ba lần và dẫn đường dẫn tới bằng chứng, thiếu thì phiếu không được tính. Từ đó mình giữ một nguyên tắc, là bài học không làm thay đổi bước nào thì chỉ là một ghi chú.</p>
+<p>Sửa ở đâu cũng quan trọng. Thêm được một phép kiểm tra thì thêm, không thì sửa công cụ, rồi mới tới sửa một bước trong skill. Thêm một câu vào file luật là cách cuối cùng, và cũng chính là cách đã làm file luật của mình dài gấp mười.</p>
+<div class="cited"><aside><p id="ev-4"><b>4</b> <span>Chưa bài học nào của desk nghiên cứu làm thay đổi một bước.</span> Trạng thái của từng ghi chú bài học, đếm ngày 23/12/2026. <a href="../ledger/index.html#C-lessons-waiting">Kiểm tra lại trước 31/1/2027</a></p></aside><p>Nói vậy nhưng mình cũng chưa làm tốt. Lúc viết bài này, các bài học trong kho của desk nghiên cứu vẫn nằm nguyên ở trạng thái &quot;đề xuất&quot;, chưa bài nào thành một bước mới.<sup class="ev"><a href="#ev-4" title="Chưa bài học nào của desk nghiên cứu làm thay đổi một bước">4</a></sup> Viết bài học thì không khó, biến nó thành thay đổi thật mới tốn công.</p>
+</div><h2 id="thay-dự-báo-bằng-việc-của-bạn">Thay dự báo bằng việc của bạn</h2>
+<p>Quen tay rồi thì bỏ phần dự báo ra, đưa việc của bạn vào. Nên chọn việc lặp lại thường xuyên và có kết quả đo được, vì không có kết quả thì vòng học không có gì để chấm. Hai tuần đầu, hãy ngồi làm cùng agent và sửa cho nó thường xuyên. Mô hình thì lúc nào cũng có thể thay, nên công sức đáng bỏ vào những gì ghi lại trong thư mục.</p>
+<p><em>Bản dài hơn bằng tiếng Anh được đăng <a href="https://www.linkedin.com/pulse/build-your-ai-agent-folder-minh-luc-van-66oac/">trên LinkedIn</a>.</em></p>
+</div>
+<aside class="ask"><h2>Hỏi bạn đọc</h2><p>Bạn có công việc nào lặp lại hằng tuần và có kết quả đo được không? Đó có thể là việc phù hợp cho agent đầu tiên.</p>
+</aside></div>
+</article>
+<section class="band grey"><div class="wrap"><h2>Câu hỏi gần với bài này</h2><div class="near"><article><h3><a href="../co-nen-mua-co-phieu-tran/index.html">Có nên mua cổ phiếu trần nhiều phiên liên tiếp?</a></h3><p>Trên giấy thì lời. Theo giá thật sự mua được và sau phí thì không còn gì.</p></article><article><h3><a href="../dong-ho-dau-tu-merrill-lynch/index.html">Đồng hồ đầu tư Merrill Lynch có đúng với chứng khoán Việt Nam không?</a></h3><p>Đúng một phần: những tháng báo Đình lạm thường đi trước một nửa năm xấu.</p></article><article><h3><a href="../loi-thuong-gap-khi-backtest/index.html">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a></h3><p>Thử đủ nhiều thì số ngẫu nhiên cũng cho backtest đẹp. Có bảy câu hỏi để tự kiểm tra.</p></article></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div class="who"><img src="../static/logo-light.svg" alt="" width="34" height="34"><p>Solo quant ở đây là một cách làm: lấy tư duy hệ thống và định lượng làm nền tảng. Mình không tự nhận là quant chính hiệu, có bằng cấp hay làm ở một firm nào.</p></div>
+  <p class="links">
+    <a href="../about/index.html">Thêm về mình</a>
+    <a href="../ledger/index.html">Sổ bằng chứng</a>
+<a href="../feed.xml">Feed</a><a href="https://github.com/minhlucvan">GitHub</a><a href="https://www.linkedin.com/in/minh-luc-van-2880b5113/">LinkedIn</a>  </p>
+</div></footer>
+</body>
+</html>
