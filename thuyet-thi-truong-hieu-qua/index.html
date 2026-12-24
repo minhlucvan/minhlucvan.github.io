@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thuyết thị trường hiệu quả và cách tìm edge ở chứng khoán Việt Nam</title>
+<meta name="description" content="Thị trường không hiệu quả tuyệt đối: edge cũ phai đi, edge mới vẫn xuất hiện. Đo hai mươi năm VNINDEX thì thấy rõ một edge từng đủ trả phí rồi phai gần hết, và ở thị trường gần hiệu quả thì phải tìm khác với chỗ chưa hiệu quả.">
+<meta property="og:title" content="Thuyết thị trường hiệu quả và cách tìm edge ở chứng khoán Việt Nam">
+<meta property="og:description" content="Thị trường không hiệu quả tuyệt đối: edge cũ phai đi, edge mới vẫn xuất hiện. Đo hai mươi năm VNINDEX thì thấy rõ một edge từng đủ trả phí rồi phai gần hết, và ở thị trường gần hiệu quả thì phải tìm khác với chỗ chưa hiệu quả.">
+<meta property="og:site_name" content="The Solo Quant">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta name="robots" content="max-image-preview:large">
+<meta name="google-site-verification" content="AYrQxWs_HVjciAcaRntGKkKWUL1UUP0igblLdlPh4zs">
+<meta property="article:published_time" content="2026-12-24">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Thuyết thị trường hiệu quả và cách tìm edge ở chứng khoán Việt Nam", "description": "Thị trường không hiệu quả tuyệt đối: edge cũ phai đi, edge mới vẫn xuất hiện. Đo hai mươi năm VNINDEX thì thấy rõ một edge từng đủ trả phí rồi phai gần hết, và ở thị trường gần hiệu quả thì phải tìm khác với chỗ chưa hiệu quả.", "abstract": "Edge vẫn có nhưng hay phai. Chỗ gần hiệu quả thì tìm việc có người trả công, chỗ chưa hiệu quả thì tìm rào cản mình qua được.", "url": "https://minhlucvan.github.io/thuyet-thi-truong-hieu-qua/", "mainEntityOfPage": "https://minhlucvan.github.io/thuyet-thi-truong-hieu-qua/", "inLanguage": "vi", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "articleSection": "Quant", "image": "https://minhlucvan.github.io/static/share.vi.png", "author": {"@type": "Person", "name": "Minh Luc Van", "url": "https://minhlucvan.github.io/about/"}, "publisher": {"@type": "Organization", "name": "The Solo Quant", "url": "https://minhlucvan.github.io/", "logo": "https://minhlucvan.github.io/static/icon-180.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Quant", "item": "https://minhlucvan.github.io/quant/"}, {"@type": "ListItem", "position": 2, "name": "Thuyết thị trường hiệu quả và cách tìm edge ở chứng khoán Việt Nam"}]}]}</script>
+<meta property="og:image" content="https://minhlucvan.github.io/static/share.vi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://minhlucvan.github.io/thuyet-thi-truong-hieu-qua/">
+<link rel="alternate" hreflang="en" href="https://minhlucvan.github.io/en/efficient-market-vietnam/">
+<link rel="alternate" hreflang="vi" href="https://minhlucvan.github.io/thuyet-thi-truong-hieu-qua/">
+<link rel="alternate" hreflang="x-default" href="https://minhlucvan.github.io/thuyet-thi-truong-hieu-qua/">
+<link rel="alternate" type="application/atom+xml" title="The Solo Quant (vi)" href="../feed.xml">
+<link rel="icon" href="../static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../static/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung</a>
+<header class="topbar wrap">
+  <a class="name" href="../"><img src="../static/logo.svg" alt="" width="34" height="34">The Solo Quant</a>
+  <nav aria-label="Chính">
+<a href="../ai-agent/">AI agent</a>
+<a href="../quant/" aria-current="true">Quant</a>
+<a href="../dau-tu/">Đầu tư</a>
+<a href="../chia-se/">Chia sẻ</a>
+    <a href="../about/">Giới thiệu</a>
+  </nav>
+  <a class="lang" href="../en/efficient-market-vietnam/" hreflang="en" lang="en">English</a>
+</header>
+<main id="main">
+<article>
+<header class="wrap title">
+  <p class="where"><a href="../quant/">Quant</a></p>
+  <h1>Thuyết thị trường hiệu quả và cách tìm edge ở chứng khoán Việt Nam</h1>
+  <p class="abstract">Thị trường không hiệu quả tuyệt đối: edge cũ phai đi, edge mới vẫn xuất hiện. Đo hai mươi năm VNINDEX thì thấy rõ một edge từng đủ trả phí rồi phai gần hết, và ở thị trường gần hiệu quả thì phải tìm khác với chỗ chưa hiệu quả.</p>
+  <p class="by"><span>Minh Luc Van</span> <time datetime="2026-12-24">24/12/2026</time> <span>6 phút đọc</span><br>Bài viết là chia sẻ cá nhân, không phải lời khuyên đầu tư hay mua bán. Kết quả trong quá khứ không dự báo tương lai.</p>
+</header>
+<figure class="lead tone-dark"><div class="wrap"><div class="art" role="img" aria-label="Tương quan giữa hai phiên liền nhau của VNINDEX, tính trên 500 phiên gần nhất, mỗi tháng một cột, từ 2008 đến 2026. Xanh: trên 0,1. Càng cao thì phiên hôm nay càng giúp đoán phiên mai."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480">
+<rect class="blue" x="70.0" y="227.9" width="2.9" height="172.1"/>
+<rect class="blue" x="74.6" y="232.6" width="2.9" height="167.4"/>
+<rect class="blue" x="79.3" y="201.2" width="2.9" height="198.8"/>
+<rect class="blue" x="83.9" y="201.2" width="2.9" height="198.8"/>
+<rect class="blue" x="88.6" y="189.4" width="2.9" height="210.6"/>
+<rect class="blue" x="93.2" y="166.6" width="2.9" height="233.4"/>
+<rect class="blue" x="97.9" y="135.2" width="2.9" height="264.8"/>
+<rect class="blue" x="102.5" y="117.1" width="2.9" height="282.9"/>
+<rect class="blue" x="107.2" y="108.5" width="2.9" height="291.5"/>
+<rect class="blue" x="111.8" y="101.4" width="2.9" height="298.6"/>
+<rect class="blue" x="116.5" y="105.4" width="2.9" height="294.6"/>
+<rect class="blue" x="121.1" y="117.9" width="2.9" height="282.1"/>
+<rect class="blue" x="125.8" y="130.5" width="2.9" height="269.5"/>
+<rect class="blue" x="130.4" y="140.7" width="2.9" height="259.3"/>
+<rect class="blue" x="135.1" y="138.4" width="2.9" height="261.6"/>
+<rect class="blue" x="139.7" y="133.6" width="2.9" height="266.4"/>
+<rect class="blue" x="144.4" y="135.2" width="2.9" height="264.8"/>
+<rect class="blue" x="149.0" y="135.2" width="2.9" height="264.8"/>
+<rect class="blue" x="153.7" y="130.5" width="2.9" height="269.5"/>
+<rect class="blue" x="158.3" y="126.6" width="2.9" height="273.4"/>
+<rect class="blue" x="163.0" y="125.8" width="2.9" height="274.2"/>
+<rect class="blue" x="167.6" y="131.3" width="2.9" height="268.7"/>
+<rect class="blue" x="172.3" y="125.8" width="2.9" height="274.2"/>
+<rect class="blue" x="176.9" y="124.2" width="2.9" height="275.8"/>
+<rect class="blue" x="181.6" y="119.5" width="2.9" height="280.5"/>
+<rect class="blue" x="186.2" y="125.8" width="2.9" height="274.2"/>
+<rect class="blue" x="190.9" y="140.7" width="2.9" height="259.3"/>
+<rect class="blue" x="195.5" y="138.4" width="2.9" height="261.6"/>
+<rect class="blue" x="200.2" y="155.6" width="2.9" height="244.4"/>
+<rect class="blue" x="204.8" y="165.1" width="2.9" height="234.9"/>
+<rect class="blue" x="209.5" y="180.0" width="2.9" height="220.0"/>
+<rect class="blue" x="214.1" y="182.4" width="2.9" height="217.6"/>
+<rect class="blue" x="218.8" y="194.9" width="2.9" height="205.1"/>
+<rect class="blue" x="223.4" y="213.8" width="2.9" height="186.2"/>
+<rect class="blue" x="228.1" y="216.1" width="2.9" height="183.9"/>
+<rect class="blue" x="232.7" y="209.1" width="2.9" height="190.9"/>
+<rect class="blue" x="237.4" y="208.3" width="2.9" height="191.7"/>
+<rect class="blue" x="242.0" y="202.8" width="2.9" height="197.2"/>
+<rect class="blue" x="246.7" y="200.4" width="2.9" height="199.6"/>
+<rect class="blue" x="251.3" y="210.6" width="2.9" height="189.4"/>
+<rect class="blue" x="256.0" y="193.4" width="2.9" height="206.6"/>
+<rect class="blue" x="260.6" y="205.9" width="2.9" height="194.1"/>
+<rect class="blue" x="265.3" y="218.5" width="2.9" height="181.5"/>
+<rect class="blue" x="269.9" y="215.4" width="2.9" height="184.6"/>
+<rect class="blue" x="274.6" y="219.3" width="2.9" height="180.7"/>
+<rect class="blue" x="279.2" y="224.0" width="2.9" height="176.0"/>
+<rect class="blue" x="283.9" y="233.4" width="2.9" height="166.6"/>
+<rect class="blue" x="288.5" y="244.4" width="2.9" height="155.6"/>
+<rect class="blue" x="293.2" y="232.6" width="2.9" height="167.4"/>
+<rect class="blue" x="297.8" y="227.1" width="2.9" height="172.9"/>
+<rect class="blue" x="302.5" y="231.1" width="2.9" height="168.9"/>
+<rect class="blue" x="307.1" y="235.0" width="2.9" height="165.0"/>
+<rect class="blue" x="311.8" y="216.9" width="2.9" height="183.1"/>
+<rect class="blue" x="316.4" y="218.5" width="2.9" height="181.5"/>
+<rect class="blue" x="321.1" y="220.9" width="2.9" height="179.1"/>
+<rect class="blue" x="325.7" y="242.1" width="2.9" height="157.9"/>
+<rect class="blue" x="330.4" y="248.4" width="2.9" height="151.6"/>
+<rect class="blue" x="335.0" y="246.8" width="2.9" height="153.2"/>
+<rect class="blue" x="339.6" y="253.9" width="2.9" height="146.1"/>
+<rect class="blue" x="344.3" y="250.7" width="2.9" height="149.3"/>
+<rect class="blue" x="348.9" y="238.1" width="2.9" height="161.9"/>
+<rect class="blue" x="353.6" y="257.8" width="2.9" height="142.2"/>
+<rect class="blue" x="358.2" y="262.5" width="2.9" height="137.5"/>
+<rect class="blue" x="362.9" y="266.4" width="2.9" height="133.6"/>
+<rect class="blue" x="367.5" y="315.1" width="2.9" height="84.9"/>
+<rect class="blue" x="372.2" y="300.2" width="2.9" height="99.8"/>
+<rect class="blue" x="376.8" y="300.2" width="2.9" height="99.8"/>
+<rect class="blue" x="381.5" y="305.7" width="2.9" height="94.3"/>
+<rect class="blue" x="386.1" y="312.8" width="2.9" height="87.2"/>
+<rect class="blue" x="390.8" y="315.9" width="2.9" height="84.1"/>
+<rect class="blue" x="395.4" y="320.6" width="2.9" height="79.4"/>
+<rect class="grey" x="400.1" y="333.2" width="2.9" height="66.8"/>
+<rect class="grey" x="404.7" y="339.5" width="2.9" height="60.5"/>
+<rect class="grey" x="409.4" y="339.5" width="2.9" height="60.5"/>
+<rect class="grey" x="414.0" y="334.8" width="2.9" height="65.2"/>
+<rect class="grey" x="418.7" y="334.0" width="2.9" height="66.0"/>
+<rect class="grey" x="423.3" y="397.6" width="2.9" height="2.4"/>
+<rect class="grey" x="428.0" y="392.9" width="2.9" height="7.1"/>
+<rect class="grey" x="432.6" y="395.3" width="2.9" height="4.7"/>
+<rect class="grey" x="437.3" y="396.9" width="2.9" height="3.1"/>
+<rect class="grey" x="441.9" y="380.4" width="2.9" height="19.6"/>
+<rect class="grey" x="446.6" y="375.6" width="2.9" height="24.4"/>
+<rect class="grey" x="451.2" y="371.7" width="2.9" height="28.3"/>
+<rect class="grey" x="455.9" y="373.3" width="2.9" height="26.7"/>
+<rect class="grey" x="460.5" y="391.4" width="2.9" height="8.6"/>
+<rect class="grey" x="465.2" y="400.0" width="2.9" height="6.3"/>
+<rect class="grey" x="469.8" y="386.6" width="2.9" height="13.4"/>
+<rect class="grey" x="474.5" y="388.2" width="2.9" height="11.8"/>
+<rect class="grey" x="479.1" y="386.6" width="2.9" height="13.4"/>
+<rect class="grey" x="483.8" y="396.1" width="2.9" height="3.9"/>
+<rect class="grey" x="488.4" y="393.7" width="2.9" height="6.3"/>
+<rect class="grey" x="493.1" y="359.1" width="2.9" height="40.9"/>
+<rect class="grey" x="497.7" y="356.8" width="2.9" height="43.2"/>
+<rect class="grey" x="502.4" y="356.8" width="2.9" height="43.2"/>
+<rect class="grey" x="507.0" y="354.4" width="2.9" height="45.6"/>
+<rect class="grey" x="511.7" y="355.2" width="2.9" height="44.8"/>
+<rect class="grey" x="516.3" y="370.9" width="2.9" height="29.1"/>
+<rect class="grey" x="521.0" y="372.5" width="2.9" height="27.5"/>
+<rect class="grey" x="525.6" y="379.6" width="2.9" height="20.4"/>
+<rect class="grey" x="530.3" y="377.2" width="2.9" height="22.8"/>
+<rect class="blue" x="534.9" y="312.8" width="2.9" height="87.2"/>
+<rect class="blue" x="539.6" y="319.1" width="2.9" height="80.9"/>
+<rect class="grey" x="544.2" y="325.4" width="2.9" height="74.6"/>
+<rect class="blue" x="548.9" y="319.1" width="2.9" height="80.9"/>
+<rect class="blue" x="553.5" y="317.5" width="2.9" height="82.5"/>
+<rect class="grey" x="558.2" y="324.6" width="2.9" height="75.4"/>
+<rect class="grey" x="562.8" y="323.0" width="2.9" height="77.0"/>
+<rect class="blue" x="567.5" y="317.5" width="2.9" height="82.5"/>
+<rect class="grey" x="572.1" y="323.8" width="2.9" height="76.2"/>
+<rect class="grey" x="576.8" y="326.9" width="2.9" height="73.1"/>
+<rect class="grey" x="581.4" y="322.2" width="2.9" height="77.8"/>
+<rect class="blue" x="586.1" y="312.8" width="2.9" height="87.2"/>
+<rect class="blue" x="590.7" y="314.4" width="2.9" height="85.6"/>
+<rect class="blue" x="595.4" y="317.5" width="2.9" height="82.5"/>
+<rect class="grey" x="600.0" y="321.4" width="2.9" height="78.6"/>
+<rect class="grey" x="604.6" y="368.6" width="2.9" height="31.4"/>
+<rect class="grey" x="609.3" y="374.9" width="2.9" height="25.1"/>
+<rect class="grey" x="613.9" y="374.9" width="2.9" height="25.1"/>
+<rect class="grey" x="618.6" y="380.4" width="2.9" height="19.6"/>
+<rect class="grey" x="623.2" y="386.6" width="2.9" height="13.4"/>
+<rect class="grey" x="627.9" y="360.7" width="2.9" height="39.3"/>
+<rect class="grey" x="632.5" y="353.6" width="2.9" height="46.4"/>
+<rect class="grey" x="637.2" y="380.4" width="2.9" height="19.6"/>
+<rect class="grey" x="641.8" y="400.0" width="2.9" height="18.1"/>
+<rect class="grey" x="646.5" y="400.0" width="2.9" height="7.9"/>
+<rect class="grey" x="651.1" y="386.6" width="2.9" height="13.4"/>
+<rect class="grey" x="655.8" y="385.9" width="2.9" height="14.1"/>
+<rect class="grey" x="660.4" y="397.6" width="2.9" height="2.4"/>
+<rect class="grey" x="665.1" y="398.4" width="2.9" height="1.6"/>
+<rect class="grey" x="669.7" y="400.0" width="2.9" height="5.5"/>
+<rect class="grey" x="674.4" y="400.0" width="2.9" height="11.8"/>
+<rect class="grey" x="679.0" y="400.0" width="2.9" height="3.1"/>
+<rect class="grey" x="683.7" y="400.0" width="2.9" height="3.9"/>
+<rect class="grey" x="688.3" y="400.0" width="2.9" height="1.5"/>
+<rect class="grey" x="693.0" y="400.0" width="2.9" height="3.1"/>
+<rect class="grey" x="697.6" y="400.0" width="2.9" height="4.7"/>
+<rect class="grey" x="702.3" y="400.0" width="2.9" height="2.4"/>
+<rect class="grey" x="706.9" y="400.0" width="2.9" height="2.4"/>
+<rect class="grey" x="711.6" y="400.0" width="2.9" height="6.3"/>
+<rect class="grey" x="716.2" y="400.0" width="2.9" height="1.6"/>
+<rect class="grey" x="720.9" y="400.0" width="2.9" height="1.5"/>
+<rect class="grey" x="725.5" y="400.0" width="2.9" height="1.5"/>
+<rect class="grey" x="730.2" y="400.0" width="2.9" height="1.6"/>
+<rect class="grey" x="734.8" y="395.3" width="2.9" height="4.7"/>
+<rect class="grey" x="739.5" y="395.3" width="2.9" height="4.7"/>
+<rect class="grey" x="744.1" y="400.0" width="2.9" height="13.4"/>
+<rect class="grey" x="748.8" y="351.3" width="2.9" height="48.7"/>
+<rect class="blue" x="753.4" y="290.0" width="2.9" height="110.0"/>
+<rect class="blue" x="758.1" y="277.4" width="2.9" height="122.6"/>
+<rect class="blue" x="762.7" y="281.4" width="2.9" height="118.6"/>
+<rect class="blue" x="767.4" y="315.1" width="2.9" height="84.9"/>
+<rect class="blue" x="772.0" y="308.9" width="2.9" height="91.1"/>
+<rect class="blue" x="776.7" y="308.1" width="2.9" height="91.9"/>
+<rect class="blue" x="781.3" y="308.9" width="2.9" height="91.1"/>
+<rect class="blue" x="786.0" y="287.6" width="2.9" height="112.4"/>
+<rect class="blue" x="790.6" y="294.7" width="2.9" height="105.3"/>
+<rect class="blue" x="795.3" y="297.1" width="2.9" height="102.9"/>
+<rect class="blue" x="799.9" y="293.1" width="2.9" height="106.9"/>
+<rect class="blue" x="804.6" y="297.9" width="2.9" height="102.1"/>
+<rect class="blue" x="809.2" y="306.5" width="2.9" height="93.5"/>
+<rect class="blue" x="813.9" y="307.3" width="2.9" height="92.7"/>
+<rect class="blue" x="818.5" y="309.6" width="2.9" height="90.4"/>
+<rect class="grey" x="823.2" y="334.0" width="2.9" height="66.0"/>
+<rect class="grey" x="827.8" y="329.3" width="2.9" height="70.7"/>
+<rect class="grey" x="832.5" y="332.4" width="2.9" height="67.6"/>
+<rect class="grey" x="837.1" y="330.9" width="2.9" height="69.1"/>
+<rect class="grey" x="841.8" y="330.1" width="2.9" height="69.9"/>
+<rect class="grey" x="846.4" y="330.9" width="2.9" height="69.1"/>
+<rect class="grey" x="851.1" y="337.9" width="2.9" height="62.1"/>
+<rect class="grey" x="855.7" y="340.3" width="2.9" height="59.7"/>
+<rect class="grey" x="860.4" y="348.1" width="2.9" height="51.9"/>
+<rect class="grey" x="865.0" y="368.6" width="2.9" height="31.4"/>
+<rect class="grey" x="869.6" y="393.7" width="2.9" height="6.3"/>
+<rect class="grey" x="874.3" y="395.3" width="2.9" height="4.7"/>
+<rect class="grey" x="878.9" y="393.7" width="2.9" height="6.3"/>
+<rect class="grey" x="883.6" y="373.3" width="2.9" height="26.7"/>
+<rect class="grey" x="888.2" y="372.5" width="2.9" height="27.5"/>
+<rect class="grey" x="892.9" y="373.3" width="2.9" height="26.7"/>
+<rect class="grey" x="897.5" y="357.6" width="2.9" height="42.4"/>
+<rect class="grey" x="902.2" y="366.2" width="2.9" height="33.8"/>
+<rect class="grey" x="906.8" y="361.5" width="2.9" height="38.5"/>
+<rect class="grey" x="911.5" y="374.1" width="2.9" height="25.9"/>
+<rect class="grey" x="916.1" y="378.0" width="2.9" height="22.0"/>
+<rect class="grey" x="920.8" y="376.4" width="2.9" height="23.6"/>
+<rect class="grey" x="925.4" y="368.6" width="2.9" height="31.4"/>
+<rect class="grey" x="930.1" y="366.2" width="2.9" height="33.8"/>
+<rect class="grey" x="934.7" y="343.4" width="2.9" height="56.6"/>
+<rect class="grey" x="939.4" y="349.7" width="2.9" height="50.3"/>
+<rect class="grey" x="944.0" y="343.4" width="2.9" height="56.6"/>
+<rect class="grey" x="948.7" y="354.4" width="2.9" height="45.6"/>
+<rect class="grey" x="953.3" y="360.7" width="2.9" height="39.3"/>
+<rect class="grey" x="958.0" y="359.9" width="2.9" height="40.1"/>
+<rect class="grey" x="962.6" y="353.6" width="2.9" height="46.4"/>
+<rect class="grey" x="967.3" y="348.1" width="2.9" height="51.9"/>
+<rect class="grey" x="971.9" y="348.1" width="2.9" height="51.9"/>
+<rect class="grey" x="976.6" y="352.1" width="2.9" height="47.9"/>
+<rect class="grey" x="981.2" y="370.9" width="2.9" height="29.1"/>
+<rect class="grey" x="985.9" y="377.2" width="2.9" height="22.8"/>
+<rect class="grey" x="990.5" y="376.4" width="2.9" height="23.6"/>
+<rect class="grey" x="995.2" y="390.6" width="2.9" height="9.4"/>
+<rect class="grey" x="999.8" y="391.4" width="2.9" height="8.6"/>
+<rect class="grey" x="1004.5" y="392.9" width="2.9" height="7.1"/>
+<rect class="grey" x="1009.1" y="394.5" width="2.9" height="5.5"/>
+<rect class="grey" x="1013.8" y="400.0" width="2.9" height="16.5"/>
+<rect class="grey" x="1018.4" y="400.0" width="2.9" height="25.1"/>
+<rect class="grey" x="1023.1" y="400.0" width="2.9" height="18.9"/>
+<rect class="grey" x="1027.7" y="400.0" width="2.9" height="15.7"/>
+<rect class="grey" x="1032.4" y="333.2" width="2.9" height="66.8"/>
+<rect class="grey" x="1037.0" y="326.9" width="2.9" height="73.1"/>
+<rect class="grey" x="1041.7" y="329.3" width="2.9" height="70.7"/>
+<rect class="grey" x="1046.3" y="342.6" width="2.9" height="57.4"/>
+<rect class="grey" x="1051.0" y="342.6" width="2.9" height="57.4"/>
+<rect class="grey" x="1055.6" y="348.9" width="2.9" height="51.1"/>
+<rect class="grey" x="1060.3" y="337.9" width="2.9" height="62.1"/>
+<rect class="grey" x="1064.9" y="328.5" width="2.9" height="71.5"/>
+<rect class="blue" x="1069.6" y="310.4" width="2.9" height="89.6"/>
+<rect class="blue" x="1074.2" y="306.5" width="2.9" height="93.5"/>
+<rect class="blue" x="1078.9" y="304.1" width="2.9" height="95.9"/>
+<rect class="blue" x="1083.5" y="297.9" width="2.9" height="102.1"/>
+<rect class="blue" x="1088.2" y="295.5" width="2.9" height="104.5"/>
+<rect class="blue" x="1092.8" y="290.0" width="2.9" height="110.0"/>
+<rect class="blue" x="1097.5" y="290.8" width="2.9" height="109.2"/>
+<rect class="blue" x="1102.1" y="295.5" width="2.9" height="104.5"/>
+<rect class="blue" x="1106.8" y="276.6" width="2.9" height="123.4"/>
+<rect class="blue" x="1111.4" y="282.9" width="2.9" height="117.1"/>
+<rect class="blue" x="1116.1" y="280.6" width="2.9" height="119.4"/>
+<rect class="blue" x="1120.7" y="285.3" width="2.9" height="114.7"/>
+<rect class="blue" x="1125.4" y="286.1" width="2.9" height="113.9"/>
+<path class="line" d="M50 400H1150"/></svg></div><figcaption class="cap">Tương quan giữa hai phiên liền nhau của VNINDEX, tính trên 500 phiên gần nhất, mỗi tháng một cột, từ 2008 đến 2026. Xanh: trên 0,1. Càng cao thì phiên hôm nay càng giúp đoán phiên mai.</figcaption></div></figure>
+<div class="wrap"><div class="body"><div class="cited"><aside><p id="ev-1"><b>1</b> <span>Thị trường hiệu quả là nơi giá phản ánh đầy đủ thông tin sẵn có, và dạng yếu chỉ xét thông tin về giá quá khứ.</span> Theo phần tổng quan của Mai Cẩm Tú và Bùi Dương Hải, Tạp chí Kinh tế và Phát triển số 327, tháng 9/2024. <a href="../ledger/#C-efficient-market-forms">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Thuyết thị trường hiệu quả nói rằng giá đã phản ánh đầy đủ thông tin sẵn có. Tùy &quot;thông tin&quot; rộng tới đâu mà chia ba dạng: dạng yếu chỉ gồm giá quá khứ, dạng trung bình thêm mọi tin đã công bố, dạng mạnh thêm cả tin nội bộ.<sup class="ev"><a href="#ev-1" title="Thị trường hiệu quả là nơi giá phản ánh đầy đủ thông tin sẵn có, và dạng yếu chỉ xét thông tin về giá quá khứ">1</a></sup> Hiểu theo nghĩa đen thì ngồi tìm edge (lợi thế, tức lý do khiến một cách giao dịch có lãi về lâu dài) là việc vô ích.</p>
+</div><div class="cited"><aside><p id="ev-2"><b>2</b> <span>Nếu giá đã chứa hết thông tin thì không ai được trả công để đi tìm, nên thị trường không thể hiệu quả tuyệt đối.</span> Thông tin xuất bản của bài báo và phần tóm tắt lập luận trên bách khoa toàn thư; chưa đọc toàn văn. <a href="../ledger/#C-grossman-stiglitz">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Có một lập luận năm 1980 mà mình thấy gỡ được chỗ này. Nếu giá đã chứa hết thông tin thì người bỏ công đi tìm thông tin chẳng được trả đồng nào, họ sẽ nghỉ, và khi không còn ai tìm thì giá lấy gì mà phản ánh?<sup class="ev"><a href="#ev-2" title="Nếu giá đã chứa hết thông tin thì không ai được trả công để đi tìm, nên thị trường không thể hiệu quả tuyệt đối">2</a></sup> Vậy lúc nào cũng phải còn một phần thưởng cho người làm việc đó.</p>
+</div><div class="cited"><aside><p id="ev-3"><b>3</b> <span>Pedersen gọi thị trường là efficiently inefficient: đủ sai lệch để trả công người đi tìm, đủ hiệu quả để tìm thêm không còn đáng.</span> Phần giới thiệu của nhà xuất bản và bài viết của chính tác giả, tháng 5/2015; chưa đọc cả cuốn sách. <a href="../ledger/#C-efficiently-inefficient">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Lasse Pedersen gói ý này vào một cụm mà mình rất thích: thị trường <em>efficiently inefficient</em>. Giá sai lệch vừa đủ để trả công cho người đi tìm, và cũng chỉ vừa đủ, vì sai lệch nhiều hơn thì sẽ có thêm người nhảy vào.<sup class="ev"><a href="#ev-3" title="Pedersen gọi thị trường là efficiently inefficient: đủ sai lệch để trả công người đi tìm, đủ hiệu quả để tìm thêm không còn đáng">3</a></sup> Mình cũng nhìn việc tìm edge theo cách đó. Nền chung rất hiệu quả, edge nào rồi cũng có ngày phai, nhưng thị trường thay đổi thì lại có cái mới. Cho nên tìm edge là việc làm đi làm lại, khó mà tìm một lần rồi dùng mãi.</p>
+</div><h2 id="việt-nam-từng-rất-dễ-đoán">Việt Nam từng rất dễ đoán</h2>
+<div class="cited"><aside><p id="ev-4"><b>4</b> <span>Hai nghiên cứu trong nước kết luận thị trường Việt Nam chưa hiệu quả, nhưng có cải thiện.</span> Đào Lê Trang Anh, Tạp chí Kinh tế và Phát triển số 218(II), tháng 8/2015; Mai Cẩm Tú và Bùi Dương Hải, cùng tạp chí, số 327, tháng 9/2024. <a href="../ledger/#C-vn-weak-form-studies">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Dạng yếu là dạng dễ kiểm tra nhất: nếu nó đúng thì mức tăng giảm hôm nay không giúp gì cho việc đoán ngày mai. Các nghiên cứu trong nước đều kết luận Việt Nam chưa đạt, dù có tiến bộ. Một bài kiểm định từ năm 2000 thấy mọi giai đoạn tới 2012 đều trượt, rồi khá lên trong hai năm 2013 và 2014. Bài khác so sáu nước ASEAN thì trước Covid Việt Nam đứng cuối, sau đó đã cải thiện.<sup class="ev"><a href="#ev-4" title="Hai nghiên cứu trong nước kết luận thị trường Việt Nam chưa hiệu quả, nhưng có cải thiện">4</a></sup></p>
+</div><div class="cited"><aside><p id="ev-5"><b>5</b> <span>VNINDEX từng có xu hướng nối tiếp từ phiên này sang phiên sau, và phần lớn đã hết từ năm 2013.</span> VNINDEX giá đóng cửa theo ngày, từ 1/2006 đến 2/12/2026, chia sáu giai đoạn. Quy tắc viết trước khi chạy. <a href="../ledger/#C-vnindex-day-to-day">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Cả hai đều dừng ở câu hỏi có đoán được không, chưa hỏi có kiếm được tiền từ đó không. Mình đo tiếp tới cuối năm 2026 bằng autocorrelation (tương quan giữa mức tăng giảm của hai phiên liền nhau), thước đo đơn giản nhất cho chuyện này. Kết quả nằm ở hình đầu bài. Trong những năm 2006 đến 2012, một phiên tăng thường kéo theo một phiên tăng nữa, và mối liên hệ đó rất rõ. Từ 2013 nó tụt xuống gần không.<sup class="ev"><a href="#ev-5" title="VNINDEX từng có xu hướng nối tiếp từ phiên này sang phiên sau, và phần lớn đã hết từ năm 2013">5</a></sup></p>
+</div><p>Hai năm gần đây con số lại nhích lên, dù chưa đủ rõ để phân biệt với nhiễu, nên mình không dám nói thị trường cứ thế hiệu quả dần. Autocorrelation gần không cũng mới chỉ loại được một kiểu dự đoán. Giá vẫn có thể đoán được theo cách khác mà thước này không thấy.</p>
+<h2 id="một-edge-phai-đi-trông-như-thế-nào">Một edge phai đi trông như thế nào</h2>
+<p>Thử biến quan sát đó thành một quy tắc: phiên nào VNINDEX tăng thì mua ở giá đóng cửa, giữ hai phiên cho cổ phiếu về rồi bán. Mình so với việc mua vào một ngày bất kỳ, và tính thêm trường hợp chậm một nhịp, tới cuối phiên sau mới mua.</p>
+<figure class="bars"><div class="legend"><span><i class="a"></i>Mua cuối phiên tăng</span><span><i class="b"></i>Mua cuối phiên sau</span></div><div class="row"><span class="lab">2006 đến 2008</span><span class="pair"><span class="bar"><i class="a" style="left:7.59%;width:92.41%"></i></span><span class="val">0,73%</span><span class="bar"><i class="b" style="left:7.59%;width:41.77%"></i></span><span class="val">0,33%</span></span></div><div class="row"><span class="lab">2009 đến 2012</span><span class="pair"><span class="bar"><i class="a" style="left:7.59%;width:43.04%"></i></span><span class="val">0,34%</span><span class="bar"><i class="b" style="left:7.59%;width:10.13%"></i></span><span class="val">0,08%</span></span></div><div class="row"><span class="lab">2013 đến 2016</span><span class="pair"><span class="bar"><i class="a" style="left:7.59%;width:7.59%"></i></span><span class="val">0,06%</span><span class="bar"><i class="b" style="left:7.59%;width:6.33%"></i></span><span class="val">0,05%</span></span></div><div class="row"><span class="lab">2017 đến 2019</span><span class="pair"><span class="bar"><i class="a" style="left:7.59%;width:6.33%"></i></span><span class="val">0,05%</span><span class="bar"><i class="b" style="left:7.59%;width:8.86%"></i></span><span class="val">0,07%</span></span></div><div class="row"><span class="lab">2020 đến 2023</span><span class="pair"><span class="bar"><i class="a" style="left:7.59%;width:6.33%"></i></span><span class="val">0,05%</span><span class="bar"><i class="b" style="left:7.59%;width:6.33%"></i></span><span class="val">0,05%</span></span></div><div class="row"><span class="lab">2024 đến 2026</span><span class="pair"><span class="bar"><i class="a" style="left:7.59%;width:2.53%"></i></span><span class="val">0,02%</span><span class="bar"><i class="b neg" style="left:0.00%;width:7.59%"></i></span><span class="val">−0,06%</span></span></div><figcaption>Phần hơn so với mua vào ngày bất kỳ, sau một phiên VNINDEX tăng, giữ hai phiên, chưa trừ phí. Một vòng mua bán bây giờ tốn khoảng 0,40%.</figcaption></figure><div class="cited"><aside><p id="ev-6"><b>6</b> <span>Mua VNINDEX cuối một phiên tăng từng có lời trước 2009, gần hòa vốn tới 2012, và từ đó không còn đáng kể.</span> VNINDEX giá đóng cửa theo ngày, từ 1/2006 đến 2/12/2026. Mua ở giá đóng cửa của phiên tăng, bán hai phiên sau, chưa trừ phí. Cách tính này được thêm sau khi đã xem kết quả đầu. <a href="../ledger/#C-day-to-day-faded">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Trước 2009 phần hơn đủ trả phí và còn dư. Tới giai đoạn sau thì không còn dư nữa, và từ 2013 gần như mất hẳn.<sup class="ev"><a href="#ev-6" title="Mua VNINDEX cuối một phiên tăng từng có lời trước 2009, gần hòa vốn tới 2012, và từ đó không còn đáng kể">6</a></sup> Người nào tìm ra quy tắc này bằng dữ liệu tới năm 2012 sẽ có một backtest rất đẹp, rồi đem chạy đúng vào lúc nó hết tác dụng.</p>
+</div><p>Kể cả những năm tốt nhất, mình cũng không dám chắc là lấy được tiền thật. Hồi đó không ai mua thẳng được chỉ số, và những phiên tăng mạnh thì nhiều mã trần, đặt lệnh cũng chưa chắc khớp. Hàng cột thứ hai cho thấy thêm một điều: chậm đúng một phiên là mất hơn nửa. Với một edge ngắn như vậy, chuyện mua được ở giá nào quan trọng ngang với chuyện đoán đúng.</p>
+<div class="cited"><aside><p id="ev-7"><b>7</b> <span>Các tín hiệu cổ phiếu từng được công bố lời ít đi khi ra khỏi mẫu, và ít hơn nữa sau khi công bố.</span> McLean và Pontiff, Journal of Finance, tháng 2 năm 2016; đọc toàn văn. <a href="../ledger/#C-anomaly-decay">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Vì sao nó phai thì phép đo không cho biết. Có thể vì người tham gia đông hơn, giao dịch dày hơn, tin tới nhanh hơn. Mình chỉ thấy nó đi đúng con đường của nhiều quy luật khác: ở Mỹ, các signal cổ phiếu sau khi được công bố cũng lời ít hơn hẳn.<sup class="ev"><a href="#ev-7" title="Các tín hiệu cổ phiếu từng được công bố lời ít đi khi ra khỏi mẫu, và ít hơn nữa sau khi công bố">7</a></sup></p>
+</div><h2 id="hai-loại-thị-trường-nằm-ngay-trong-một-bảng-điện">Hai loại thị trường nằm ngay trong một bảng điện</h2>
+<p>Nói &quot;thị trường Việt Nam&quot; như một khối cũng chưa đúng. Mình xếp cổ phiếu trên HOSE theo giá trị giao dịch rồi đo lại từng nhóm, từ năm 2020.</p>
+<figure class="bars"><div class="row"><span class="lab">30 mã giao dịch nhiều nhất</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:40.00%"></i></span><span class="val">0,08</span></span></div><div class="row"><span class="lab">Hạng 31 đến 100</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:75.00%"></i></span><span class="val">0,15</span></span></div><div class="row"><span class="lab">Hạng 101 đến 200</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:100.00%"></i></span><span class="val">0,20</span></span></div><div class="row"><span class="lab">VN30F1M</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:25.00%"></i></span><span class="val">0,05</span></span></div><figcaption>Autocorrelation giữa hai phiên liền nhau, 2020 đến 2026. Ba hàng đầu là bình quân từng nhóm cổ phiếu HOSE, xếp theo giá trị giao dịch. Hàng cuối là VN30F1M, từ 2024 đến 2026.</figcaption></figure><div class="cited"><aside><p id="ev-8"><b>8</b> <span>Nhóm cổ phiếu ít giao dịch hơn dễ đoán hơn nhóm giao dịch nhiều nhất, nhưng vẫn không đủ trả phí.</span> Cổ phiếu HOSE còn niêm yết, xếp hạng mỗi tháng theo giá trị giao dịch 60 phiên; tính bình quân đều từng nhóm. Phần kiểm tra mua bán được thêm vào sau khi đã xem kết quả đầu. <a href="../ledger/#C-small-stocks-day-to-day">Kiểm tra lại trước 31/12/2027</a></p><p id="ev-9"><b>9</b> <span>VN30F1M không cho thấy mối liên hệ đáng tin nào giữa phiên này và phiên sau.</span> Giá cuối phần khớp lệnh liên tục mỗi phiên, từ 8/2018 đến 12/2026; bỏ các bước nhảy qua chỗ thiếu dữ liệu. <a href="../ledger/#C-vn30f-day-to-day">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Càng ít người giao dịch thì càng dễ đoán.<sup class="ev"><a href="#ev-8" title="Nhóm cổ phiếu ít giao dịch hơn dễ đoán hơn nhóm giao dịch nhiều nhất, nhưng vẫn không đủ trả phí">8</a></sup> Một phần của con số này là ảo, vì mã cả buổi chiều không khớp lệnh vẫn mang giá cũ, tới hôm sau mới bắt kịp thị trường, và chẳng ai mua được ở mức giá cũ ấy. Đem quy tắc ở trên áp cho từng nhóm thì nhóm nhỏ đúng là hơn nhiều nhất, nhưng vẫn chưa đủ trả phí. Còn VN30F1M, thứ mua bán được hai chiều ngay trong phiên và phí thấp, thì không cho thấy mối liên hệ nào đáng tin giữa hai phiên.<sup class="ev"><a href="#ev-9" title="VN30F1M không cho thấy mối liên hệ đáng tin nào giữa phiên này và phiên sau">9</a></sup> Ai cũng vào được, nên cái gì dễ thấy đã bị lấy từ lâu.</p>
+</div><div class="cited"><aside><p id="ev-10"><b>10</b> <span>Tới tháng 12/2026, thị trường cổ phiếu Việt Nam chưa có bán khống, chưa bán được hàng mua trong ngày.</span> CafeF về kế hoạch của Bộ Tài chính, tháng 11/2025; phát biểu của chủ tịch trung tâm lưu ký, báo đưa tháng 12/2026. <a href="../ledger/#C-no-short-no-t0">Kiểm tra lại trước 30/6/2027</a></p></aside><p>Sai lệch còn nằm lại lâu thường vì có thứ gì chắn trước mặt: phí và thuế, T+2, biên độ, liquidity (thanh khoản) mỏng, chưa được bán khống.<sup class="ev"><a href="#ev-10" title="Tới tháng 12/2026, thị trường cổ phiếu Việt Nam chưa có bán khống, chưa bán được hàng mua trong ngày">10</a></sup> Thấy một cổ phiếu quá đắt mà không bán khống được thì biết cũng để đó, và giá cứ đắt tiếp. Nghe rằng thị trường Việt Nam còn non trẻ nên dễ kiếm tiền thì nên nhớ tới những rào cản này.</p>
+</div><p>Vậy là có hai kiểu khó. Ở VN30F1M và nhóm mã lớn, vào thì dễ mà ít thứ để tìm. Ở nhóm nhỏ, thứ để tìm nhiều hơn mà lấy ra được mới khó. Cách tìm edge vì thế cũng phải khác.</p>
+<h2 id="chỗ-hiệu-quả-tìm-việc-có-người-trả-công">Chỗ hiệu quả: tìm việc có người trả công</h2>
+<div class="cited"><aside><p id="ev-11"><b>11</b> <span>Phần lớn nghiên cứu giao dịch đã đăng ký của chúng tôi bị bác bỏ.</span> Sổ đăng ký nghiên cứu nội bộ, đếm ngày 22/12/2026. Phần còn lại là mô tả, đang mở, ứng viên hoặc bỏ dở. <a href="../ledger/#C-registry-verdicts">Kiểm tra lại trước 31/3/2027</a></p></aside><p>Khi hướng giá gần như không đoán được bằng dữ liệu ai cũng có, mình nghĩ nên thôi hỏi &quot;giá sẽ đi đâu&quot; và hỏi &quot;ai trả tiền cho mình, để làm việc gì&quot;. Có người trả để khỏi phải giữ rủi ro, có người trả để được khớp ngay. Rẻ nhất là bớt trả tiền cho người khác: khớp lệnh tốt hơn, giao dịch ít hơn. Trong sổ nghiên cứu của mình, vài ý tưởng hiếm hoi đạt được gần như đều thuộc loại cuối này, không cái nào đoán hướng giá.<sup class="ev"><a href="#ev-11" title="Phần lớn nghiên cứu giao dịch đã đăng ký của chúng tôi bị bác bỏ">11</a></sup> Chuyện ai trả tiền mình viết kỹ hơn trong bài Edge trong trading là gì, và làm sao biết nó có thật? (sắp có).</p>
+</div><div class="cited"><aside><p id="ev-12"><b>12</b> <span>Sau một phiên VN30F1M dao động rộng thường là một phiên rộng nữa.</span> Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán, 1.945 phiên, 8/2018 đến 12/2026. Chỉ mô tả, không thử quy tắc giao dịch nào. <a href="../ledger/#C-vn30f-volatility-memory">Kiểm tra lại trước 31/12/2028</a></p><p id="ev-13"><b>13</b> <span>Từ 2013, trung bình 200 ngày lời ít hơn nắm giữ một chút nhưng cú sụt lớn nhất nhẹ hơn nhiều.</span> VNINDEX giá đóng cửa, 6/2002 đến 12/2026; khớp ở giá đóng cửa phiên sau, 0,25% mỗi lần đổi, tiền mặt hưởng 5%, thông số sách giáo khoa. Quy tắc viết trước khi chạy. <a href="../ledger/#C-ma200-since-2013">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Hiệu quả về hướng giá cũng chưa có nghĩa là không đoán được gì. Volatility (độ biến động) của VN30F1M thì đoán được khá tốt: sau một phiên dao động rộng thường là một phiên rộng nữa.<sup class="ev"><a href="#ev-12" title="Sau một phiên VN30F1M dao động rộng thường là một phiên rộng nữa">12</a></sup> Biết vậy không cho biết nên long hay short, nhưng giúp chọn khối lượng và khoảng stop hợp với ngày hôm đó. Đi theo trend trên VNINDEX từ 2013 cũng có dáng tương tự, lời không hơn nắm giữ mà mức sụt lớn nhất nhẹ hơn nhiều.<sup class="ev"><a href="#ev-13" title="Từ 2013, trung bình 200 ngày lời ít hơn nắm giữ một chút nhưng cú sụt lớn nhất nhẹ hơn nhiều">13</a></sup></p>
+</div><p>Chỗ này nên nghi ngờ mọi backtest đẹp. Càng nhiều người giỏi đã tìm thì khả năng mình vừa thấy thứ họ bỏ sót càng thấp, so với khả năng mình vừa tính sai.</p>
+<h2 id="chỗ-chưa-hiệu-quả-tìm-rào-cản-mình-qua-được">Chỗ chưa hiệu quả: tìm rào cản mình qua được</h2>
+<div class="cited"><aside><p id="ev-14"><b>14</b> <span>Sau ba phiên trần, khoản lãi trên giấy biến mất khi tính theo giá mua được.</span> Cổ phiếu HOSE xếp hạng 31 đến 150 theo giá trị giao dịch, ba phiên liền đóng cửa tăng từ 6,5%, 2013 đến 11/2026; 337 lần. <a href="../ledger/#C-ceiling-paper-gain">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Ở nhóm cổ phiếu ít người theo dõi, thấy một quy luật mới là phần dễ. Phần quyết định là vì sao quy luật ấy chưa bị lấy mất, và lý do đó có chặn luôn mình không. Cổ phiếu trần ba phiên liền là ví dụ rõ. Tính từ giá đóng cửa phiên thứ ba thì hai mươi phiên sau hơn chỉ số khoảng 5%. Bỏ những mã sáng hôm sau không mua được, tính từ giá mở cửa rồi trừ phí, thì chẳng còn gì.<sup class="ev"><a href="#ev-14" title="Sau ba phiên trần, khoản lãi trên giấy biến mất khi tính theo giá mua được">14</a></sup> Rào cản ở đây là hàng lệnh chờ mua ở giá trần, và một tài khoản nhỏ cũng đứng sau hàng như mọi người.</p>
+</div><p>Có những rào cản thì người nhỏ qua được: mã quá nhỏ với quỹ, phải chờ quá lâu, hoặc phải đọc hết thuyết minh của một công ty chẳng ai viết báo cáo. Mình bàn riêng chuyện này ở bài Solo quant có lợi thế gì so với các quỹ? (sắp có).</p>
+<div class="cited"><aside><p id="ev-15"><b>15</b> <span>Cổ phiếu rẻ so với khả năng sinh lời thường hơn chính ngành của nó trong sáu tháng.</span> 100 mã lớn và vừa, 6/2019 đến 11/2026, ngành có ít nhất 6 mã, giả định báo cáo ra muộn. Quy tắc viết trước khi chạy; là một trong 8 biến thể. <a href="../ledger/#C-value-within-sector">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Giữ lâu hơn cũng là một cách. Phí chừng 0,40% nuốt gọn một quy luật kéo dài hai phiên, nhưng gần như không đáng kể với thứ giữ sáu tháng. Phép thử có kết quả khá nhất của mình trên cổ phiếu cũng nằm ở khoảng đó: mã rẻ so với khả năng sinh lời thường hơn chính ngành của nó trong sáu tháng, đã trừ phí.<sup class="ev"><a href="#ev-15" title="Cổ phiếu rẻ so với khả năng sinh lời thường hơn chính ngành của nó trong sáu tháng">15</a></sup> Đây là một trong tám biến thể đã thử, và tính cả tám thì chưa đủ chắc để gọi là edge.</p>
+</div><div class="tablewrap"><table><thead>
+<tr>
+<th></th>
+<th>Gần hiệu quả</th>
+<th>Chưa hiệu quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ở Việt Nam</strong></td>
+<td>VN30F1M, nhóm mã giao dịch nhiều nhất</td>
+<td>Mã nhỏ, ít người theo dõi</td>
+</tr>
+<tr>
+<td><strong>Edge thường đến từ</strong></td>
+<td>Nhận rủi ro người khác muốn bỏ, khớp lệnh rẻ, quản lý volatility</td>
+<td>Công đọc, kiên nhẫn, vốn nhỏ</td>
+</tr>
+<tr>
+<td><strong>Hay chết vì</strong></td>
+<td>Không có gì để tìm, backtest tự lừa mình</td>
+<td>Phí, slippage, không khớp được lệnh</td>
+</tr>
+<tr>
+<td><strong>Kiểm tra trước tiên</strong></td>
+<td>Có hơn mốc ngẫu nhiên không</td>
+<td>Mua bán được ở giá nào, với bao nhiêu tiền</td>
+</tr>
+</tbody>
+</table></div><p>Làm đúng thứ tự ở hàng cuối thì đỡ được khá nhiều công. Với VN30F1M, mình đem so với mốc ngẫu nhiên trước, vì phần lớn ý tưởng dừng ngay ở đó. Với mã nhỏ thì tính giá khớp được trước, rồi mới xem quy luật có đẹp không.</p>
+<p>Ranh giới giữa hai cột cũng không đứng yên. Theo cái thước hẹp dùng ở đây, VNINDEX của năm 2010 nằm bên phải, tới 2018 đã sang bên trái. Nếu sau này có bán khống và giao dịch trong ngày, vài rào cản sẽ hạ xuống, thứ đang nằm sau chúng có lẽ không còn lâu, và cách giao dịch mới lại sinh ra sai lệch mới. Vì vậy với edge nào đang dùng mình cũng muốn ghi sẵn dấu hiệu cho thấy nó đã phai, và vẫn để một phần thời gian đi tìm cái tiếp theo.</p>
+</div>
+<aside class="ask"><h2>Hỏi bạn đọc</h2><p>Edge bạn đang theo đuổi tồn tại nhờ điều gì, và vì sao người khác chưa lấy mất?</p>
+</aside></div>
+</article>
+<section class="band grey"><div class="wrap"><h2>Câu hỏi gần với bài này</h2><div class="near"><article><h3><a href="../co-nen-mua-co-phieu-tran/">Cổ phiếu trần nhiều phiên liên tiếp có nên mua không?</a></h3><p>Trên giấy thì lời. Theo giá thật sự mua được và sau phí thì không còn gì.</p></article><article><h3><a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a></h3><p>Nửa giờ cuối phiên chiếm khoảng một phần năm khối lượng. Hướng giá thì chưa factor nào báo được.</p></article><article><h3><a href="../vi-sao-chien-luoc-giao-dich-that-bai/">Vì sao phần lớn chiến lược giao dịch thất bại khi đem kiểm chứng?</a></h3><p>Thường vì không có edge, ngay cả khi chưa trừ phí.</p></article></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div class="who"><img src="../static/logo-light.svg" alt="" width="34" height="34"><p>Solo quant ở đây là một cách làm: lấy tư duy hệ thống và định lượng làm nền tảng. Mình không tự nhận là quant chính hiệu, có bằng cấp hay làm ở một firm nào.</p></div>
+  <p class="links">
+    <a href="../about/">Thêm về mình</a>
+    <a href="../ledger/">Sổ bằng chứng</a>
+<a href="../feed.xml">Feed</a><a href="https://github.com/minhlucvan">GitHub</a><a href="https://www.linkedin.com/in/minh-luc-van-2880b5113/">LinkedIn</a>  </p>
+</div></footer>
+</body>
+</html>
