@@ -67,6 +67,32 @@
 <h2 id="a-handful-of-contracts-at-the-best-price">A handful of contracts at the best price</h2>
 <div class="cited"><aside><p id="ev-8"><b>8</b> <span>VN30 futures trade several times their open interest every day.</span> Hanoi Stock Exchange, monthly derivatives report, 7 October 2026. <a href="../ledger/#C-vn30f-volume-oi">Recheck by 31 December 2027</a></p><p id="ev-9"><b>9</b> <span>The best price in VN30F1M usually holds only a handful of contracts.</span> Every trade and order-book update of the front-month VN30 future from one broker&#x27;s feed, 73 sessions, 5 August to 1 December 2026, continuous trading. Rules written before the run. <a href="../ledger/#C-vn30f-best-price">Recheck by 31 December 2027</a></p></aside><p>It isn't quite fair to call VN30F1M illiquid when hundreds of thousands of contracts change hands in a session.<sup class="ev"><a href="#ev-8" title="VN30 futures trade several times their open interest every day">8</a></sup> What is thin is the number waiting at any one moment. The best price usually holds five or six contracts, and anyone who wants more has to take the next price along.<sup class="ev"><a href="#ev-9" title="The best price in VN30F1M usually holds only a handful of contracts">9</a></sup></p>
 </div><p>If you hold for hours, that hardly matters. HFT, however, earns very little each time and relies on size to add it up. Here, taking everything at the best price on the signal above brings in six or seven thousand dong a time before costs. With a bigger order you start moving the price against yourself.</p>
+<p>The three reasons can now be put side by side, asking of each what would change if it went away.</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>Reason</th>
+<th>Measured</th>
+<th>If it went away</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High cost</td>
+<td>6.2 ticks a round trip</td>
+<td>Without the tax alone, perfect foresight breaks even at 12 seconds, not 44</td>
+</tr>
+<tr>
+<td>Slow orders</td>
+<td>The signal is gone after 250 milliseconds</td>
+<td>Still a loss: the signal is worth 0.12 of a tick</td>
+</tr>
+<tr>
+<td>Thin order book</td>
+<td>Five or six contracts at the best price</td>
+<td>Still a loss: a bigger order multiplies it</td>
+</tr>
+</tbody>
+</table></div><p>Only the cost row changes the result much. Anyone who wants to rescue the idea should look for a way to pay less before looking for a way to be faster.</p>
 <h2 id="letting-others-come-to-you">Letting others come to you</h2>
 <div class="cited"><aside><p id="ev-10"><b>10</b> <span>Earning the spread in VN30F1M does not cover an individual&#x27;s tax and fees.</span> Every trade and order-book update of the front-month VN30 future from one broker&#x27;s feed, 73 sessions, 5 August to 1 December 2026, continuous trading. Rules written before the run. <a href="../ledger/#C-vn30f-posting-orders">Recheck by 31 December 2027</a></p></aside><p>There is a way to avoid paying the spread, which is not to hurry: leave an order at the best price, let somebody more impatient trade with it, and keep the difference. This is what market makers do. I worked it out for every resting order that was filled in those 73 sessions. A minute later the average one had kept 0.16 of a tick per contract, because resting orders tend to be filled just as the price is about to move against them. Tax and fees for one trade come to 2.1 ticks. Even without the tax there is a small loss.<sup class="ev"><a href="#ev-10" title="Earning the spread in VN30F1M does not cover an individual&#x27;s tax and fees">10</a></sup></p>
 </div><p>That is the average of everybody. A firm fast enough to cancel in time would do better, and official market makers may pay different fees. I have no data on them, so this post can only answer for an individual with an ordinary account.</p>
