@@ -632,7 +632,7 @@
     <div><h2>Chiến lược nhiễu đẹp nhất trong nhiều cái trông rất ổn suốt năm năm, rồi năm sau chẳng còn gì</h2>
     <p class="num">Sharpe cao nhất trung bình qua năm năm: 0,0 khi thử 1 lần, 0,7 với 10, 1,0 với 50, 1,2 với 200, 1,4 với 1.000; năm kế tiếp nằm giữa -0,03 và 0,06</p>
     <p class="note">Mô phỏng trên lợi nhuận ngày ngẫu nhiên, 252 ngày mỗi năm, lặp 500 lần, cố định seed. Kế hoạch viết trước khi chạy; script nằm trong gói tải về của bài.</p>
-    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../edge-trong-trading-la-gi/">Edge trong trading là gì, và làm sao biết nó có thật?</a>, <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../overfitting-la-gi/">Overfitting là gì? Cách nhận ra và cách tránh khi backtest</a>, <a href="../edge-trong-trading-la-gi/">Edge trong trading là gì, và làm sao biết nó có thật?</a>, <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a></p></div>
   </li>
   <li id="C-noise-look-ahead" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
@@ -654,6 +654,27 @@
     <p class="num">Sharpe 1,9 trong năm để riêng, -0,1 ở năm sau đó</p>
     <p class="note">Mô phỏng trên lợi nhuận ngày ngẫu nhiên, 252 ngày mỗi năm, lặp 500 lần, cố định seed. Kế hoạch viết trước khi chạy; script nằm trong gói tải về của bài. Lấy 20 cái tốt nhất trong 1.000 qua năm năm, rồi chọn cái tốt nhất ở năm thứ sáu.</p>
     <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a></p></div>
+  </li>
+  <li id="C-overfit-checks" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Một quy tắc bị overfit sống nhờ vài phiên, nhưng nhích tham số thì hầu như không đổi</h2>
+    <p class="num">40 lệnh tới hết 2022; 5 phiên tốt nhất chiếm khoảng một nửa tiền lời (391,7 điểm, bỏ đi còn 190,0). Sharpe 1,64, trung bình 1,54 khi nhích một ngưỡng</p>
+    <p class="note">VN30F1M, mỗi phiên một mức lợi nhuận từ giá đầu tới giá cuối phần khớp lệnh liên tục, 10/2018 đến 12/2026, phí 0,71 điểm mỗi lệnh. Quy tắc tìm được với cả 96 điều kiện, giữ sáu; mỗi ngưỡng nhích 5 điểm phân vị về mỗi phía.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../overfitting-la-gi/">Overfitting là gì? Cách nhận ra và cách tránh khi backtest</a></p></div>
+  </li>
+  <li id="C-overfit-conditions" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Dữ liệu để riêng</span></div>
+    <div><h2>Thêm điều kiện làm backtest VN30F1M đẹp lên, còn trên dữ liệu về sau thì gần như không có gì</h2>
+    <p class="num">Sharpe với 0, 1, 2, 3 và 6 điều kiện: −0,50, 0,43, 1,06, 1,29, 1,38 ở phần dùng để dò; −0,76, −0,16, −0,01, 0,15, 0,19 từ 2023</p>
+    <p class="note">VN30F1M, mỗi phiên một mức lợi nhuận từ giá đầu tới giá cuối phần khớp lệnh liên tục, 10/2018 đến 12/2026, phí 0,71 điểm mỗi lệnh. Mỗi bước thêm điều kiện có Sharpe tốt nhất; trung bình 300 lần dò, mỗi lần trên một nửa ngẫu nhiên của 96 điều kiện.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../overfitting-la-gi/">Overfitting là gì? Cách nhận ra và cách tránh khi backtest</a></p></div>
+  </li>
+  <li id="C-overfit-shuffle" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Cùng cách dò đó trên lợi nhuận đã xáo trộn tìm được gần bằng trên dữ liệu thật</h2>
+    <p class="num">Sharpe với 6 điều kiện: 1,64 trên dữ liệu thật, trung bình 1,39 và 1,76 ở nhóm 5% cao nhất của 300 lần xáo trộn; 11% số lần xáo trộn đạt bằng hoặc hơn. Với 2 điều kiện: 2% số lần xáo trộn, và 0,09 từ 2023</p>
+    <p class="note">VN30F1M, mỗi phiên một mức lợi nhuận từ giá đầu tới giá cuối phần khớp lệnh liên tục, 10/2018 đến 12/2026, phí 0,71 điểm mỗi lệnh. Dò trên dữ liệu tới hết 2022 với cả 96 điều kiện; mỗi lần xáo trộn đều dò lại từ đầu.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../overfitting-la-gi/">Overfitting là gì? Cách nhận ra và cách tránh khi backtest</a></p></div>
   </li>
   <li id="C-oversized-real-edge" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>

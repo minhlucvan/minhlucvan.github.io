@@ -632,7 +632,7 @@
     <div><h2>The best of many noise strategies looks good on five years and earns nothing the year after</h2>
     <p class="num">Average best Sharpe over five years: 0.0 for 1 try, 0.7 for 10, 1.0 for 50, 1.2 for 200, 1.4 for 1,000; next year between -0.03 and 0.06</p>
     <p class="note">Simulation on random daily returns, 252 days a year, 500 repeats, fixed seed. Plan written before the run; the script is in the post&#39;s download.</p>
-    <p class="note">Recheck by 31 December 2028. Used in: <a href="../is-your-trading-edge-real/">What is an edge in trading, and how do you know yours is real?</a>, <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a></p></div>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../overfitting-in-trading/">What is overfitting in trading, and how do you avoid it?</a>, <a href="../is-your-trading-edge-real/">What is an edge in trading, and how do you know yours is real?</a>, <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a></p></div>
   </li>
   <li id="C-noise-look-ahead" class="measured">
     <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
@@ -654,6 +654,27 @@
     <p class="num">Sharpe 1.9 in the holdout year, -0.1 the year after</p>
     <p class="note">Simulation on random daily returns, 252 days a year, 500 repeats, fixed seed. Plan written before the run; the script is in the post&#39;s download. Best 20 of 1,000 on five years, then the best of those on year six.</p>
     <p class="note">Recheck by 31 December 2028. Used in: <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a></p></div>
+  </li>
+  <li id="C-overfit-checks" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>An overfitted rule lived on a few sessions, yet barely moved when its settings were nudged</h2>
+    <p class="num">40 trades up to 2022; the best 5 sessions made about half of the profit (391.7 points, 190.0 without them). Sharpe 1.64, and 1.54 on average with one threshold moved</p>
+    <p class="note">VN30F1M, one return per session from first to last continuous price, October 2018 to December 2026, 0.71 points a trade. The rule found with all 96 conditions, six kept; each threshold moved by 5 percentile points either way.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../overfitting-in-trading/">What is overfitting in trading, and how do you avoid it?</a></p></div>
+  </li>
+  <li id="C-overfit-conditions" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Holdout</span></div>
+    <div><h2>Adding conditions lifted the backtest on VN30F1M and left almost nothing on later data</h2>
+    <p class="num">Sharpe with 0, 1, 2, 3 and 6 conditions: −0.50, 0.43, 1.06, 1.29, 1.38 where fitted; −0.76, −0.16, −0.01, 0.15, 0.19 from 2023</p>
+    <p class="note">VN30F1M, one return per session from first to last continuous price, October 2018 to December 2026, 0.71 points a trade. Conditions added one at a time by best Sharpe; average of 300 searches, each on a random half of 96 conditions.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../overfitting-in-trading/">What is overfitting in trading, and how do you avoid it?</a></p></div>
+  </li>
+  <li id="C-overfit-shuffle" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>The same search on shuffled returns found almost as much as on real ones</h2>
+    <p class="num">Sharpe with 6 conditions: 1.64 on real data, 1.39 on average and 1.76 at the top 5% of 300 shuffles; 11% of shuffles did at least as well. With 2 conditions: 2% of shuffles, and 0.09 from 2023</p>
+    <p class="note">VN30F1M, one return per session from first to last continuous price, October 2018 to December 2026, 0.71 points a trade. Fitted up to 2022 with all 96 conditions; the whole search is repeated on each shuffle.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../overfitting-in-trading/">What is overfitting in trading, and how do you avoid it?</a></p></div>
   </li>
   <li id="C-oversized-real-edge" class="measured">
     <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
