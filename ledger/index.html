@@ -347,6 +347,20 @@
     <p class="note">EMA 20 và 50 trên khung 5 phút, target gấp đôi stop: 1.765 lần cắt, trong đó 109 lần đi sau hai lần thắng (66, rồi 43). Với tỷ lệ này, giá đi ngẫu nhiên thắng 33%.</p>
     <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../gap-co-luon-duoc-lap-vn30f1m/">Gap có luôn được lấp không? Thử bốn signal quen thuộc trên VN30F1M</a></p></div>
   </li>
+  <li id="C-expiry-auction" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Ngày đáo hạn, chỉ số VN30 đi xa khoảng gấp đôi ngày thường trong phiên ATC, và không nghiêng về chiều nào</h2>
+    <p class="num">Quãng đi trung vị từ 14:30 tới giá đóng cửa, không xét chiều: 0,24% ở ngày đáo hạn, 0,12% ở ngày khác; 2020 đến 2022 là 0,30% so với 0,11%, 2023 đến 2026 là 0,20% so với 0,12%. Tăng trong 51% phiên ATC ngày đáo hạn, 49% ngày khác</p>
+    <p class="note">Dữ liệu một phút của chỉ số VN30 từ biểu đồ công khai của một công ty chứng khoán, 1.576 phiên, 6/2020 đến 12/2026, 78 ngày đáo hạn. Cách đo viết trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../dao-han-phai-sinh-anh-huong-gi/">Đáo hạn phái sinh ảnh hưởng thế nào tới thị trường? Đo từng ngày từ 2020</a></p></div>
+  </li>
+  <li id="C-expiry-day-ordinary" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Trước phiên ATC và trong phiên hôm sau, ngày đáo hạn của VN30 không khác rõ ngày thường</h2>
+    <p class="num">Range trung vị 1,31% so với 1,28%. Từ 14:00 đến 14:30: 0,32% so với 0,25%, chưa rõ khác biệt. Phiên sau đi ngược nhịp cuối phiên trong 53% trường hợp so với 47%. Chỉ số tăng trong 64% ngày đáo hạn so với 54%, sát mức ngẫu nhiên có thể tạo ra</p>
+    <p class="note">Dữ liệu một phút của chỉ số VN30 từ biểu đồ công khai của một công ty chứng khoán, 1.576 phiên, 6/2020 đến 12/2026, 78 ngày đáo hạn. Cách đo viết trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../dao-han-phai-sinh-anh-huong-gi/">Đáo hạn phái sinh ảnh hưởng thế nào tới thị trường? Đo từng ngày từ 2020</a></p></div>
+  </li>
   <li id="C-factor-one-rule" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
     <div><h2>Chưa factor đơn lẻ nào vượt ngưỡng trên cổ phiếu Việt Nam, và P/B thấp là gần nhất</h2>
@@ -438,6 +452,20 @@
     <p class="note">Trang phí của ba công ty chứng khoán và hai bài báo về Thông tư 87/2026/TT-BTC, hiệu lực từ 1/7/2026, đọc ngày 25/12/2026.</p>
     <p class="note">Kiểm tra lại trước 30/6/2027. Dùng trong: <a href="../giao-dich-tan-suat-cao-viet-nam/">Giao dịch tần suất cao (HFT) ở Việt Nam: vì sao khó có lãi?</a></p></div>
   </li>
+  <li id="C-fvg-is-the-run" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Phần nhỉnh hơn của FVG biến mất khi so với những nhịp giá mạnh tương tự mà không để lại gap</h2>
+    <p class="num">Lãi trung bình trước phí, FVG so với nhịp giá tương tự không có gap: +0,6 và +0,2 tick (2018 đến 2022), +1,2 và +0,8 (2023 đến 2026); cả hai chênh lệch đều nằm trong mức ngẫu nhiên. Tỷ lệ đi được một khoảng stop đúng chiều trước: 47% và 47% khi có gap, 45% và 48% khi không</p>
+    <p class="note">Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán, 1.943 phiên, 8/2018 đến 12/2026. Phép so này được thêm sau khi thấy kết quả đầu, và có ghi rõ như vậy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../smc-co-hieu-qua-khong/">SMC có hiệu quả không? Thử FVG, order block và quét thanh khoản trên VN30F1M</a></p></div>
+  </li>
+  <li id="C-fvg-placebo-elsewhere" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>Một tác giả trên TradingView thử FVG với vùng giá giả và cũng không thấy lợi thế nào đo được</h2>
+    <p class="num">Mười bốn phép đo trên ba loại tài sản; chênh lệch dưới khoảng một điểm phần trăm</p>
+    <p class="note">Trang chỉ báo của algolego trên TradingView, đọc ngày 25/12/2026.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../smc-co-hieu-qua-khong/">SMC có hiệu quả không? Thử FVG, order block và quét thanh khoản trên VN30F1M</a></p></div>
+  </li>
   <li id="C-ghost-month" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
     <div><h2>VNINDEX trong tháng 7 âm lịch nhỉnh hơn một chút, không kém đi</h2>
@@ -513,7 +541,7 @@
     <div><h2>HOSE khớp lệnh định kỳ lúc mở và đóng cửa, trong hai đợt đó không được hủy hay sửa lệnh</h2>
     <p class="num">Mở cửa 9:00 đến 9:15; liên tục tới 11:30 và 13:00 đến 14:30; đóng cửa 14:30 đến 14:45</p>
     <p class="note">Bản tóm tắt quy chế giao dịch do một công ty chứng khoán công bố, tháng 9/2026.</p>
-    <p class="note">Kiểm tra lại trước 30/6/2027. Dùng trong: <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a>, <a href="../backtest-chung-khoan-viet-nam/">Backtest chứng khoán Việt Nam: đưa T+2, biên độ, thuế và phí vào code</a></p></div>
+    <p class="note">Kiểm tra lại trước 30/6/2027. Dùng trong: <a href="../dao-han-phai-sinh-anh-huong-gi/">Đáo hạn phái sinh ảnh hưởng thế nào tới thị trường? Đo từng ngày từ 2020</a>, <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a>, <a href="../backtest-chung-khoan-viet-nam/">Backtest chứng khoán Việt Nam: đưa T+2, biên độ, thuế và phí vào code</a></p></div>
   </li>
   <li id="C-individuals-lose" class="sourced">
     <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
@@ -535,6 +563,13 @@
     <p class="num">Lợi nhuận dương rõ rệt khi giữ từ ba đến mười hai tháng</p>
     <p class="note">Jegadeesh và Titman, Journal of Finance, 1993; phần tóm tắt.</p>
     <p class="note">Kiểm tra lại trước 31/12/2029. Dùng trong: <a href="../edge-trong-trading-la-gi/">Edge trong trading là gì, và làm sao biết nó có thật?</a>, <a href="../momentum-chung-khoan-viet-nam/">Mua nhóm cổ phiếu mạnh nhất có lời hơn không? Thử momentum trên HOSE</a></p></div>
+  </li>
+  <li id="C-karpoff-volume" class="sourced">
+    <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
+    <div><h2>Một bài tổng quan năm 1987 cho thấy volume đi cùng độ lớn của thay đổi giá</h2>
+    <p class="num">Riêng ở thị trường cổ phiếu, volume còn liên hệ với cả chiều của thay đổi giá</p>
+    <p class="note">Jonathan Karpoff, Journal of Financial and Quantitative Analysis, 1987, phần tóm tắt.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../volume-tang-dot-bien-bao-hieu-gi/">Volume tăng đột biến báo hiệu gì? Đo trên VN30F1M</a></p></div>
   </li>
   <li id="C-korea-options-boom" class="sourced">
     <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
@@ -991,6 +1026,20 @@
     <p class="note">Cổ phiếu HOSE còn niêm yết, xếp hạng mỗi tháng theo giá trị giao dịch 60 phiên; tính bình quân đều từng nhóm. Phần kiểm tra mua bán được thêm vào sau khi đã xem kết quả đầu.</p>
     <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../thuyet-thi-truong-hieu-qua/">Thuyết thị trường hiệu quả và cách tìm edge ở chứng khoán Việt Nam</a></p></div>
   </li>
+  <li id="C-smc-three-rules" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>FVG nhỉnh hơn vào lệnh ngẫu nhiên một chút trên VN30F1M; order block và quét thanh khoản thì không</h2>
+    <p class="num">Chạm target trước stop, quy tắc so với ngẫu nhiên: FVG 31,4% và 28,3% (2018 đến 2022), 32,3% và 29,8% (2023 đến 2026); order block 27,8% và 24,9%, rồi 25,5% và 25,2%; quét thanh khoản 32,8% và 32,1%, rồi 29,5% và 30,4%. Lãi trung bình trước phí của FVG: +0,6 và +1,2 tick</p>
+    <p class="note">Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán, 1.943 phiên, 8/2018 đến 12/2026. Mỗi khái niệm một định nghĩa, signal khung 5 phút, target gấp đôi stop, thoát trước 14:25. Cách đo viết trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../smc-co-hieu-qua-khong/">SMC có hiệu quả không? Thử FVG, order block và quét thanh khoản trên VN30F1M</a></p></div>
+  </li>
+  <li id="C-smc-variants" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Không biến thể ICT và SMC nào trong hàng trăm biến thể trên VN30F1M đạt yêu cầu sau khi tính tới số lần thử</h2>
+    <p class="num">0 trong 376 biến thể ICT và 0 trong 168 biến thể SMC, Wyckoff, VSA khác, sau chi phí</p>
+    <p class="note">Hai vòng thử riêng trong tháng 8/2026, dữ liệu một phút VN30F1M từ 2018, chọn trên dữ liệu tới hết 2024, có hiệu chỉnh theo số biến thể của từng vòng.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../smc-co-hieu-qua-khong/">SMC có hiệu quả không? Thử FVG, order block và quét thanh khoản trên VN30F1M</a></p></div>
+  </li>
   <li id="C-stocks-fall-together" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
     <div><h2>Trong những phiên xấu nhất, gần như cổ phiếu nào cũng giảm</h2>
@@ -1199,7 +1248,7 @@
     <div><h2>Hợp đồng tương lai VN30 thanh toán bằng tiền, theo trung bình chỉ số trong nửa giờ cuối</h2>
     <p class="num">Hệ số nhân 100.000 đồng mỗi điểm; bước giá 0,1; biên độ 7%; giao dịch cuối vào thứ Năm thứ ba; mở cửa 8:45</p>
     <p class="note">Bản tóm tắt quy định hợp đồng do MBS công bố, 5/2025.</p>
-    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../dao-han-phai-sinh-anh-huong-gi/">Đáo hạn phái sinh ảnh hưởng thế nào tới thị trường? Đo từng ngày từ 2020</a>, <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a></p></div>
   </li>
   <li id="C-vn30f-day-to-day" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
@@ -1269,14 +1318,14 @@
     <div><h2>Giao dịch ở lại hợp đồng tháng hiện tại cho tới đúng ngày đáo hạn</h2>
     <p class="num">Phần của hợp đồng tháng sau trong khối lượng hai hợp đồng: 0,5% khi còn 5 phiên, 17,6% vào ngày đáo hạn</p>
     <p class="note">Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán, 1.945 phiên, 8/2018 đến 12/2026. Chỉ mô tả, không thử quy tắc giao dịch nào.</p>
-    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../dao-han-phai-sinh-anh-huong-gi/">Đáo hạn phái sinh ảnh hưởng thế nào tới thị trường? Đo từng ngày từ 2020</a>, <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a></p></div>
   </li>
   <li id="C-vn30f-trip-cost" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
     <div><h2>Thuế chiếm khoảng một nửa chi phí một vòng mua bán nhanh VN30F1M của cá nhân</h2>
     <p class="num">6,2 tick một vòng mua bán: thuế 3,2, spread 1,9, phí Sở và bù trừ 1,1</p>
     <p class="note">Mọi giao dịch và mọi thay đổi order book của hợp đồng VN30 tháng gần nhất, lấy từ luồng dữ liệu của một công ty chứng khoán, 73 phiên, 5/8 đến 1/12/2026, khớp lệnh liên tục. Quy tắc đo viết trước khi chạy.</p>
-    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../giao-dich-tan-suat-cao-viet-nam/">Giao dịch tần suất cao (HFT) ở Việt Nam: vì sao khó có lãi?</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../smc-co-hieu-qua-khong/">SMC có hiệu quả không? Thử FVG, order block và quét thanh khoản trên VN30F1M</a>, <a href="../volume-tang-dot-bien-bao-hieu-gi/">Volume tăng đột biến báo hiệu gì? Đo trên VN30F1M</a>, <a href="../giao-dich-tan-suat-cao-viet-nam/">Giao dịch tần suất cao (HFT) ở Việt Nam: vì sao khó có lãi?</a></p></div>
   </li>
   <li id="C-vn30f-us-morning" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Dữ liệu để riêng</span></div>
@@ -1290,7 +1339,7 @@
     <div><h2>Sau một phiên VN30F1M dao động rộng thường là một phiên rộng nữa</h2>
     <p class="num">Range trung vị phiên sau: 0,98% sau nhóm phiên lặng nhất, 1,75% sau nhóm rộng nhất; tính chung 1,21%, và một phần mười số phiên vượt 2,84%</p>
     <p class="note">Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán, 1.945 phiên, 8/2018 đến 12/2026. Chỉ mô tả, không thử quy tắc giao dịch nào.</p>
-    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../thuyet-thi-truong-hieu-qua/">Thuyết thị trường hiệu quả và cách tìm edge ở chứng khoán Việt Nam</a>, <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../volume-tang-dot-bien-bao-hieu-gi/">Volume tăng đột biến báo hiệu gì? Đo trên VN30F1M</a>, <a href="../thuyet-thi-truong-hieu-qua/">Thuyết thị trường hiệu quả và cách tìm edge ở chứng khoán Việt Nam</a>, <a href="../vn30f1m-basis-roll-dao-han/">VN30F1M vận động thế nào? Giờ cao điểm, basis, roll và ngày đáo hạn</a></p></div>
   </li>
   <li id="C-vn30f-volume-oi" class="sourced">
     <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
@@ -1326,6 +1375,27 @@
     <p class="num">24% nhóm biến động mạnh nhất từng rơi ít nhất 40% trong 12 tháng, so với 13% ở phần còn lại</p>
     <p class="note">96 mã lớn, 54 thời điểm cuối tháng, 2021 đến 2026.</p>
     <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../factor-investing-viet-nam/">Chọn cổ phiếu theo P/B thấp, ROE cao hay momentum? So các factor ở Việt Nam</a></p></div>
+  </li>
+  <li id="C-volume-delta-is-price" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Mua chủ động ròng trên VN30F1M phần lớn chỉ nhắc lại diễn biến giá của chính phiên đó</h2>
+    <p class="num">Cùng dấu với thay đổi giá của phiên trong 85% số phiên, tương quan 0,82. Mua ròng buổi sáng và diễn biến buổi chiều: cùng dấu 59%, khoảng tin cậy 48% đến 70%; chỉ nhìn giá buổi sáng: 53%</p>
+    <p class="note">Mọi giao dịch của hợp đồng VN30 tháng gần nhất, lấy từ luồng dữ liệu của một công ty chứng khoán, 73 phiên, 5/8 đến 1/12/2026, khớp lệnh liên tục.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../volume-tang-dot-bien-bao-hieu-gi/">Volume tăng đột biến báo hiệu gì? Đo trên VN30F1M</a></p></div>
+  </li>
+  <li id="C-volume-first-half-hour" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Volume lớn trong nửa giờ đầu của VN30F1M báo một phiên rộng hơn, không báo hướng</h2>
+    <p class="num">Range trung vị từ 9:30, từ nhóm volume đầu phiên thấp nhất tới cao nhất: 0,88%, 1,16%, 1,47% (2018 đến 2022) và 1,02%, 1,14%, 1,25% (2023 đến 2026). Tỷ lệ phiên tăng sau 9:30: 48% đến 52% ở mọi nhóm</p>
+    <p class="note">Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán, 1.943 phiên, 8/2018 đến 12/2026. Volume từ 9:00 đến 9:30 so với trung bình 20 phiên trước. Cách đo viết trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../volume-tang-dot-bien-bao-hieu-gi/">Volume tăng đột biến báo hiệu gì? Đo trên VN30F1M</a></p></div>
+  </li>
+  <li id="C-volume-spike" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Sau một nhịp volume đột biến, VN30F1M đi xa hơn thường lệ và chỉ hơi nghiêng theo chiều cũ</h2>
+    <p class="num">30 phút sau, tính theo range 5 phút gần đó: 2,1 lần sau nhịp đột biến so với 1,8 cùng giờ (2018 đến 2022), 2,2 so với 1,5 (2023 đến 2026). Đi cùng chiều: 54% và 53% so với 50%. Lãi trung bình nếu đi theo, trước phí: 2,5 và 7,3 tick</p>
+    <p class="note">Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán, 1.943 phiên, 8/2018 đến 12/2026. Đột biến là nến 5 phút có volume từ ba lần trung vị của 12 nến trước; có 1.660 lần. Việc chia cho range gần đó được thêm sau lần chạy đầu.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../volume-tang-dot-bien-bao-hieu-gi/">Volume tăng đột biến báo hiệu gì? Đo trên VN30F1M</a></p></div>
   </li>
   <li id="C-who-trades" class="sourced">
     <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>

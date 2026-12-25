@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMC có hiệu quả không? Thử FVG, order block và quét thanh khoản trên VN30F1M</title>
+<meta name="description" content="Với quy tắc máy móc trên VN30F1M thì không: cả ba đều lỗ sau phí. FVG nhỉnh hơn vào lệnh ngẫu nhiên thật, nhưng phần đó đến từ nhịp giá mạnh vừa xảy ra, không phải từ cái gap. Phép thử không chấm được mắt đọc chart của từng người.">
+<meta property="og:title" content="SMC có hiệu quả không? Thử FVG, order block và quét thanh khoản trên VN30F1M">
+<meta property="og:description" content="Với quy tắc máy móc trên VN30F1M thì không: cả ba đều lỗ sau phí. FVG nhỉnh hơn vào lệnh ngẫu nhiên thật, nhưng phần đó đến từ nhịp giá mạnh vừa xảy ra, không phải từ cái gap. Phép thử không chấm được mắt đọc chart của từng người.">
+<meta property="og:site_name" content="The Solo Quant">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta name="robots" content="max-image-preview:large">
+<meta name="google-site-verification" content="AYrQxWs_HVjciAcaRntGKkKWUL1UUP0igblLdlPh4zs">
+<meta property="article:published_time" content="2026-12-25T17:08:00+07:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "SMC có hiệu quả không? Thử FVG, order block và quét thanh khoản trên VN30F1M", "description": "Với quy tắc máy móc trên VN30F1M thì không: cả ba đều lỗ sau phí. FVG nhỉnh hơn vào lệnh ngẫu nhiên thật, nhưng phần đó đến từ nhịp giá mạnh vừa xảy ra, không phải từ cái gap. Phép thử không chấm được mắt đọc chart của từng người.", "abstract": "Không đủ trả phí. FVG nhỉnh hơn vào lệnh ngẫu nhiên khoảng một tick rưỡi, còn một vòng mua bán tốn khoảng sáu tick.", "url": "https://minhlucvan.github.io/smc-co-hieu-qua-khong/", "mainEntityOfPage": "https://minhlucvan.github.io/smc-co-hieu-qua-khong/", "inLanguage": "vi", "datePublished": "2026-12-25T17:08:00+07:00", "dateModified": "2026-12-25T17:08:00+07:00", "articleSection": "Quant", "image": "https://minhlucvan.github.io/static/share.vi.png", "author": {"@type": "Person", "name": "Minh Luc Van", "url": "https://minhlucvan.github.io/about/"}, "publisher": {"@type": "Organization", "name": "The Solo Quant", "url": "https://minhlucvan.github.io/", "logo": "https://minhlucvan.github.io/static/icon-180.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Quant", "item": "https://minhlucvan.github.io/quant/"}, {"@type": "ListItem", "position": 2, "name": "SMC có hiệu quả không? Thử FVG, order block và quét thanh khoản trên VN30F1M"}]}]}</script>
+<meta property="og:image" content="https://minhlucvan.github.io/static/share.vi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://minhlucvan.github.io/smc-co-hieu-qua-khong/">
+<link rel="alternate" hreflang="en" href="https://minhlucvan.github.io/en/smart-money-concepts-tested/">
+<link rel="alternate" hreflang="vi" href="https://minhlucvan.github.io/smc-co-hieu-qua-khong/">
+<link rel="alternate" hreflang="x-default" href="https://minhlucvan.github.io/smc-co-hieu-qua-khong/">
+<link rel="alternate" type="application/atom+xml" title="The Solo Quant (vi)" href="../feed.xml">
+<link rel="icon" href="../static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../static/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung</a>
+<header class="topbar wrap">
+  <a class="name" href="../"><img src="../static/logo.svg" alt="" width="34" height="34">The Solo Quant</a>
+  <nav aria-label="Chính">
+<a href="../quant/" aria-current="true">Quant</a>
+<a href="../ai-agent/">AI agent</a>
+<a href="../dau-tu/">Đầu tư</a>
+<a href="../chia-se/">Chia sẻ</a>
+    <a href="../about/">Giới thiệu</a>
+  </nav>
+  <a class="lang" href="../en/smart-money-concepts-tested/" hreflang="en" lang="en">English</a>
+</header>
+<main id="main">
+<article>
+<header class="wrap title">
+  <p class="where"><a href="../quant/">Quant</a></p>
+  <h1>SMC có hiệu quả không? Thử FVG, order block và quét thanh khoản trên VN30F1M</h1>
+  <p class="abstract">Với quy tắc máy móc trên VN30F1M thì không: cả ba đều lỗ sau phí. FVG nhỉnh hơn vào lệnh ngẫu nhiên thật, nhưng phần đó đến từ nhịp giá mạnh vừa xảy ra, không phải từ cái gap. Phép thử không chấm được mắt đọc chart của từng người.</p>
+  <p class="by"><span>Minh Luc Van</span> <time datetime="2026-12-25T17:08:00+07:00">25/12/2026</time> <span>4 phút đọc</span><br>Bài viết là chia sẻ cá nhân, không phải lời khuyên đầu tư hay mua bán. Kết quả trong quá khứ không dự báo tương lai.</p>
+</header>
+<figure class="lead tone-plate"><div class="wrap"><div class="art" role="img" aria-label="Lãi lỗ trung bình mỗi lệnh trước phí, tính bằng tick, của FVG, order block và quét thanh khoản. Mỗi cặp cột là 2018 đến 2022 và 2023 đến 2026. Đường chấm phía trên là chi phí một vòng mua bán."><svg viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg"><rect class="blue" x="130" y="367" width="90" height="33"/><rect class="blue" x="250" y="334" width="90" height="66"/><rect class="blue" x="480" y="400" width="90" height="25"/><rect class="blue" x="600" y="400" width="90" height="81"/><rect class="blue" x="830" y="350" width="90" height="50"/><rect class="blue" x="950" y="400" width="90" height="38"/><path class="line" d="M50 400H1150"/><path class="line" d="M50 71H1150" stroke-dasharray="2 9"/></svg>
+</div><figcaption class="cap">Lãi lỗ trung bình mỗi lệnh trước phí, tính bằng tick, của FVG, order block và quét thanh khoản. Mỗi cặp cột là 2018 đến 2022 và 2023 đến 2026. Đường chấm phía trên là chi phí một vòng mua bán.</figcaption></div></figure>
+<div class="wrap"><div class="body"><p>Mở một chart VN30F1M bất kỳ, tìm ba nến chạy mạnh để lại một khoảng trống, rồi kéo sang phải. Rất nhiều lần giá quay lại đúng khoảng đó rồi bật đi tiếp. Smart Money Concepts (SMC) đặt tên cho những chỗ như vậy và giải thích bằng dấu chân của tổ chức: khoảng trống là fair value gap (FVG), nến ngược chiều cuối cùng trước nhịp chạy là order block, còn cú chọc qua đáy cũ rồi rút lên là quét thanh khoản (liquidity sweep), lúc tay to gom hàng từ stop của người khác.</p>
+<p>Cái bật thì có thật. Trong phép thử dưới đây, 47% số lần giá quay về một FVG có đi được ít nhất bằng khoảng cách stop theo chiều mong đợi, nên xem lại chart thì gần như vùng nào cũng thấy ví dụ đẹp. Muốn biết vùng đó có đặc biệt không thì phải hỏi thêm: đặt lệnh y như vậy ở một lúc chẳng có mẫu hình nào thì sao?</p>
+<h2 id="mỗi-lệnh-đi-kèm-hai-mươi-lệnh-giả">Mỗi lệnh đi kèm hai mươi lệnh giả</h2>
+<p>Mình viết trước một định nghĩa cho mỗi khái niệm, trên nến 5 phút của VN30F1M từ 2018 đến 2026. FVG và order block thì chờ giá quay về mép gần của vùng, stop ở mép xa. Quét thanh khoản thì vào ngay nến sau, stop ở đỉnh hoặc đáy của cú quét. Target luôn gấp đôi stop, và mọi lệnh thoát trước 14:25.</p>
+<p>Rồi mỗi signal được chép sang hai mươi phiên chọn ngẫu nhiên, cùng giờ, cùng chiều, cùng khoảng cách vào lệnh và stop so với độ rung lúc đó. Ở những phiên ấy không có FVG hay order block nào để dựa vào, trừ khi tình cờ. Nếu mẫu hình có giá trị, lệnh thật phải hơn lệnh giả.</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>Chạm target trước stop, thật / giả</th>
+<th>2018–2022</th>
+<th>2023–2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FVG</td>
+<td>31,4% / 28,3%</td>
+<td>32,3% / 29,8%</td>
+</tr>
+<tr>
+<td>Order block</td>
+<td>27,8% / 24,9%</td>
+<td>25,5% / 25,2%</td>
+</tr>
+<tr>
+<td>Quét thanh khoản</td>
+<td>32,8% / 32,1%</td>
+<td>29,5% / 30,4%</td>
+</tr>
+</tbody>
+</table></div><div class="cited"><aside><p id="ev-1"><b>1</b> <span>FVG nhỉnh hơn vào lệnh ngẫu nhiên một chút trên VN30F1M; order block và quét thanh khoản thì không.</span> Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán, 1.943 phiên, 8/2018 đến 12/2026. Mỗi khái niệm một định nghĩa, signal khung 5 phút, target gấp đôi stop, thoát trước 14:25. Cách đo viết trước khi chạy. <a href="../ledger/#C-smc-three-rules">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Order block hơn một chút ở giai đoạn đầu rồi thôi, còn quét thanh khoản không khác lệnh giả ở giai đoạn nào. FVG thì khác: hơn ở cả hai giai đoạn, và khoảng hơn đó khó giải thích bằng may rủi.<sup class="ev"><a href="#ev-1" title="FVG nhỉnh hơn vào lệnh ngẫu nhiên một chút trên VN30F1M; order block và quét thanh khoản thì không">1</a></sup> Trước khi chạy mình đã ghi vào kế hoạch rằng cả ba sẽ chẳng hơn gì ngẫu nhiên, nên chỗ này phải xem lại.</p>
+</div><h2 id="fvg-nhỉnh-hơn-thật-nhưng-không-nhờ-cái-gap">FVG nhỉnh hơn thật, nhưng không nhờ cái gap</h2>
+<p>Một FVG chỉ xuất hiện khi giá vừa chạy rất mạnh. Lệnh giả của mình thì rơi vào lúc bất kỳ, phần lớn là lúc giá không đi đâu cả. Vậy phép so vừa rồi trộn hai thứ: có cái gap, và có một nhịp chạy mạnh. Người dạy SMC gán công cho cái gap.</p>
+<p>Tách ra được, vì cũng có nhiều nhịp chạy mạnh không để lại gap. Mình làm thêm một nhóm so thứ hai, gồm những nhịp ba nến cùng chiều, mạnh xấp xỉ và gần cùng giờ với FVG, nhưng các nến vẫn chồng lên nhau. Phép so này nghĩ ra sau khi đã thấy kết quả đầu, nên nó yếu hơn một phép thử định sẵn.</p>
+<figure class="bars"><div class="legend"><span><i class="a"></i>2018 đến 2022</span><span><i class="b"></i>2023 đến 2026</span></div><div class="row"><span class="lab">Có FVG</span><span class="pair"><span class="bar"><i class="a" style="left:36.84%;width:31.58%"></i></span><span class="val">0,6</span><span class="bar"><i class="b" style="left:36.84%;width:63.16%"></i></span><span class="val">1,2</span></span></div><div class="row"><span class="lab">Chạy mạnh, không gap</span><span class="pair"><span class="bar"><i class="a" style="left:36.84%;width:10.53%"></i></span><span class="val">0,2</span><span class="bar"><i class="b" style="left:36.84%;width:42.11%"></i></span><span class="val">0,8</span></span></div><div class="row"><span class="lab">Lúc bất kỳ</span><span class="pair"><span class="bar"><i class="a neg" style="left:0.00%;width:36.84%"></i></span><span class="val">−0,7</span><span class="bar"><i class="b neg" style="left:15.79%;width:21.05%"></i></span><span class="val">−0,4</span></span></div><figcaption>Lãi lỗ trung bình mỗi lệnh VN30F1M trước phí, tính bằng tick. Cùng cách đặt lệnh, khác thời điểm vào. Tám năm dữ liệu, 8/2018 đến 12/2026.</figcaption></figure><div class="cited"><aside><p id="ev-2"><b>2</b> <span>Phần nhỉnh hơn của FVG biến mất khi so với những nhịp giá mạnh tương tự mà không để lại gap.</span> Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán, 1.943 phiên, 8/2018 đến 12/2026. Phép so này được thêm sau khi thấy kết quả đầu, và có ghi rõ như vậy. <a href="../ledger/#C-fvg-is-the-run">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Phần lớn chỗ nhỉnh hơn biến mất, và chênh lệch còn lại giữa hai dòng đầu nằm gọn trong mức ngẫu nhiên có thể tạo ra.<sup class="ev"><a href="#ev-2" title="Phần nhỉnh hơn của FVG biến mất khi so với những nhịp giá mạnh tương tự mà không để lại gap">2</a></sup> Cái bật ở đầu bài cũng vậy: có gap thì 47%, chạy mạnh mà không có gap thì 45% và 48%. Cách hiểu đơn giản nhất, theo mình, là VN30F1M đôi khi còn đi tiếp một chút sau một nhịp mạnh, và FVG là một trong nhiều cách đánh dấu nhịp mạnh đó. (Lệnh ở lúc bất kỳ hơi âm ngay từ trước phí, ít nhất một phần vì khi một phút chạm cả hai mức thì mình luôn tính là dính stop.)</p>
+</div><div class="cited"><aside><p id="ev-3"><b>3</b> <span>Thuế chiếm khoảng một nửa chi phí một vòng mua bán nhanh VN30F1M của cá nhân.</span> Mọi giao dịch và mọi thay đổi order book của hợp đồng VN30 tháng gần nhất, lấy từ luồng dữ liệu của một công ty chứng khoán, 73 phiên, 5/8 đến 1/12/2026, khớp lệnh liên tục. Quy tắc đo viết trước khi chạy. <a href="../ledger/#C-vn30f-trip-cost">Kiểm tra lại trước 31/12/2027</a></p><p id="ev-4"><b>4</b> <span>Một tác giả trên TradingView thử FVG với vùng giá giả và cũng không thấy lợi thế nào đo được.</span> Trang chỉ báo của algolego trên TradingView, đọc ngày 25/12/2026. <a href="../ledger/#C-fvg-placebo-elsewhere">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Có hay không có gap thì con số cũng quá nhỏ. Một vòng mua bán ăn liền tốn khoảng 6,2 tick.<sup class="ev"><a href="#ev-3" title="Thuế chiếm khoảng một nửa chi phí một vòng mua bán nhanh VN30F1M của cá nhân">3</a></sup> Vào bằng lệnh chờ thì đỡ được một phần spread, nhưng vẫn còn xa mới tới mức một tick mà FVG kiếm được. Một người khác từng làm phép so với vùng giả trên ba loại tài sản, đăng ngay trên TradingView, và cũng không thấy FVG hơn.<sup class="ev"><a href="#ev-4" title="Một tác giả trên TradingView thử FVG với vùng giá giả và cũng không thấy lợi thế nào đo được">4</a></sup></p>
+</div><h2 id="phải-kết-hợp-nhiều-yếu-tố-mới-đúng-smc">&quot;Phải kết hợp nhiều yếu tố mới đúng SMC&quot;</h2>
+<p>Lời cãi này đúng một phần. Không ai dạy SMC bảo rằng thấy FVG là vào lệnh. Còn phải xem khung lớn, xem giờ, chờ giá phá cấu trúc, và một định nghĩa máy móc thì bỏ mất hết mấy lớp đó.</p>
+<div class="cited"><aside><p id="ev-5"><b>5</b> <span>Không biến thể ICT và SMC nào trong hàng trăm biến thể trên VN30F1M đạt yêu cầu sau khi tính tới số lần thử.</span> Hai vòng thử riêng trong tháng 8/2026, dữ liệu một phút VN30F1M từ 2018, chọn trên dữ liệu tới hết 2024, có hiệu chỉnh theo số biến thể của từng vòng. <a href="../ledger/#C-smc-variants">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Trước bài này, mấy con agent của mình đã thử hướng ấy. Chúng dựng hàng trăm biến thể từ ICT, SMC, Wyckoff và VSA, gồm cả loại lọc theo giờ, theo khung lớn, theo thứ tự quét rồi mới phá cấu trúc. Sau chi phí và sau khi tính tới số lần đã thử, không biến thể nào đạt.<sup class="ev"><a href="#ev-5" title="Không biến thể ICT và SMC nào trong hàng trăm biến thể trên VN30F1M đạt yêu cầu sau khi tính tới số lần thử">5</a></sup> Vài cái trông có lãi khi đứng một mình, nhưng thử nhiều như vậy thì ngẫu nhiên cũng cho ra vài cái như thế, lý do mình đã viết trong bài <a href="../overfitting-la-gi/">Overfitting là gì</a>.</p>
+</div><p>Phần không cãi được là con người. Một người nhìn chart lâu năm có thể đang dùng thứ gì đó mà họ không tả thành quy tắc nổi, và máy không chấm được thứ không tả ra. Có điều nếu vậy thì edge nằm ở người đó, và học thuộc định nghĩa order block không mang nó sang cho người khác. Thêm điều kiện cho tới khi mọi lệnh thua đều &quot;chưa đúng setup&quot; thì cũng không còn cách nào biết phương pháp sai lúc nào.</p>
+<h2 id="tự-chấm-vùng-giá-của-mình">Tự chấm vùng giá của mình</h2>
+<p>Ai đang dùng SMC và thấy hợp thì có thể kiểm tra mà không cần viết code. Cần khoảng một trăm vùng và một chút kỷ luật:</p>
+<ol>
+<li><strong>Vẽ trước, chụp lại.</strong> Vùng nào cũng ghi giờ vẽ, chiều, mức vào, stop và target, trước khi giá quay về.</li>
+<li><strong>Với mỗi vùng, vẽ thêm một vùng giả.</strong> Cùng độ rộng, cùng chiều, cùng khoảng cách, nhưng ở một phiên khác cùng giờ, chọn bằng cách bốc ngày ngẫu nhiên.</li>
+<li><strong>Tính cả những vùng bị xuyên qua.</strong> Chart không nhắc ai nhớ những vùng này.</li>
+<li><strong>So hai tỷ lệ, rồi trừ phí.</strong> Với một trăm vùng, chênh dưới khoảng mười lăm điểm phần trăm thì chưa nói được gì.</li>
+</ol>
+<p>Nếu vùng thật hơn hẳn vùng giả thì kết quả đó nặng hơn mọi thứ mình đo ở đây, vì nó chấm đúng cách đọc chart của bạn. Còn nếu hai bên ngang nhau, cái đáng giữ lại từ SMC có lẽ là thói quen đặt stop trước khi vào lệnh.</p>
+</div>
+<aside class="ask"><h2>Hỏi bạn đọc</h2><p>Vùng giá bạn vẽ được bao nhiêu lần phản ứng, và bạn đã đếm cả những lần không phản ứng chưa?</p>
+</aside></div>
+</article>
+<section class="band grey"><div class="wrap"><h2>Câu hỏi gần với bài này</h2><div class="near"><article><h3><a href="../dao-han-phai-sinh-anh-huong-gi/">Đáo hạn phái sinh ảnh hưởng thế nào tới thị trường? Đo từng ngày từ 2020</a></h3><p>Phiên ATC mạnh gấp đôi ngày thường nhưng không nghiêng về chiều nào. Phần còn lại của ngày không khác rõ.</p></article><article><h3><a href="../volume-tang-dot-bien-bao-hieu-gi/">Volume tăng đột biến báo hiệu gì? Đo trên VN30F1M</a></h3><p>Báo giá sắp đi rộng hơn bình thường. Về hướng thì chỉ nghiêng rất nhẹ theo chiều cũ.</p></article><article><h3><a href="../selection-bias-la-gi/">Selection bias là gì? Thiên kiến chọn lọc trong trading</a></h3><p>Là khi dữ liệu đã bị lọc theo kết quả trước khi tới tay mình. Đếm lại cả những trường hợp không có gì xảy ra thì thường lộ ra.</p></article></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div class="who"><img src="../static/logo-light.svg" alt="" width="34" height="34"><p>Solo quant ở đây là một cách làm: lấy tư duy hệ thống và định lượng làm nền tảng. Mình không tự nhận là quant chính hiệu, có bằng cấp hay làm ở một firm nào.</p></div>
+  <p class="links">
+    <a href="../about/">Thêm về mình</a>
+    <a href="../ledger/">Sổ bằng chứng</a>
+<a href="../desk/">Danh mục của desk</a><a href="../feed.xml">Feed</a><a href="https://github.com/minhlucvan">GitHub</a><a href="https://www.linkedin.com/in/minh-luc-van-2880b5113/">LinkedIn</a>  </p>
+</div></footer>
+</body>
+</html>

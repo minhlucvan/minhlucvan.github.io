@@ -347,6 +347,20 @@
     <p class="note">EMA 20 and 50 on 5-minute bars, target twice the stop: 1,765 crosses, of which 109 followed two wins (66, then 43). A random walk wins 33% at that ratio.</p>
     <p class="note">Recheck by 31 December 2027. Used in: <a href="../vn30f1m-signals-tested/">Do gaps always fill? Four familiar signals tested on VN30F1M</a></p></div>
   </li>
+  <li id="C-expiry-auction" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>On VN30 futures expiry days the index moves about twice as far as usual in the closing auction, in no particular direction</h2>
+    <p class="num">Median move from 14:30 to the close, ignoring direction: 0.24% on expiry days, 0.12% on others; 2020 to 2022 0.30% against 0.11%, 2023 to 2026 0.20% against 0.12%. Up in 51% of expiry auctions, 49% of others</p>
+    <p class="note">One-minute VN30 index bars from a broker&#39;s public chart, 1,576 sessions, June 2020 to December 2026, 78 expiry days. Method written before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../vn30f1m-expiry-day/">What does VN30 futures expiry do to the Vietnamese market?</a></p></div>
+  </li>
+  <li id="C-expiry-day-ordinary" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Before the closing auction, and the day after, expiry days of the VN30 look much like other days</h2>
+    <p class="num">Median range 1.31% against 1.28%. From 14:00 to 14:30: 0.32% against 0.25%, not a clear difference. The next session reversed the late move in 53% of cases against 47%. The index rose on 64% of expiry days against 54%, at the edge of what chance allows</p>
+    <p class="note">One-minute VN30 index bars from a broker&#39;s public chart, 1,576 sessions, June 2020 to December 2026, 78 expiry days. Method written before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../vn30f1m-expiry-day/">What does VN30 futures expiry do to the Vietnamese market?</a></p></div>
+  </li>
   <li id="C-factor-one-rule" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
     <div><h2>No single factor cleared the bar on Vietnamese stocks, and a low price to book came closest</h2>
@@ -438,6 +452,20 @@
     <p class="note">Fee pages of three brokers and two reports on Circular 87/2026/TT-BTC, in force since 1 July 2026, read on 25 December 2026.</p>
     <p class="note">Recheck by 30 June 2027. Used in: <a href="../high-frequency-trading-vietnam/">Can a retail trader do high-frequency trading? The costs in Vietnam</a></p></div>
   </li>
+  <li id="C-fvg-is-the-run" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>The small advantage of a fair value gap disappears against equally strong moves that left no gap</h2>
+    <p class="num">Average result before costs, FVG against an equal run with no gap: +0.6 and +0.2 ticks (2018 to 2022), +1.2 and +0.8 (2023 to 2026); both differences are within chance. Share moving one stop distance the right way first: 47% and 47% with a gap, 45% and 48% without</p>
+    <p class="note">One-minute VN30F1M bars from a broker&#39;s public chart, 1,943 sessions, August 2018 to December 2026. This check was added after the first result and is labelled so.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../smart-money-concepts-tested/">Do Smart Money Concepts work? FVG, order blocks and sweeps tested on futures</a></p></div>
+  </li>
+  <li id="C-fvg-placebo-elsewhere" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>A TradingView author&#39;s fair value gap test with placebo zones also found no detectable advantage</h2>
+    <p class="num">Fourteen measurements over three asset classes; the difference stayed below about one point of hit rate</p>
+    <p class="note">Indicator page by algolego on TradingView, read 25 December 2026.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../smart-money-concepts-tested/">Do Smart Money Concepts work? FVG, order blocks and sweeps tested on futures</a></p></div>
+  </li>
   <li id="C-ghost-month" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
     <div><h2>VNINDEX did slightly better, not worse, in the seventh lunar month</h2>
@@ -513,7 +541,7 @@
     <div><h2>The Ho Chi Minh City exchange sets its open and its close by auction, and orders can&#39;t be cancelled during either</h2>
     <p class="num">Opening auction 9:00 to 9:15; continuous to 11:30 and 13:00 to 14:30; closing auction 14:30 to 14:45</p>
     <p class="note">A broker&#39;s published summary of the trading rules, September 2026.</p>
-    <p class="note">Recheck by 30 June 2027. Used in: <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a>, <a href="../vietnam-market-rules/">Backtesting Vietnamese stocks: T+2, price limits, taxes and fees in code</a></p></div>
+    <p class="note">Recheck by 30 June 2027. Used in: <a href="../vn30f1m-expiry-day/">What does VN30 futures expiry do to the Vietnamese market?</a>, <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a>, <a href="../vietnam-market-rules/">Backtesting Vietnamese stocks: T+2, price limits, taxes and fees in code</a></p></div>
   </li>
   <li id="C-individuals-lose" class="sourced">
     <div class="side"><span class="st">Holds</span><span>External</span></div>
@@ -535,6 +563,13 @@
     <p class="num">Significant positive returns over three- to twelve-month holding periods</p>
     <p class="note">Jegadeesh and Titman, Journal of Finance, 1993; abstract.</p>
     <p class="note">Recheck by 31 December 2029. Used in: <a href="../is-your-trading-edge-real/">What is an edge in trading, and how do you know yours is real?</a>, <a href="../rolling-momentum-vietnam/">Does momentum investing work in Vietnam? Tested since 2013</a></p></div>
+  </li>
+  <li id="C-karpoff-volume" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>A 1987 survey found volume goes with the size of price changes</h2>
+    <p class="num">In equity markets volume was also related to the signed price change</p>
+    <p class="note">Jonathan Karpoff, Journal of Financial and Quantitative Analysis, 1987, abstract.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../volume-on-vn30f1m/">What does a volume spike mean? Eight years of VN30 futures</a></p></div>
   </li>
   <li id="C-korea-options-boom" class="sourced">
     <div class="side"><span class="st">Holds</span><span>External</span></div>
@@ -991,6 +1026,20 @@
     <p class="note">HOSE stocks still listed, ranked each month by traded value over 60 sessions; equal-weight return of each group. The tradable check was added after seeing the first results.</p>
     <p class="note">Recheck by 31 December 2027. Used in: <a href="../efficient-market-vietnam/">Is the stock market efficient? How to find an edge, tested in Vietnam</a></p></div>
   </li>
+  <li id="C-smc-three-rules" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Fair value gaps did slightly better than random entries on VN30F1M; order blocks and liquidity sweeps did not hold up</h2>
+    <p class="num">Target reached before the stop, rule against random: FVG 31.4% and 28.3% (2018 to 2022), 32.3% and 29.8% (2023 to 2026); order block 27.8% and 24.9%, then 25.5% and 25.2%; sweep 32.8% and 32.1%, then 29.5% and 30.4%. Average FVG result before costs: +0.6 and +1.2 ticks</p>
+    <p class="note">One-minute VN30F1M bars from a broker&#39;s public chart, 1,943 sessions, August 2018 to December 2026. One definition per idea, five-minute signals, target twice the stop, out by 14:25. Method written before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../smart-money-concepts-tested/">Do Smart Money Concepts work? FVG, order blocks and sweeps tested on futures</a></p></div>
+  </li>
+  <li id="C-smc-variants" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>None of several hundred ICT and SMC variants on VN30F1M passed after allowing for the number tried</h2>
+    <p class="num">0 of 376 ICT variants and 0 of 168 further SMC, Wyckoff and VSA variants, after costs</p>
+    <p class="note">Two private rounds in August 2026, one-minute VN30F1M bars from 2018, selection on data to the end of 2024, corrected for the number of variants in each round.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../smart-money-concepts-tested/">Do Smart Money Concepts work? FVG, order blocks and sweeps tested on futures</a></p></div>
+  </li>
   <li id="C-stocks-fall-together" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
     <div><h2>On the market&#39;s worst days, almost every stock fell</h2>
@@ -1199,7 +1248,7 @@
     <div><h2>VN30 futures settle in cash against an average of the index over the last half hour</h2>
     <p class="num">Multiplier 100,000 VND a point; tick 0.1; band 7%; last trading day the third Thursday; opens 8:45</p>
     <p class="note">MBS&#39;s published summary of the contract rules, May 2025.</p>
-    <p class="note">Recheck by 31 December 2027. Used in: <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a></p></div>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../vn30f1m-expiry-day/">What does VN30 futures expiry do to the Vietnamese market?</a>, <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a></p></div>
   </li>
   <li id="C-vn30f-day-to-day" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
@@ -1269,14 +1318,14 @@
     <div><h2>Trading stays in the front contract until expiry day itself</h2>
     <p class="num">The next month&#39;s share of both contracts&#39; volume: 0.5% with 5 sessions left, 17.6% on expiry day</p>
     <p class="note">One-minute bars of VN30F1M from a broker&#39;s public chart data, 1,945 sessions, August 2018 to December 2026. A description; no trading rule was tested.</p>
-    <p class="note">Recheck by 31 December 2028. Used in: <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a></p></div>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../vn30f1m-expiry-day/">What does VN30 futures expiry do to the Vietnamese market?</a>, <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a></p></div>
   </li>
   <li id="C-vn30f-trip-cost" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
     <div><h2>Tax is about half of what a quick round trip in VN30F1M costs an individual</h2>
     <p class="num">6.2 ticks a round trip: tax 3.2, spread 1.9, exchange and clearing fees 1.1</p>
     <p class="note">Every trade and order-book update of the front-month VN30 future from one broker&#39;s feed, 73 sessions, 5 August to 1 December 2026, continuous trading. Rules written before the run.</p>
-    <p class="note">Recheck by 31 December 2027. Used in: <a href="../high-frequency-trading-vietnam/">Can a retail trader do high-frequency trading? The costs in Vietnam</a></p></div>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../smart-money-concepts-tested/">Do Smart Money Concepts work? FVG, order blocks and sweeps tested on futures</a>, <a href="../volume-on-vn30f1m/">What does a volume spike mean? Eight years of VN30 futures</a>, <a href="../high-frequency-trading-vietnam/">Can a retail trader do high-frequency trading? The costs in Vietnam</a></p></div>
   </li>
   <li id="C-vn30f-us-morning" class="measured">
     <div class="side"><span class="st">Holds</span><span>Holdout</span></div>
@@ -1290,7 +1339,7 @@
     <div><h2>A wide VN30F1M day is usually followed by another wide day</h2>
     <p class="num">Median range next day: 0.98% after the calmest fifth of days, 1.75% after the widest fifth; 1.21% overall, and over 2.84% on one day in ten</p>
     <p class="note">One-minute bars of VN30F1M from a broker&#39;s public chart data, 1,945 sessions, August 2018 to December 2026. A description; no trading rule was tested.</p>
-    <p class="note">Recheck by 31 December 2028. Used in: <a href="../efficient-market-vietnam/">Is the stock market efficient? How to find an edge, tested in Vietnam</a>, <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a></p></div>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../volume-on-vn30f1m/">What does a volume spike mean? Eight years of VN30 futures</a>, <a href="../efficient-market-vietnam/">Is the stock market efficient? How to find an edge, tested in Vietnam</a>, <a href="../market-factors-vn30f1m/">How does VN30F1M trade? Busy hours, basis, roll and expiry in the data</a></p></div>
   </li>
   <li id="C-vn30f-volume-oi" class="sourced">
     <div class="side"><span class="st">Holds</span><span>External</span></div>
@@ -1326,6 +1375,27 @@
     <p class="num">24% of the most volatile fifth fell at least 40% within 12 months, against 13% of the rest</p>
     <p class="note">96 larger names, 54 month ends, 2021 to 2026.</p>
     <p class="note">Recheck by 31 December 2027. Used in: <a href="../factor-investing-vietnam/">Value, quality or momentum: which factor works in Vietnam?</a></p></div>
+  </li>
+  <li id="C-volume-delta-is-price" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Net aggressive buying on VN30F1M mostly restates the price move of the same session</h2>
+    <p class="num">Same sign as the session&#39;s price move in 85% of sessions, correlation 0.82. Morning net buying and the afternoon&#39;s move: same sign in 59%, with an interval from 48% to 70%; the morning&#39;s price move alone: 53%</p>
+    <p class="note">Every trade in the front VN30 contract from a broker&#39;s feed, 73 sessions, 5 August to 1 December 2026, continuous trading.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../volume-on-vn30f1m/">What does a volume spike mean? Eight years of VN30 futures</a></p></div>
+  </li>
+  <li id="C-volume-first-half-hour" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Heavy volume in the first half hour on VN30F1M is followed by a wider day, not by a direction</h2>
+    <p class="num">Median range from 9:30, lowest to highest third of early volume: 0.88%, 1.16%, 1.47% (2018 to 2022) and 1.02%, 1.14%, 1.25% (2023 to 2026). Share rising after 9:30: 48% to 52% in every third</p>
+    <p class="note">One-minute VN30F1M bars from a broker&#39;s public chart, 1,943 sessions, August 2018 to December 2026. Volume from 9:00 to 9:30 against its average of the previous 20 sessions. Method written before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../volume-on-vn30f1m/">What does a volume spike mean? Eight years of VN30 futures</a></p></div>
+  </li>
+  <li id="C-volume-spike" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>After a volume spike VN30F1M moves further than usual, and leans only slightly the way of the spike</h2>
+    <p class="num">Next 30 minutes, in units of recent 5-minute range: 2.1 after a spike against 1.8 at the same time of day (2018 to 2022), 2.2 against 1.5 (2023 to 2026). Same direction: 54% and 53% against 50%. Average gain from following, before costs: 2.5 and 7.3 ticks</p>
+    <p class="note">One-minute VN30F1M bars from a broker&#39;s public chart, 1,943 sessions, August 2018 to December 2026. A spike is a five-minute bar with at least three times the median volume of the previous 12; 1,660 of them. Scaling by recent range was added after the first run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../volume-on-vn30f1m/">What does a volume spike mean? Eight years of VN30 futures</a></p></div>
   </li>
   <li id="C-who-trades" class="sourced">
     <div class="side"><span class="st">Holds</span><span>External</span></div>

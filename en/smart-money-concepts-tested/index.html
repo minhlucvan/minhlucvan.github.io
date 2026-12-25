@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do Smart Money Concepts work? FVG, order blocks and sweeps tested on futures</title>
+<meta name="description" content="As mechanical rules on Vietnam&#39;s VN30 futures, no: all three lost after costs. Fair value gaps did beat random entries, but the advantage came from the strong move that had just happened, not from the gap. The test can&#39;t grade a person&#39;s own chart reading.">
+<meta property="og:title" content="Do Smart Money Concepts work? FVG, order blocks and sweeps tested on futures">
+<meta property="og:description" content="As mechanical rules on Vietnam&#39;s VN30 futures, no: all three lost after costs. Fair value gaps did beat random entries, but the advantage came from the strong move that had just happened, not from the gap. The test can&#39;t grade a person&#39;s own chart reading.">
+<meta property="og:site_name" content="The Solo Quant">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="robots" content="max-image-preview:large">
+<meta name="google-site-verification" content="AYrQxWs_HVjciAcaRntGKkKWUL1UUP0igblLdlPh4zs">
+<meta property="article:published_time" content="2026-12-25T17:08:00+07:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Do Smart Money Concepts work? FVG, order blocks and sweeps tested on futures", "description": "As mechanical rules on Vietnam's VN30 futures, no: all three lost after costs. Fair value gaps did beat random entries, but the advantage came from the strong move that had just happened, not from the gap. The test can't grade a person's own chart reading.", "abstract": "Not enough to pay the costs. Fair value gaps beat random entries by about a tick and a half, while a round trip costs about six.", "url": "https://minhlucvan.github.io/en/smart-money-concepts-tested/", "mainEntityOfPage": "https://minhlucvan.github.io/en/smart-money-concepts-tested/", "inLanguage": "en", "datePublished": "2026-12-25T17:08:00+07:00", "dateModified": "2026-12-25T17:08:00+07:00", "articleSection": "Quant", "image": "https://minhlucvan.github.io/static/share.en.png", "author": {"@type": "Person", "name": "Minh Luc Van", "url": "https://minhlucvan.github.io/en/about/"}, "publisher": {"@type": "Organization", "name": "The Solo Quant", "url": "https://minhlucvan.github.io/", "logo": "https://minhlucvan.github.io/static/icon-180.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Quant", "item": "https://minhlucvan.github.io/en/quant/"}, {"@type": "ListItem", "position": 2, "name": "Do Smart Money Concepts work? FVG, order blocks and sweeps tested on futures"}]}]}</script>
+<meta property="og:image" content="https://minhlucvan.github.io/static/share.en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://minhlucvan.github.io/en/smart-money-concepts-tested/">
+<link rel="alternate" hreflang="en" href="https://minhlucvan.github.io/en/smart-money-concepts-tested/">
+<link rel="alternate" hreflang="vi" href="https://minhlucvan.github.io/smc-co-hieu-qua-khong/">
+<link rel="alternate" hreflang="x-default" href="https://minhlucvan.github.io/smc-co-hieu-qua-khong/">
+<link rel="alternate" type="application/atom+xml" title="The Solo Quant (en)" href="../../en/feed.xml">
+<link rel="icon" href="../../static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../static/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar wrap">
+  <a class="name" href="../../en/"><img src="../../static/logo.svg" alt="" width="34" height="34">The Solo Quant</a>
+  <nav aria-label="Main">
+<a href="../../en/quant/" aria-current="true">Quant</a>
+<a href="../../en/ai-agents/">AI agents</a>
+<a href="../../en/investing/">Investing</a>
+<a href="../../en/notes/">Notes</a>
+    <a href="../../en/about/">About</a>
+  </nav>
+  <a class="lang" href="../../smc-co-hieu-qua-khong/" hreflang="vi" lang="vi">Tiếng Việt</a>
+</header>
+<main id="main">
+<article>
+<header class="wrap title">
+  <p class="where"><a href="../quant/">Quant</a></p>
+  <h1>Do Smart Money Concepts work? FVG, order blocks and sweeps tested on futures</h1>
+  <p class="abstract">As mechanical rules on Vietnam&#39;s VN30 futures, no: all three lost after costs. Fair value gaps did beat random entries, but the advantage came from the strong move that had just happened, not from the gap. The test can&#39;t grade a person&#39;s own chart reading.</p>
+  <p class="by"><span>Minh Luc Van</span> <time datetime="2026-12-25T17:08:00+07:00">25 December 2026</time> <span>5 min read</span> <a href="../../smc-co-hieu-qua-khong/" hreflang="vi">The Vietnamese version is the original</a><br>This article shares my personal views. It is not investment advice or a recommendation to buy or sell. Past results do not predict future ones.</p>
+</header>
+<figure class="lead tone-plate"><div class="wrap"><div class="art" role="img" aria-label="Average result per trade before costs, in ticks, for fair value gaps, order blocks and liquidity sweeps. Each pair of columns is 2018 to 2022 and 2023 to 2026. The dotted line at the top is the cost of a round trip."><svg viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg"><rect class="blue" x="130" y="367" width="90" height="33"/><rect class="blue" x="250" y="334" width="90" height="66"/><rect class="blue" x="480" y="400" width="90" height="25"/><rect class="blue" x="600" y="400" width="90" height="81"/><rect class="blue" x="830" y="350" width="90" height="50"/><rect class="blue" x="950" y="400" width="90" height="38"/><path class="line" d="M50 400H1150"/><path class="line" d="M50 71H1150" stroke-dasharray="2 9"/></svg>
+</div><figcaption class="cap">Average result per trade before costs, in ticks, for fair value gaps, order blocks and liquidity sweeps. Each pair of columns is 2018 to 2022 and 2023 to 2026. The dotted line at the top is the cost of a round trip.</figcaption></div></figure>
+<div class="wrap"><div class="body"><p>Open any chart of VN30F1M, Vietnam's front-month VN30 index future, find three candles that ran hard and left a hole, and scroll right. Very often the price comes back to that hole and bounces. Smart Money Concepts (SMC) gives such places names and explains them as the footprints of institutions. The hole is a fair value gap (FVG). The last opposite candle before the run is an order block. A poke through an old low that snaps back is a liquidity sweep, where large players fill up on other people's stops.</p>
+<p>The bounce is real. In the test below, 47% of returns to a fair value gap moved at least one stop distance the expected way, so scrolling back through a chart turns up a handsome example almost anywhere. Whether the zone is special is a further question. What if the same order were placed at a moment with no pattern at all?</p>
+<h2 id="every-trade-gets-twenty-fake-ones">Every trade gets twenty fake ones</h2>
+<p>I wrote down one definition for each idea in advance, on five-minute candles from 2018 to 2026. For the gap and the order block, wait for the price to return to the near edge of the zone, with the stop at the far edge. For the sweep, enter on the next candle, with the stop at the extreme of the poke. The target is always twice the stop, and every trade is out by 14:25.</p>
+<p>Each signal was then copied to twenty randomly chosen sessions, at the same time of day, in the same direction, with the same entry and stop distances relative to how much the price was moving. Those sessions have no gap or order block to lean on, except by accident. If the pattern is worth something, the real trades should beat the fake ones.</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>Target before stop, real / fake</th>
+<th>2018–2022</th>
+<th>2023–2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fair value gap</td>
+<td>31.4% / 28.3%</td>
+<td>32.3% / 29.8%</td>
+</tr>
+<tr>
+<td>Order block</td>
+<td>27.8% / 24.9%</td>
+<td>25.5% / 25.2%</td>
+</tr>
+<tr>
+<td>Liquidity sweep</td>
+<td>32.8% / 32.1%</td>
+<td>29.5% / 30.4%</td>
+</tr>
+</tbody>
+</table></div><div class="cited"><aside><p id="ev-1"><b>1</b> <span>Fair value gaps did slightly better than random entries on VN30F1M; order blocks and liquidity sweeps did not hold up.</span> One-minute VN30F1M bars from a broker&#x27;s public chart, 1,943 sessions, August 2018 to December 2026. One definition per idea, five-minute signals, target twice the stop, out by 14:25. Method written before the run. <a href="../ledger/#C-smc-three-rules">Recheck by 31 December 2027</a></p></aside><p>Order blocks did a little better in the first period and then stopped. Sweeps never differed from the fakes. Fair value gaps did: they were ahead in both periods, by more than luck easily explains.<sup class="ev"><a href="#ev-1" title="Fair value gaps did slightly better than random entries on VN30F1M; order blocks and liquidity sweeps did not hold up">1</a></sup> My plan, written before the run, expected all three to do no better than random, so this needed a second look.</p>
+</div><h2 id="the-gaps-advantage-is-real-but-it-isnt-the-gaps">The gap's advantage is real, but it isn't the gap's</h2>
+<p>A fair value gap only appears when the price has just run hard. My fake trades fell at arbitrary moments, mostly when nothing was going on. So the comparison mixed two things, the presence of a gap and the presence of a strong move. SMC teachers give the credit to the gap.</p>
+<p>The two can be separated, because plenty of strong moves leave no gap. I built a second comparison group from three-candle runs in the same direction, about as strong and at about the same time of day, whose candles still overlapped. I thought of this check after seeing the first result, which makes it weaker than one planned in advance.</p>
+<figure class="bars"><div class="legend"><span><i class="a"></i>2018 to 2022</span><span><i class="b"></i>2023 to 2026</span></div><div class="row"><span class="lab">With a gap</span><span class="pair"><span class="bar"><i class="a" style="left:36.84%;width:31.58%"></i></span><span class="val">0.6</span><span class="bar"><i class="b" style="left:36.84%;width:63.16%"></i></span><span class="val">1.2</span></span></div><div class="row"><span class="lab">Strong run, no gap</span><span class="pair"><span class="bar"><i class="a" style="left:36.84%;width:10.53%"></i></span><span class="val">0.2</span><span class="bar"><i class="b" style="left:36.84%;width:42.11%"></i></span><span class="val">0.8</span></span></div><div class="row"><span class="lab">Any moment</span><span class="pair"><span class="bar"><i class="a neg" style="left:0.00%;width:36.84%"></i></span><span class="val">−0.7</span><span class="bar"><i class="b neg" style="left:15.79%;width:21.05%"></i></span><span class="val">−0.4</span></span></div><figcaption>Average result per VN30F1M trade before costs, in ticks. Same orders, different moments of entry. Eight years of data, August 2018 to December 2026.</figcaption></figure><div class="cited"><aside><p id="ev-2"><b>2</b> <span>The small advantage of a fair value gap disappears against equally strong moves that left no gap.</span> One-minute VN30F1M bars from a broker&#x27;s public chart, 1,943 sessions, August 2018 to December 2026. This check was added after the first result and is labelled so. <a href="../ledger/#C-fvg-is-the-run">Recheck by 31 December 2027</a></p></aside><p>Most of the advantage goes away, and what is left between the first two rows is well within chance.<sup class="ev"><a href="#ev-2" title="The small advantage of a fair value gap disappears against equally strong moves that left no gap">2</a></sup> The bounce from the opening goes the same way: 47% with a gap, 45% and 48% after a strong run without one. The simplest reading, in my view, is that VN30F1M sometimes carries on a little after a strong move, and a fair value gap is one of many ways to mark a strong move. (Trades at any moment are slightly negative even before costs, at least partly because I count a minute that touches both levels as a stop.)</p>
+</div><div class="cited"><aside><p id="ev-3"><b>3</b> <span>Tax is about half of what a quick round trip in VN30F1M costs an individual.</span> Every trade and order-book update of the front-month VN30 future from one broker&#x27;s feed, 73 sessions, 5 August to 1 December 2026, continuous trading. Rules written before the run. <a href="../ledger/#C-vn30f-trip-cost">Recheck by 31 December 2027</a></p><p id="ev-4"><b>4</b> <span>A TradingView author&#x27;s fair value gap test with placebo zones also found no detectable advantage.</span> Indicator page by algolego on TradingView, read 25 December 2026. <a href="../ledger/#C-fvg-placebo-elsewhere">Recheck by 31 December 2027</a></p></aside><p>With or without the gap, the amount is too small. Crossing the spread both ways costs about 6.2 ticks a round trip.<sup class="ev"><a href="#ev-3" title="Tax is about half of what a quick round trip in VN30F1M costs an individual">3</a></sup> Entering with a resting order saves part of the spread, but that still leaves a cost far above the one tick a gap earned. Someone else has run the comparison with placebo zones on three asset classes and published it on TradingView, and found no advantage either.<sup class="ev"><a href="#ev-4" title="A TradingView author&#x27;s fair value gap test with placebo zones also found no detectable advantage">4</a></sup></p>
+</div><h2 id="you-have-to-combine-them">&quot;You have to combine them&quot;</h2>
+<p>This objection is partly right. Nobody who teaches SMC says to enter on every gap. There is the higher timeframe to check, the time of day, the break of structure to wait for, and a mechanical definition throws those layers away.</p>
+<div class="cited"><aside><p id="ev-5"><b>5</b> <span>None of several hundred ICT and SMC variants on VN30F1M passed after allowing for the number tried.</span> Two private rounds in August 2026, one-minute VN30F1M bars from 2018, selection on data to the end of 2024, corrected for the number of variants in each round. <a href="../ledger/#C-smc-variants">Recheck by 31 December 2027</a></p></aside><p>Before this post, my agents had already tried that direction. They built hundreds of variants from ICT, SMC, Wyckoff and VSA, including ones filtered by hour, by higher timeframe and by the order of sweep and structure break. After costs, and after allowing for the number of attempts, none passed.<sup class="ev"><a href="#ev-5" title="None of several hundred ICT and SMC variants on VN30F1M passed after allowing for the number tried">5</a></sup> A few looked profitable on their own, but that many attempts would produce a few by luck, for reasons I went through in <a href="../overfitting-in-trading/">What is overfitting</a>.</p>
+</div><p>What I can't argue with is the person. Someone who has watched charts for years may be using something they can't put into rules, and a machine can't grade what isn't written down. In that case, though, the edge belongs to that person, and memorising the definition of an order block doesn't transfer it. And if conditions are added until every losing trade &quot;wasn't a proper setup&quot;, there is no longer any way to find out that the method is wrong.</p>
+<h2 id="grading-your-own-zones">Grading your own zones</h2>
+<p>If you use SMC and it seems to suit you, you can check it without writing code. It takes about a hundred zones and some discipline:</p>
+<ol>
+<li><strong>Draw first, and take a screenshot.</strong> Record the time, direction, entry, stop and target of every zone before the price returns.</li>
+<li><strong>For each zone, draw a fake one.</strong> Same width, direction and distance, at the same time of day in another session picked by drawing a random date.</li>
+<li><strong>Count the zones the price went straight through.</strong> This is the part a chart never reminds you of.</li>
+<li><strong>Compare the two rates, then subtract costs.</strong> With a hundred zones, a difference under about fifteen percentage points says nothing yet.</li>
+</ol>
+<p>If your real zones clearly beat the fake ones, that outweighs everything I measured here, because it grades the way you read a chart. If the two come out level, the part of SMC most worth keeping may be the habit of placing the stop before the trade.</p>
+</div>
+<aside class="ask"><h2>A question for you</h2><p>How often do your zones react, and have you counted the times they didn&#39;t?</p>
+</aside></div>
+</article>
+<section class="band grey"><div class="wrap"><h2>Related questions</h2><div class="near"><article><h3><a href="../vn30f1m-expiry-day/">What does VN30 futures expiry do to the Vietnamese market?</a></h3><p>The closing auction moves about twice as far as usual, with no preferred direction. The rest of the day shows no clear difference.</p></article><article><h3><a href="../volume-on-vn30f1m/">What does a volume spike mean? Eight years of VN30 futures</a></h3><p>A wider move than usual is coming. On direction, only a very slight lean the way it was already going.</p></article><article><h3><a href="../selection-bias-in-trading/">What is selection bias in trading? Three ways it misleads you</a></h3><p>It is when data was filtered by its outcome before it reached you. Counting the cases where nothing happened usually exposes it.</p></article></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div class="who"><img src="../../static/logo-light.svg" alt="" width="34" height="34"><p>Solo quant here is a way of working, built on systematic and quantitative thinking. I don&#39;t claim to be a professional quant with a degree in it or a job at a firm.</p></div>
+  <p class="links">
+    <a href="../../en/about/">More about me</a>
+    <a href="../../en/ledger/">Evidence ledger</a>
+<a href="../../en/desk/">The desk&#39;s portfolio</a><a href="../../en/feed.xml">Feed</a><a href="https://github.com/minhlucvan">GitHub</a><a href="https://www.linkedin.com/in/minh-luc-van-2880b5113/">LinkedIn</a>  </p>
+</div></footer>
+</body>
+</html>
