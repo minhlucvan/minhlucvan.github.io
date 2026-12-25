@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Overfitting là gì? Cách nhận ra và cách tránh khi backtest</title>
-<meta name="description" content="Overfitting là khi chiến lược học thuộc cả phần may rủi của dữ liệu cũ, nên backtest đẹp mà ra dữ liệu mới thì hỏng. Cách nhận ra rẻ nhất là chạy lại toàn bộ quá trình dò tham số trên dữ liệu đã xáo trộn.">
-<meta property="og:title" content="Overfitting là gì? Cách nhận ra và cách tránh khi backtest">
-<meta property="og:description" content="Overfitting là khi chiến lược học thuộc cả phần may rủi của dữ liệu cũ, nên backtest đẹp mà ra dữ liệu mới thì hỏng. Cách nhận ra rẻ nhất là chạy lại toàn bộ quá trình dò tham số trên dữ liệu đã xáo trộn.">
+<title>Overfitting là gì? Cách nhận ra và tránh khi backtest</title>
+<meta name="description" content="Overfitting là khi chiến lược học thuộc cả phần may rủi của dữ liệu cũ, nên backtest đẹp mà ra dữ liệu mới thì hỏng. Bài giải thích vì sao edge đơn giản đáng tin hơn, parameter sweep nguy hiểm ở đâu, và từng phép thử bắt được gì, bỏ sót gì.">
+<meta property="og:title" content="Overfitting là gì? Cách nhận ra và tránh khi backtest">
+<meta property="og:description" content="Overfitting là khi chiến lược học thuộc cả phần may rủi của dữ liệu cũ, nên backtest đẹp mà ra dữ liệu mới thì hỏng. Bài giải thích vì sao edge đơn giản đáng tin hơn, parameter sweep nguy hiểm ở đâu, và từng phép thử bắt được gì, bỏ sót gì.">
 <meta property="og:site_name" content="The Solo Quant">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="vi_VN">
 <meta name="robots" content="max-image-preview:large">
 <meta name="google-site-verification" content="AYrQxWs_HVjciAcaRntGKkKWUL1UUP0igblLdlPh4zs">
 <meta property="article:published_time" content="2026-12-25T12:36:00+07:00">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Overfitting là gì? Cách nhận ra và cách tránh khi backtest", "description": "Overfitting là khi chiến lược học thuộc cả phần may rủi của dữ liệu cũ, nên backtest đẹp mà ra dữ liệu mới thì hỏng. Cách nhận ra rẻ nhất là chạy lại toàn bộ quá trình dò tham số trên dữ liệu đã xáo trộn.", "abstract": "Là học thuộc phần may rủi của dữ liệu cũ. Xáo trộn dữ liệu rồi dò lại từ đầu là cách nhận ra rẻ nhất.", "url": "https://minhlucvan.github.io/overfitting-la-gi/", "mainEntityOfPage": "https://minhlucvan.github.io/overfitting-la-gi/", "inLanguage": "vi", "datePublished": "2026-12-25T12:36:00+07:00", "dateModified": "2026-12-25T12:36:00+07:00", "articleSection": "Quant", "image": "https://minhlucvan.github.io/static/share.vi.png", "author": {"@type": "Person", "name": "Minh Luc Van", "url": "https://minhlucvan.github.io/about/"}, "publisher": {"@type": "Organization", "name": "The Solo Quant", "url": "https://minhlucvan.github.io/", "logo": "https://minhlucvan.github.io/static/icon-180.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Quant", "item": "https://minhlucvan.github.io/quant/"}, {"@type": "ListItem", "position": 2, "name": "Overfitting là gì? Cách nhận ra và cách tránh khi backtest"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Overfitting là gì? Cách nhận ra và tránh khi backtest", "description": "Overfitting là khi chiến lược học thuộc cả phần may rủi của dữ liệu cũ, nên backtest đẹp mà ra dữ liệu mới thì hỏng. Bài giải thích vì sao edge đơn giản đáng tin hơn, parameter sweep nguy hiểm ở đâu, và từng phép thử bắt được gì, bỏ sót gì.", "abstract": "Là học thuộc phần may rủi của dữ liệu cũ. Càng nhiều điều kiện và càng nhiều loại tham số để dò thì càng dễ mắc.", "url": "https://minhlucvan.github.io/overfitting-la-gi/", "mainEntityOfPage": "https://minhlucvan.github.io/overfitting-la-gi/", "inLanguage": "vi", "datePublished": "2026-12-25T12:36:00+07:00", "dateModified": "2026-12-25T12:36:00+07:00", "articleSection": "Quant", "image": "https://minhlucvan.github.io/static/share.vi.png", "author": {"@type": "Person", "name": "Minh Luc Van", "url": "https://minhlucvan.github.io/about/"}, "publisher": {"@type": "Organization", "name": "The Solo Quant", "url": "https://minhlucvan.github.io/", "logo": "https://minhlucvan.github.io/static/icon-180.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Quant", "item": "https://minhlucvan.github.io/quant/"}, {"@type": "ListItem", "position": 2, "name": "Overfitting là gì? Cách nhận ra và tránh khi backtest"}]}]}</script>
 <meta property="og:image" content="https://minhlucvan.github.io/static/share.vi.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -47,24 +47,136 @@
 <article>
 <header class="wrap title">
   <p class="where"><a href="../quant/">Quant</a> <a class="quiet" href="../quant/#not-fooling-yourself">Đừng tự lừa mình, phần 6</a></p>
-  <h1>Overfitting là gì? Cách nhận ra và cách tránh khi backtest</h1>
-  <p class="abstract">Overfitting là khi chiến lược học thuộc cả phần may rủi của dữ liệu cũ, nên backtest đẹp mà ra dữ liệu mới thì hỏng. Cách nhận ra rẻ nhất là chạy lại toàn bộ quá trình dò tham số trên dữ liệu đã xáo trộn.</p>
-  <p class="by"><span>Minh Luc Van</span> <time datetime="2026-12-25T12:36:00+07:00">25/12/2026</time> <span>4 phút đọc</span><br>Bài viết là chia sẻ cá nhân, không phải lời khuyên đầu tư hay mua bán. Kết quả trong quá khứ không dự báo tương lai.</p>
+  <h1>Overfitting là gì? Cách nhận ra và tránh khi backtest</h1>
+  <p class="abstract">Overfitting là khi chiến lược học thuộc cả phần may rủi của dữ liệu cũ, nên backtest đẹp mà ra dữ liệu mới thì hỏng. Bài giải thích vì sao edge đơn giản đáng tin hơn, parameter sweep nguy hiểm ở đâu, và từng phép thử bắt được gì, bỏ sót gì.</p>
+  <p class="by"><span>Minh Luc Van</span> <time datetime="2026-12-25T12:36:00+07:00">25/12/2026</time> <span>12 phút đọc</span><br>Bài viết là chia sẻ cá nhân, không phải lời khuyên đầu tư hay mua bán. Kết quả trong quá khứ không dự báo tương lai.</p>
 </header>
 <figure class="lead tone-plate"><div class="wrap"><div class="art" role="img" aria-label="Hình minh họa. Chấm đen là dữ liệu cũ, vòng xám là dữ liệu mới. Đường xanh đi qua đúng mọi chấm đen, đường thẳng thì không, nhưng gặp vòng xám thì đường thẳng lệch ít hơn."><svg viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg"><path class="line" d="M60 328L1140 140"/><path class="bluel" d="M60 267L65 294L69 318L74 340L78 359L83 375L87 390L92 402L96 413L101 422L105 429L110 435L114 439L119 442L123 444L128 445L132 445L137 444L141 442L146 440L150 436L155 433L159 428L164 424L168 419L173 413L177 408L182 402L187 396L191 390L196 384L200 378L205 371L209 365L214 359L218 353L223 347L227 341L232 335L236 330L241 324L245 319L250 314L254 309L259 305L263 300L268 296L272 292L277 289L281 285L286 282L290 279L295 276L299 273L304 271L309 269L313 267L318 265L322 264L327 263L331 261L336 260L340 260L345 259L349 258L354 258L358 258L363 258L367 258L372 258L376 258L381 258L385 258L390 259L394 259L399 259L403 260L408 260L412 261L417 261L422 262L426 262L431 263L435 263L440 263L444 264L449 264L453 264L458 264L462 265L467 265L471 265L476 265L480 264L485 264L489 264L494 263L498 263L503 262L507 262L512 261L516 260L521 259L525 258L530 257L534 256L539 255L544 253L548 252L553 251L557 249L562 248L566 246L571 244L575 243L580 241L584 239L589 237L593 235L598 234L602 232L607 230L611 228L616 226L620 224L625 222L629 220L634 219L638 217L643 215L647 213L652 212L656 210L661 209L666 207L670 206L675 205L679 204L684 202L688 201L693 200L697 200L702 199L706 198L711 198L715 197L720 197L724 197L729 197L733 197L738 197L742 197L747 197L751 198L756 198L760 199L765 200L769 200L774 201L778 202L783 203L788 204L792 205L797 207L801 208L806 209L810 211L815 212L819 213L824 215L828 216L833 217L837 218L842 220L846 221L851 222L855 223L860 224L864 225L869 225L873 226L878 226L882 227L887 227L891 227L896 226L901 226L905 225L910 224L914 223L919 222L923 220L928 218L932 216L937 213L941 211L946 207L950 204L955 200L959 196L964 192L968 188L973 183L977 178L982 172L986 166L991 160L995 154L1000 148L1004 141L1009 134L1013 128L1018 121L1023 113L1027 106L1032 99L1036 92L1041 85L1045 78L1050 72L1054 65L1059 60L1063 54L1068 49L1072 45L1077 41L1081 38L1086 36L1090 35L1095 35L1099 37L1104 39L1108 44L1113 50L1117 58L1122 68L1126 80L1131 95L1135 112L1140 132"/><circle cx="60" cy="267" r="10" fill="var(--c-ink)"/><circle cx="195" cy="385" r="10" fill="var(--c-ink)"/><circle cx="330" cy="262" r="10" fill="var(--c-ink)"/><circle cx="465" cy="265" r="10" fill="var(--c-ink)"/><circle cx="600" cy="233" r="10" fill="var(--c-ink)"/><circle cx="735" cy="197" r="10" fill="var(--c-ink)"/><circle cx="870" cy="226" r="10" fill="var(--c-ink)"/><circle cx="1005" cy="140" r="10" fill="var(--c-ink)"/><circle cx="1140" cy="132" r="10" fill="var(--c-ink)"/><circle cx="128" cy="212" r="9" fill="none" stroke="var(--c-grey)" stroke-width="4"/><circle cx="262" cy="282" r="9" fill="none" stroke="var(--c-grey)" stroke-width="4"/><circle cx="398" cy="272" r="9" fill="none" stroke="var(--c-grey)" stroke-width="4"/><circle cx="532" cy="241" r="9" fill="none" stroke="var(--c-grey)" stroke-width="4"/><circle cx="668" cy="225" r="9" fill="none" stroke="var(--c-grey)" stroke-width="4"/><circle cx="802" cy="209" r="9" fill="none" stroke="var(--c-grey)" stroke-width="4"/><circle cx="938" cy="160" r="9" fill="none" stroke="var(--c-grey)" stroke-width="4"/><circle cx="1072" cy="104" r="9" fill="none" stroke="var(--c-grey)" stroke-width="4"/></svg>
 </div><figcaption class="cap">Hình minh họa. Chấm đen là dữ liệu cũ, vòng xám là dữ liệu mới. Đường xanh đi qua đúng mọi chấm đen, đường thẳng thì không, nhưng gặp vòng xám thì đường thẳng lệch ít hơn.</figcaption></div></figure>
-<div class="wrap"><div class="body"><p>Giá cả nào cũng gồm hai phần trộn vào nhau: một chút quy luật có thể lặp lại, và rất nhiều may rủi chỉ xảy ra đúng một lần. Khi dựng chiến lược từ dữ liệu cũ, mình muốn lấy phần đầu và bỏ phần sau. Overfitting (khớp quá mức) là khi lấy luôn cả phần sau. Chiến lược lúc đó mô tả quá khứ rất chính xác, kể cả những chỗ chẳng có ý nghĩa gì, và vì thế mà dự đoán kém.</p>
-<p>Hình ở đầu bài là phiên bản đơn giản nhất. Dữ liệu được tạo từ một đường thẳng cộng với nhiễu. Đường xanh có đủ độ uốn để chạm vào từng chấm, nên sai số trên dữ liệu cũ bằng không. Nhưng phần uốn ấy toàn là nhiễu, và khi có chấm mới thì nó lệch xa hơn đường thẳng.</p>
+<div class="wrap"><div class="body"><div class="cited"><aside><p id="ev-1"><b>1</b> <span>Thêm điều kiện làm backtest VN30F1M đẹp lên, còn trên dữ liệu về sau thì gần như không có gì.</span> VN30F1M, mỗi phiên một mức lợi nhuận từ giá đầu tới giá cuối phần khớp lệnh liên tục, 10/2018 đến 12/2026, phí 0,71 điểm mỗi lệnh. Mỗi bước thêm điều kiện có Sharpe tốt nhất; trung bình 300 lần dò, mỗi lần trên một nửa ngẫu nhiên của 96 điều kiện. <a href="../ledger/#C-overfit-conditions">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Mình cho máy sửa một quy tắc đang lỗ trên VN30F1M (hợp đồng tương lai VN30 của tháng gần nhất), mỗi bước thêm một điều kiện lọc nghe rất hợp lý. Sau vài bước, Sharpe của backtest (lợi nhuận chia cho volatility, tức độ biến động) vượt 1, một mức trông đáng để làm tiếp. Trên phần dữ liệu máy chưa từng thấy thì gần như chẳng còn gì.<sup class="ev"><a href="#ev-1" title="Thêm điều kiện làm backtest VN30F1M đẹp lên, còn trên dữ liệu về sau thì gần như không có gì">1</a></sup></p>
+</div><p>Đó là overfitting (khớp quá mức). Giá cả gồm hai phần trộn vào nhau: một chút quy luật có thể lặp lại, và rất nhiều may rủi chỉ xảy ra đúng một lần. Khi dựng chiến lược, mình muốn lấy phần đầu và bỏ phần sau, còn overfitting là lấy luôn cả hai. Chiến lược lúc đó mô tả quá khứ rất chính xác, kể cả những chỗ chẳng có ý nghĩa gì, và vì thế mà dự đoán kém.</p>
+<p>Hình ở đầu bài là phiên bản đơn giản nhất của chuyện đó. Dữ liệu được tạo từ một đường thẳng cộng với nhiễu. Đường xanh có đủ độ uốn để chạm vào từng chấm, nên sai số trên dữ liệu cũ bằng không. Nhưng phần uốn ấy toàn là nhiễu, và khi có chấm mới thì nó lệch xa hơn đường thẳng.</p>
 <p>Ngược lại cũng có underfitting, tức là mô hình quá thô nên bỏ sót cả quy luật thật. Trong trading, lỗi này ít nguy hiểm hơn. Chiến lược underfit có backtest xấu và bị bỏ ngay, còn chiến lược overfit có backtest đẹp nhất trong tất cả những cái đã thử.</p>
 <h2 id="mỗi-điều-kiện-thêm-vào-đều-có-vẻ-hợp-lý">Mỗi điều kiện thêm vào đều có vẻ hợp lý</h2>
-<div class="cited"><aside><p id="ev-1"><b>1</b> <span>Thêm điều kiện làm backtest VN30F1M đẹp lên, còn trên dữ liệu về sau thì gần như không có gì.</span> VN30F1M, mỗi phiên một mức lợi nhuận từ giá đầu tới giá cuối phần khớp lệnh liên tục, 10/2018 đến 12/2026, phí 0,71 điểm mỗi lệnh. Mỗi bước thêm điều kiện có Sharpe tốt nhất; trung bình 300 lần dò, mỗi lần trên một nửa ngẫu nhiên của 96 điều kiện. <a href="../ledger/#C-overfit-conditions">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Ít ai cố ý overfit. Chuyện thường bắt đầu từ một quy tắc tạm được, rồi thêm một bộ lọc để bỏ mấy lệnh lỗ, rồi chỉnh ngưỡng cho vừa. Mình cho máy làm lại đúng quá trình đó trên VN30F1M. Quy tắc ban đầu thô hết mức: phiên nào cũng vào một chiều, giữ từ đầu tới cuối phiên. Sau đó mỗi bước thêm một điều kiện, chọn cái làm Sharpe tăng nhiều nhất, lấy từ một danh sách gồm những thước đo rất thường gặp như mức tăng mấy phiên trước, khoảng cách tới đường trung bình hay độ rộng của range. (Sharpe là lợi nhuận chia cho volatility, tức độ biến động.) Dữ liệu tới hết 2022 dùng để dò, từ 2023 trở đi chỉ để chấm.<sup class="ev"><a href="#ev-1" title="Thêm điều kiện làm backtest VN30F1M đẹp lên, còn trên dữ liệu về sau thì gần như không có gì">1</a></sup></p>
-</div><figure class="bars"><div class="legend"><span><i class="a"></i>2018 đến 2022, lúc dò</span><span><i class="b"></i>Từ 2023, chưa dùng tới</span></div><div class="row"><span class="lab">Chưa có điều kiện</span><span class="pair"><span class="bar"><i class="a neg" style="left:12.15%;width:23.36%"></i></span><span class="val">−0,50</span><span class="bar"><i class="b neg" style="left:0.00%;width:35.51%"></i></span><span class="val">−0,76</span></span></div><div class="row"><span class="lab">1 điều kiện</span><span class="pair"><span class="bar"><i class="a" style="left:35.51%;width:20.09%"></i></span><span class="val">0,43</span><span class="bar"><i class="b neg" style="left:28.04%;width:7.48%"></i></span><span class="val">−0,16</span></span></div><div class="row"><span class="lab">2 điều kiện</span><span class="pair"><span class="bar"><i class="a" style="left:35.51%;width:49.53%"></i></span><span class="val">1,06</span><span class="bar"><i class="b neg" style="left:35.05%;width:0.47%"></i></span><span class="val">−0,01</span></span></div><div class="row"><span class="lab">3 điều kiện</span><span class="pair"><span class="bar"><i class="a" style="left:35.51%;width:60.28%"></i></span><span class="val">1,29</span><span class="bar"><i class="b" style="left:35.51%;width:7.01%"></i></span><span class="val">0,15</span></span></div><div class="row"><span class="lab">6 điều kiện</span><span class="pair"><span class="bar"><i class="a" style="left:35.51%;width:64.49%"></i></span><span class="val">1,38</span><span class="bar"><i class="b" style="left:35.51%;width:8.88%"></i></span><span class="val">0,19</span></span></div><figcaption>Sharpe theo số điều kiện đã thêm, sau phí. Trung bình 300 lần dò trên VN30F1M, mỗi lần dùng một nửa danh sách điều kiện, chọn ngẫu nhiên.</figcaption></figure><p>Hai điều kiện đã đủ biến một quy tắc lỗ thành một backtest có Sharpe trên 1. Ở dữ liệu mới thì gần như chẳng còn gì. Các cột màu nhạt có đỡ lỗ hơn, nhưng ít nhất một phần chỉ là do vào ít lệnh hơn: bộ lọc bỏ bớt phiên thì phí cũng bớt, và kết quả tự tiến về gần số không.</p>
-<p>Đảo ngược lại, dò trên nửa sau rồi chấm trên nửa trước, thì hình dạng vẫn như vậy.</p>
+<p>Ít ai cố ý làm vậy. Chuyện thường bắt đầu từ một quy tắc tạm được, rồi thêm một bộ lọc để bỏ mấy lệnh lỗ, rồi chỉnh ngưỡng cho vừa. Mình cho máy làm lại đúng quá trình đó trên VN30F1M. Quy tắc ban đầu thô hết mức: phiên nào cũng vào một chiều, giữ từ đầu tới cuối phiên. Sau đó mỗi bước thêm một điều kiện, chọn cái làm Sharpe tăng nhiều nhất, lấy từ một danh sách gồm những thước đo rất thường gặp như mức tăng mấy phiên trước, khoảng cách tới đường trung bình hay độ rộng của range. Dữ liệu tới hết 2022 dùng để dò, từ 2023 trở đi chỉ để chấm.<sup class="ev"><a href="#ev-1" title="Thêm điều kiện làm backtest VN30F1M đẹp lên, còn trên dữ liệu về sau thì gần như không có gì">1</a></sup></p>
+<figure class="bars"><div class="legend"><span><i class="a"></i>2018 đến 2022, lúc dò</span><span><i class="b"></i>Từ 2023, chưa dùng tới</span></div><div class="row"><span class="lab">Chưa có điều kiện</span><span class="pair"><span class="bar"><i class="a neg" style="left:12.15%;width:23.36%"></i></span><span class="val">−0,50</span><span class="bar"><i class="b neg" style="left:0.00%;width:35.51%"></i></span><span class="val">−0,76</span></span></div><div class="row"><span class="lab">1 điều kiện</span><span class="pair"><span class="bar"><i class="a" style="left:35.51%;width:20.09%"></i></span><span class="val">0,43</span><span class="bar"><i class="b neg" style="left:28.04%;width:7.48%"></i></span><span class="val">−0,16</span></span></div><div class="row"><span class="lab">2 điều kiện</span><span class="pair"><span class="bar"><i class="a" style="left:35.51%;width:49.53%"></i></span><span class="val">1,06</span><span class="bar"><i class="b neg" style="left:35.05%;width:0.47%"></i></span><span class="val">−0,01</span></span></div><div class="row"><span class="lab">3 điều kiện</span><span class="pair"><span class="bar"><i class="a" style="left:35.51%;width:60.28%"></i></span><span class="val">1,29</span><span class="bar"><i class="b" style="left:35.51%;width:7.01%"></i></span><span class="val">0,15</span></span></div><div class="row"><span class="lab">6 điều kiện</span><span class="pair"><span class="bar"><i class="a" style="left:35.51%;width:64.49%"></i></span><span class="val">1,38</span><span class="bar"><i class="b" style="left:35.51%;width:8.88%"></i></span><span class="val">0,19</span></span></div><figcaption>Sharpe theo số điều kiện đã thêm, sau phí. Trung bình 300 lần dò trên VN30F1M, mỗi lần dùng một nửa danh sách điều kiện, chọn ngẫu nhiên.</figcaption></figure><p>Hai điều kiện đã đủ biến một quy tắc lỗ thành một backtest có Sharpe trên 1. Ở dữ liệu mới thì gần như chẳng còn gì. Các cột màu nhạt có đỡ lỗ hơn, nhưng ít nhất một phần chỉ là do vào ít lệnh hơn: bộ lọc bỏ bớt phiên thì phí cũng bớt, và kết quả tự tiến về gần số không. Đảo ngược lại, dò trên nửa sau rồi chấm trên nửa trước, thì hình dạng vẫn như vậy.</p>
+<div class="cited"><aside><p id="ev-2"><b>2</b> <span>Khi gài sẵn một điều kiện có thật, mỗi điều kiện thêm sau cái đầu tiên làm backtest đẹp hơn và kết quả về sau kém đi.</span> Mô phỏng, cố định seed; kế hoạch viết trước khi chạy. Điều kiện thật của VN30F1M, lợi nhuận phiên đã xáo trộn, rồi cộng vào một điều kiện ngẫu nhiên một edge có Sharpe bằng 1. Lặp 300 lần. <a href="../ledger/#C-overfit-planted-edge">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Có thể cãi rằng phép thử này bất công, vì biết đâu trong danh sách chẳng có quy luật nào để tìm. Đúng là dữ liệu thật không cho biết điều đó, nên mình làm thêm một phép thử mà đáp án đã biết trước. Mình xáo trộn lợi nhuận các phiên để xóa hết quy luật cũ, rồi gài vào đúng một điều kiện một edge (lợi thế) có Sharpe bằng 1. Máy không được biết là điều kiện nào, và phải dò lại y như trên.<sup class="ev"><a href="#ev-2" title="Khi gài sẵn một điều kiện có thật, mỗi điều kiện thêm sau cái đầu tiên làm backtest đẹp hơn và kết quả về sau kém đi">2</a></sup></p>
+</div><figure class="bars"><div class="legend"><span><i class="a"></i>Phần dùng để dò</span><span><i class="b"></i>Phần về sau</span></div><div class="row"><span class="lab">1 điều kiện</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:65.80%"></i></span><span class="val">1,27</span><span class="bar"><i class="b" style="left:0.00%;width:28.50%"></i></span><span class="val">0,55</span></span></div><div class="row"><span class="lab">2 điều kiện</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:84.46%"></i></span><span class="val">1,63</span><span class="bar"><i class="b" style="left:0.00%;width:21.76%"></i></span><span class="val">0,42</span></span></div><div class="row"><span class="lab">3 điều kiện</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:92.75%"></i></span><span class="val">1,79</span><span class="bar"><i class="b" style="left:0.00%;width:19.69%"></i></span><span class="val">0,38</span></span></div><div class="row"><span class="lab">6 điều kiện</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:100.00%"></i></span><span class="val">1,93</span><span class="bar"><i class="b" style="left:0.00%;width:17.10%"></i></span><span class="val">0,33</span></span></div><figcaption>Sharpe theo số điều kiện khi có một edge thật được gài sẵn vào một điều kiện. Dữ liệu mô phỏng, trung bình 300 lần.</figcaption></figure><p>Backtest cứ đẹp dần theo từng điều kiện, còn kết quả về sau thì giảm dần. Tức là kể cả khi edge có thật, thêm bộ lọc vẫn làm hại nó, vì bộ lọc được chọn theo nhiễu sẽ bỏ đi cả những phiên tốt. Ngay ở một điều kiện, kết quả về sau cũng chỉ hơn nửa mức đã gài, do nhiều lần máy chọn nhầm chỗ. Phép thử này có thiên về phía đơn giản: edge được gài chỉ dùng một điều kiện, nên quy tắc một điều kiện là vừa khít. Nếu sự thật cần hai điều kiện thì hai mới là tốt nhất. Cái đáng nhớ là chiều của hai cột: nhìn cột đậm thì không thể biết nên dừng ở đâu.</p>
+<h2 id="vì-sao-edge-càng-đơn-giản-càng-đáng-tin">Vì sao edge càng đơn giản càng đáng tin</h2>
+<p>Nếu backtest không cho biết nên dừng ở đâu thì phải có lý do khác để dừng sớm. Có một lý do đếm được. Từ danh sách 96 điều kiện ở trên, số quy tắc khác nhau có thể ghép ra tăng rất nhanh.</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>Số điều kiện trong quy tắc</th>
+<th>Số quy tắc có thể ghép</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>96</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4.560</td>
+</tr>
+<tr>
+<td>3</td>
+<td>142.880</td>
+</tr>
+<tr>
+<td>6</td>
+<td>hơn 900 triệu</td>
+</tr>
+</tbody>
+</table></div><p>Mỗi quy tắc là thêm một cơ hội để trùng với nhiễu. Khi một quy tắc trong số 96 cho Sharpe bằng 1, nó phải may hơn 95 cái còn lại. Khi quy tắc ấy là một trong 143 nghìn thì chuyện có vài cái đạt Sharpe bằng 1 là gần như đương nhiên. Cùng một con số, nhưng sức nặng khác hẳn nhau.</p>
+<p>Quy tắc đơn giản còn dễ bị bác bỏ hơn. &quot;Mua khi giá trên trung bình 200 phiên&quot; nói một điều về mọi giai đoạn, mọi thị trường, nên có rất nhiều chỗ để chứng tỏ nó sai. Thêm &quot;chỉ khi range hẹp, trừ thứ Hai, và mức tăng ba phiên dưới 2%&quot; thì gặp chỗ nào hỏng cũng có thể giải thích là chưa đủ điều kiện. Một quy tắc khó sai vì nó chẳng nói gì mấy thì chưa bị kiểm tra.</p>
+<p>Rồi tới số lệnh. Mỗi bộ lọc cắt bớt lệnh, mà ít lệnh thì mọi con số đều nhiễu hơn, nên quy tắc phức tạp vừa có nhiều cơ hội gặp may, vừa có ít bằng chứng để phát hiện ra. Hai chuyện này luôn đi cùng nhau, nên theo mình đây là lý do nặng nhất.</p>
+<div class="cited"><aside><p id="ev-3"><b>3</b> <span>Một bộ quy tắc backtest đã công bố đòi hỏi có lý do trước, đếm mọi tổ hợp và giữ mô hình đơn giản.</span> Arnott, Harvey và Markowitz, A Backtesting Protocol in the Era of Machine Learning, Journal of Financial Data Science, mùa đông 2019; đọc toàn văn. <a href="../ledger/#C-complexity-slippage">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Edge đơn giản cũng thường nói được ai đang trả tiền cho nó: người cần phòng hộ, người buộc phải bán, người chậm cập nhật tin. Một bộ quy tắc backtest của ba nhà nghiên cứu, trong đó có Harry Markowitz, yêu cầu lý do kinh tế phải có trước khi xem dữ liệu, vì lý do nghĩ ra sau thì chiều nào cũng kể được. Họ cũng cho rằng mô hình càng phức tạp thì kết quả thật càng dễ hụt so với backtest.<sup class="ev"><a href="#ev-3" title="Một bộ quy tắc backtest đã công bố đòi hỏi có lý do trước, đếm mọi tổ hợp và giữ mô hình đơn giản">3</a></sup> Đây là kinh nghiệm nghề chứ chưa phải số đo, nhưng nó khớp với hai biểu đồ ở trên.</p>
+</div><div class="cited"><aside><p id="ev-4"><b>4</b> <span>Các tín hiệu cổ phiếu từng được công bố lời ít đi khi ra khỏi mẫu, và ít hơn nữa sau khi công bố.</span> McLean và Pontiff, Journal of Finance, tháng 2 năm 2016; đọc toàn văn. <a href="../ledger/#C-anomaly-decay">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Nhưng đơn giản cũng không phải là giấy chứng nhận, vì ba lẽ. Quy tắc một dòng được chọn ra từ năm trăm quy tắc một dòng thì đã phức tạp bằng cả năm trăm cái cộng lại, chỉ là phần phức tạp không hiện ra trong code. Edge quá dễ thấy thì nhiều người cùng thấy, nên hay nhỏ dần: nhóm 97 signal cổ phiếu Mỹ được công bố có lợi nhuận về sau thấp hơn hẳn.<sup class="ev"><a href="#ev-4" title="Các tín hiệu cổ phiếu từng được công bố lời ít đi khi ra khỏi mẫu, và ít hơn nữa sau khi công bố">4</a></sup> Và có những quy luật vốn cần hai ba điều kiện mới tả đúng. Vì vậy mình không cấm thêm điều kiện, chỉ đòi điều kiện mới phải trả giá: có lý do viết ra được từ trước, và cải thiện rõ ở phần dữ liệu không dùng để chọn nó.</p>
+</div><h2 id="parameter-sweep-thêm-chiều-đáng-sợ-hơn-thêm-giá-trị">Parameter sweep: thêm chiều đáng sợ hơn thêm giá trị</h2>
+<div class="cited"><aside><p id="ev-5"><b>5</b> <span>Trong một lần sweep, thêm một loại tham số thổi phồng kết quả nhiều hơn là dò dày hơn.</span> Mô phỏng, cố định seed; kế hoạch viết trước khi chạy. Giá ngày ngẫu nhiên không có trend, không phí, lặp 500 lần. <a href="../ledger/#C-sweep-dimensions">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Parameter sweep là chạy backtest cho mọi tổ hợp tham số rồi xếp hạng. Vì chạy quá tiện nên rất dễ quên rằng mỗi tổ hợp là một lần thử. Mình cho sweep trên giá hoàn toàn ngẫu nhiên, năm năm dữ liệu, bắt đầu bằng một quy tắc giữ lệnh khi giá trên đường trung bình, rồi mỗi bước thêm một loại tham số.<sup class="ev"><a href="#ev-5" title="Trong một lần sweep, thêm một loại tham số thổi phồng kết quả nhiều hơn là dò dày hơn">5</a></sup></p>
+</div><figure class="bars"><div class="row"><span class="lab">20 độ dài đường trung bình</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:35.35%"></i></span><span class="val">0,35</span></span></div><div class="row"><span class="lab">Thêm chiều long, short</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:55.56%"></i></span><span class="val">0,55</span></span></div><div class="row"><span class="lab">Thêm bộ lọc volatility</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:76.77%"></i></span><span class="val">0,76</span></span></div><div class="row"><span class="lab">Thêm ngày nghỉ trong tuần</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:100.00%"></i></span><span class="val">0,99</span></span></div><figcaption>Sharpe của tổ hợp tốt nhất khi sweep trên giá ngẫu nhiên, năm năm dữ liệu. Trung bình 500 lần, chưa tính phí.</figcaption></figure><p>Năm sau đó thì cả bốn đều về quanh số không. Lưới cuối cùng có 1.080 tổ hợp, không lớn so với những gì người ta hay chạy, mà đã đủ tạo ra Sharpe gần bằng 1 từ chỗ không có gì.</p>
+<p>Dò dày thì lại ít hại hơn. Giữ một tham số duy nhất mà dò đủ 196 độ dài, từ 5 tới 200 phiên, thì Sharpe tốt nhất chỉ là 0,43.<sup class="ev"><a href="#ev-5" title="Trong một lần sweep, thêm một loại tham số thổi phồng kết quả nhiều hơn là dò dày hơn">5</a></sup> Trong khi 180 tổ hợp trải trên ba loại tham số cho 0,76. Trung bình 50 phiên và 51 phiên gần như là một quy tắc, nên thử cả hai chẳng khác thử một lần. Còn đổi chiều lệnh hay thêm bộ lọc thì tạo ra những quy tắc khác hẳn nhau, tức là thêm lần thử thật. Muốn bớt nguy hiểm thì cắt số loại tham số trước, rồi mới tới bước nhảy.</p>
+<div class="cited"><aside><p id="ev-6"><b>6</b> <span>Sweep trên giá ngẫu nhiên cũng ra một vùng tham số đẹp và liền nhau.</span> Mô phỏng, cố định seed; kế hoạch viết trước khi chạy. 500 đường giá ngẫu nhiên cho số trung bình; bản đồ lấy từ đường có Sharpe tốt nhất gần mức trung bình nhất trong 200 đường. <a href="../ledger/#C-sweep-plateau">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Sweep còn một chỗ dễ lừa hơn cả con số cao nhất, là cái bản đồ. Lời khuyên quen thuộc là đừng chọn một ô đẹp đứng lẻ loi, hãy tìm cả một vùng cùng đẹp. Hình dưới là bản đồ của hai đường trung bình, cũng trên giá ngẫu nhiên.<sup class="ev"><a href="#ev-6" title="Sweep trên giá ngẫu nhiên cũng ra một vùng tham số đẹp và liền nhau">6</a></sup></p>
+</div><figure class="pic"><img src="hinh-sweep.vi.svg" alt="Bản đồ Sharpe của các cặp đường trung bình trên giá ngẫu nhiên: phần lớn ô màu xanh và liền thành vùng lớn"><figcaption>Mỗi ô là một cặp đường trung bình, long khi đường ngắn nằm trên đường dài. Giá ngẫu nhiên, năm năm. Ô viền đen có Sharpe cao nhất. Đây là đường giá có kết quả gần mức trung bình nhất trong 200 đường tạo ra.</figcaption></figure>
+<p>Vùng xanh liền một mảng lớn, mà không có ý nghĩa gì cả. Các cặp tham số gần nhau giữ gần như cùng những phiên, nên một đoạn giá may mắn sẽ tô xanh cả một vùng. Riêng đường giá này, ô được chọn còn lời tiếp ở năm sau, với Sharpe khoảng 1. Đó cũng là may, vì tính trên 500 đường giá thì năm sau trung bình bằng không, và nó cho thấy qua được thêm một năm chưa nói lên nhiều.</p>
+<p>Sweep vẫn có ích nếu dùng để hiểu ý tưởng thay vì để tìm con số đẹp nhất.</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>Dùng sweep để</th>
+<th>Thì đọc gì</th>
+<th>Đừng làm gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Biết ngưỡng của may rủi</td>
+<td>Sharpe tốt nhất khi sweep đúng lưới đó trên dữ liệu xáo trộn</td>
+<td>So với mốc 1 chung chung</td>
+</tr>
+<tr>
+<td>Xem ý tưởng có phụ thuộc vào một con số không</td>
+<td>Trung vị của cả bản đồ, tỷ lệ ô có lời sau phí</td>
+<td>Báo cáo ô tốt nhất</td>
+</tr>
+<tr>
+<td>Hiểu cơ chế</td>
+<td>Hình dạng có đúng như lý do dự đoán không</td>
+<td>Nghĩ ra lý do sau khi thấy hình</td>
+</tr>
+<tr>
+<td>Chọn tham số để chạy</td>
+<td>Giá trị ở giữa vùng, hoặc trung bình vài giá trị</td>
+<td>Lấy đỉnh rồi sweep tiếp quanh đỉnh</td>
+</tr>
+</tbody>
+</table></div><div class="cited"><aside><p id="ev-7"><b>7</b> <span>Chỉ riêng may rủi tạo ra Sharpe cao tới đâu là tùy số lần thử và số năm dữ liệu.</span> Giá trị lớn nhất trung bình của n số ngẫu nhiên phân phối chuẩn, chia cho căn bậc hai số năm; lặp 20.000 lần. <a href="../ledger/#C-noise-tries-years">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Ngưỡng của may rủi phải biết trước tiên, vì Sharpe bao nhiêu thì đáng để ý còn tùy đã thử bao nhiêu lần và có mấy năm dữ liệu. Bảng sau là mức mà riêng may rủi đã tạo ra được.<sup class="ev"><a href="#ev-7" title="Chỉ riêng may rủi tạo ra Sharpe cao tới đâu là tùy số lần thử và số năm dữ liệu">7</a></sup></p>
+</div><div class="tablewrap"><table><thead>
+<tr>
+<th>Số lần thử độc lập</th>
+<th>1 năm</th>
+<th>3 năm</th>
+<th>5 năm</th>
+<th>10 năm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>1,5</td>
+<td>0,9</td>
+<td>0,7</td>
+<td>0,5</td>
+</tr>
+<tr>
+<td>50</td>
+<td>2,2</td>
+<td>1,3</td>
+<td>1,0</td>
+<td>0,7</td>
+</tr>
+<tr>
+<td>200</td>
+<td>2,7</td>
+<td>1,6</td>
+<td>1,2</td>
+<td>0,9</td>
+</tr>
+<tr>
+<td>1.000</td>
+<td>3,2</td>
+<td>1,9</td>
+<td>1,4</td>
+<td>1,0</td>
+</tr>
+</tbody>
+</table></div><p>Khó ở chỗ không ai biết chắc mình đang ở hàng nào. Các tổ hợp trong một lưới giống nhau nên phải đếm ít đi: lưới 1.080 tổ hợp ở trên chỉ tương đương khoảng 50 lần thử. Nhưng cũng có những lần thử không nằm trong lưới nào nên lại đếm thiếu. Bỏ năm 2020 ra vì bất thường, chuyển sang khung 15 phút vì &quot;nó hợp hơn&quot;, thêm stop loss cho an toàn, đổi thước đo từ lợi nhuận sang Sharpe, lần nào cũng là một lần chọn sau khi đã nhìn thấy kết quả.</p>
+<div class="cited"><aside><p id="ev-8"><b>8</b> <span>Các tác giả nghiên cứu về backtest overfitting coi một holdout đơn lẻ là không đáng tin, một phần vì người làm đã biết giai đoạn đó diễn ra thế nào.</span> Bailey, Borwein, López de Prado và Zhu, The Probability of Backtest Overfitting; phần so sánh với các cách khác, bản của tác giả. <a href="../ledger/#C-holdout-limits">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Trí nhớ là chỗ khó nhất. Người làm lâu năm đã biết 2022 giảm sâu, nên bộ lọc trend họ nghĩ ra ít nhiều đã được dò trên năm đó, dù chưa chạy dòng code nào. Các tác giả của một nghiên cứu về backtest overfitting coi đây là một trong những lý do không nên dựa vào một holdout đơn lẻ.<sup class="ev"><a href="#ev-8" title="Các tác giả nghiên cứu về backtest overfitting coi một holdout đơn lẻ là không đáng tin, một phần vì người làm đã biết giai đoạn đó diễn ra thế nào">8</a></sup> Nhờ AI gợi ý chiến lược thì theo mình cũng vậy, vì mô hình đã đọc rất nhiều bài viết về chính những năm đó.</p>
+</div><p>Đếm vừa thừa vừa thiếu như vậy thì đo thẳng đáng tin hơn: để máy tự cho biết cách dò của mình tạo ra được bao nhiêu từ chỗ không có gì.</p>
 <h2 id="nhận-ra-khi-trong-tay-chỉ-có-một-backtest">Nhận ra khi trong tay chỉ có một backtest</h2>
 <p>Dấu hiệu rõ nhất là kết quả tụt hẳn trên dữ liệu chưa dùng. Nhưng thấy được dấu hiệu đó thì phần dữ liệu để riêng cũng đã mở mất rồi, nên có cách nào biết sớm hơn thì tốt hơn.</p>
-<div class="cited"><aside><p id="ev-2"><b>2</b> <span>Cùng cách dò đó trên lợi nhuận đã xáo trộn tìm được gần bằng trên dữ liệu thật.</span> VN30F1M, mỗi phiên một mức lợi nhuận từ giá đầu tới giá cuối phần khớp lệnh liên tục, 10/2018 đến 12/2026, phí 0,71 điểm mỗi lệnh. Dò trên dữ liệu tới hết 2022 với cả 96 điều kiện; mỗi lần xáo trộn đều dò lại từ đầu. <a href="../ledger/#C-overfit-shuffle">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Cách nên thử đầu tiên là xáo trộn. Giữ nguyên các điều kiện, đem lợi nhuận của các phiên tráo ngẫu nhiên cho nhau, rồi chạy lại toàn bộ quá trình dò. Sau khi tráo thì không còn quy luật nào để tìm, nên Sharpe thu được là phần do việc dò tạo ra. Mình làm vậy 300 lần, lần này cho dùng cả danh sách điều kiện.<sup class="ev"><a href="#ev-2" title="Cùng cách dò đó trên lợi nhuận đã xáo trộn tìm được gần bằng trên dữ liệu thật">2</a></sup></p>
+<div class="cited"><aside><p id="ev-9"><b>9</b> <span>Cùng cách dò đó trên lợi nhuận đã xáo trộn tìm được gần bằng trên dữ liệu thật.</span> VN30F1M, mỗi phiên một mức lợi nhuận từ giá đầu tới giá cuối phần khớp lệnh liên tục, 10/2018 đến 12/2026, phí 0,71 điểm mỗi lệnh. Dò trên dữ liệu tới hết 2022 với cả 96 điều kiện; mỗi lần xáo trộn đều dò lại từ đầu. <a href="../ledger/#C-overfit-shuffle">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Cách đo đó là xáo trộn. Giữ nguyên các điều kiện, đem lợi nhuận của các phiên tráo ngẫu nhiên cho nhau, rồi chạy lại toàn bộ quá trình dò. Sau khi tráo thì không còn quy luật nào để tìm, nên Sharpe thu được là phần do việc dò tạo ra. Mình quay lại quy tắc VN30F1M ở đầu bài, cho dùng cả danh sách điều kiện, và làm vậy 300 lần.<sup class="ev"><a href="#ev-9" title="Cùng cách dò đó trên lợi nhuận đã xáo trộn tìm được gần bằng trên dữ liệu thật">9</a></sup></p>
 </div><figure class="bars"><div class="row"><span class="lab">Dữ liệu thật</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:93.18%"></i></span><span class="val">1,64</span></span></div><div class="row"><span class="lab">Xáo trộn, trung bình</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:78.98%"></i></span><span class="val">1,39</span></span></div><div class="row"><span class="lab">Xáo trộn, 5% cao nhất</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:100.00%"></i></span><span class="val">1,76</span></span></div><figcaption>Sharpe sau khi thêm sáu điều kiện, VN30F1M từ 2018 đến 2022. Dữ liệu xáo trộn không còn quy luật nào.</figcaption></figure><p>Đứng một mình thì 1,64 trông đáng để làm tiếp. Đặt cạnh 1,39 của dữ liệu vô nghĩa thì nó không còn nói lên điều gì, vì cứ khoảng mười lần xáo trộn lại có một lần đạt bằng hoặc hơn. Xáo trộn xong thì phải <strong>dò lại từ đầu</strong>. Nếu chỉ lấy chiến lược đã chọn xong đem chấm trên dữ liệu xáo trộn thì nó sẽ thua, và mình lại càng tin nhầm.</p>
-<p>Phép thử này cũng chỉ loại được chứ không chứng nhận được. Nếu mình dừng ở hai điều kiện thì quy tắc đã qua: chỉ 2% số lần xáo trộn đạt tới, vậy mà từ 2023 Sharpe của nó còn 0,09.<sup class="ev"><a href="#ev-2" title="Cùng cách dò đó trên lợi nhuận đã xáo trộn tìm được gần bằng trên dữ liệu thật">2</a></sup></p>
 <pre><code class="language-python">import numpy as np
 rng = np.random.default_rng(7)
 
@@ -75,15 +187,133 @@ def shuffle_test(search, signals, returns, n=300):
     return real, fake.mean(), (fake &gt;= real).mean()
 </code></pre>
 <p>Số cuối cùng trong đoạn code là tỷ lệ lần xáo trộn đạt bằng hoặc hơn kết quả thật, càng nhỏ càng tốt. Đoạn code này dùng được khi mỗi dòng là một lệnh hoặc một phiên riêng biệt. Nếu các lệnh chồng lên nhau nhiều ngày thì phải xáo trộn theo từng khối.</p>
-<div class="cited"><aside><p id="ev-3"><b>3</b> <span>Một quy tắc bị overfit sống nhờ vài phiên, nhưng nhích tham số thì hầu như không đổi.</span> VN30F1M, mỗi phiên một mức lợi nhuận từ giá đầu tới giá cuối phần khớp lệnh liên tục, 10/2018 đến 12/2026, phí 0,71 điểm mỗi lệnh. Quy tắc tìm được với cả 96 điều kiện, giữ sáu; mỗi ngưỡng nhích 5 điểm phân vị về mỗi phía. <a href="../ledger/#C-overfit-checks">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Nhìn vào danh sách lệnh cũng thấy được nhiều. Sau sáu điều kiện, quy tắc của mình chỉ còn 40 lệnh trong hơn bốn năm, và năm phiên tốt nhất đóng góp khoảng một nửa tiền lời.<sup class="ev"><a href="#ev-3" title="Một quy tắc bị overfit sống nhờ vài phiên, nhưng nhích tham số thì hầu như không đổi">3</a></sup> Bộ lọc nào nghe cũng có lý, nhưng gộp lại thì chúng chỉ đang khoanh vùng mấy phiên may mắn đó.</p>
-</div><p>Có một phép thử hay được khuyên mà ở đây lại không bắt được lỗi, là nhích nhẹ từng tham số. Bình thường thì nó có ích: nếu trung bình 20 phiên có lời mà 19 và 21 đều lỗ thì con số 20 rất đáng ngờ. Mình nhích từng ngưỡng lên xuống một chút, Sharpe trung bình vẫn còn 1,54.<sup class="ev"><a href="#ev-3" title="Một quy tắc bị overfit sống nhờ vài phiên, nhưng nhích tham số thì hầu như không đổi">3</a></sup> Các ngưỡng gần nhau chọn ra gần như cùng một nhóm phiên, nên cùng đẹp hoặc cùng xấu. Vậy tham số nhạy thì nên nghi, còn tham số ổn định chưa phải là bằng chứng.</p>
-<h2 id="tránh-thì-phải-tránh-từ-trước-khi-mở-dữ-liệu">Tránh thì phải tránh từ trước khi mở dữ liệu</h2>
-<p>Khi đã có một backtest đẹp trong tay thì rất khó công bằng với nó. Phần lớn việc phòng overfitting vì vậy nằm ở đầu quá trình.</p>
-<p>Trước hết là giữ chiến lược nhỏ. Hai hoặc ba điều kiện, mỗi điều kiện có lý do viết được thành câu trước khi xem kết quả, tham số dò theo bước thưa. Dò 10, 20, 50 phiên là hỏi xem ngắn, vừa hay dài thì hợp hơn. Dò từng phiên một từ 5 tới 200 là đang tìm con số may mắn nhất. Khi vài giá trị cạnh nhau cho kết quả ngang nhau, nên lấy giá trị ở giữa vùng đó thay vì lấy đỉnh. Với một điều kiện thêm vào sau khi đã xem lệnh lỗ, câu cần hỏi là nếu chưa thấy những lệnh đó thì mình có nghĩ ra nó không.</p>
-<p>Cũng cần đủ lệnh so với số thứ đã chỉnh. Mình không có một tỷ lệ chuẩn để đưa ra, nhưng một bộ lọc bỏ đi chín phần mười số lệnh thì gần như chắc chắn cần thêm dữ liệu, chứ không cần thêm bộ lọc.</p>
-<div class="cited"><aside><p id="ev-4"><b>4</b> <span>Chiến lược nhiễu đẹp nhất trong nhiều cái trông rất ổn suốt năm năm, rồi năm sau chẳng còn gì.</span> Mô phỏng trên lợi nhuận ngày ngẫu nhiên, 252 ngày mỗi năm, lặp 500 lần, cố định seed. Kế hoạch viết trước khi chạy; script nằm trong gói tải về của bài. <a href="../ledger/#C-noise-best-of-many">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Rồi ghi lại mọi lần thử. Dù không chỉnh gì ở từng chiến lược, chỉ cần thử nhiều chiến lược rồi giữ cái tốt nhất thì cũng là overfitting.<sup class="ev"><a href="#ev-4" title="Chiến lược nhiễu đẹp nhất trong nhiều cái trông rất ổn suốt năm năm, rồi năm sau chẳng còn gì">4</a></sup> Chuyện đó mình viết trong bài <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin</a>.</p>
-</div><p>Sau cùng, để riêng một phần dữ liệu và chỉ mở một lần, cho một chiến lược đã chốt. Walk-forward, tức là dò trên một đoạn rồi chấm trên đoạn kế tiếp và trượt dần, dùng dữ liệu tiết kiệm hơn. Nhưng nếu xem kết quả walk-forward xong lại quay về sửa quy tắc thì nó cũng thành dữ liệu để dò. Dữ liệu duy nhất không ai dò trước được là dữ liệu chưa xảy ra, nên bước cuối vẫn là forward test, như trong <a href="../quy-trinh-kiem-chung-chien-luoc-giao-dich/">quy trình kiểm chứng</a>.</p>
-<p>Làm đủ những việc này thì backtest sẽ xấu đi. Sharpe thấp hơn, ít bộ lọc hơn, và những đoạn lỗ mà mình biết thừa cách né vẫn nằm nguyên trên đường vốn. Đó là cái giá để con số còn lại gần với những gì sẽ gặp sau này hơn.</p>
+<p>Phép thử này chỉ loại được chứ không chứng nhận được. Nếu mình dừng ở hai điều kiện thì quy tắc đã qua: chỉ 2% số lần xáo trộn đạt tới, vậy mà từ 2023 Sharpe của nó còn 0,09.<sup class="ev"><a href="#ev-9" title="Cùng cách dò đó trên lợi nhuận đã xáo trộn tìm được gần bằng trên dữ liệu thật">9</a></sup> Quy tắc hai điều kiện là khá đơn giản rồi, nên đây cũng là ví dụ cho giới hạn của sự đơn giản.</p>
+<div class="cited"><aside><p id="ev-10"><b>10</b> <span>Dò lại nhiều lần ngay trong phần dữ liệu cũ và chấm ở phần chừa ra thì gần sát kết quả về sau.</span> Mô phỏng, cố định seed; kế hoạch viết trước khi chạy. Năm khối liên tiếp, dò lại toàn bộ trên bốn khối rồi chấm trên khối thứ năm. Lặp 300 lần. <a href="../ledger/#C-overfit-inner-check">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Cách thứ hai là chia chính phần dữ liệu cũ thành năm khối, dò lại toàn bộ trên bốn khối rồi chấm trên khối còn lại, xoay vòng cho đủ năm lần. Trong mô phỏng có gài edge, quy tắc sáu điều kiện khoe Sharpe 1,93, còn trung bình ở các khối chừa ra chỉ 0,42, khá sát với 0,33 thu được về sau.<sup class="ev"><a href="#ev-10" title="Dò lại nhiều lần ngay trong phần dữ liệu cũ và chấm ở phần chừa ra thì gần sát kết quả về sau">10</a></sup> Con số này xấu hơn nhiều nhưng gần sự thật hơn, và chưa phải đụng tới holdout. Thị trường thật còn đổi tính theo thời gian, thứ mà mô phỏng không có, nên ngoài đời nó vẫn hơi lạc quan.</p>
+</div><div class="cited"><aside><p id="ev-11"><b>11</b> <span>Một quy tắc bị overfit sống nhờ vài phiên, nhưng nhích tham số thì hầu như không đổi.</span> VN30F1M, mỗi phiên một mức lợi nhuận từ giá đầu tới giá cuối phần khớp lệnh liên tục, 10/2018 đến 12/2026, phí 0,71 điểm mỗi lệnh. Quy tắc tìm được với cả 96 điều kiện, giữ sáu; mỗi ngưỡng nhích 5 điểm phân vị về mỗi phía. <a href="../ledger/#C-overfit-checks">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Nhìn vào danh sách lệnh cũng thấy được nhiều. Sau sáu điều kiện, quy tắc VN30F1M chỉ còn 40 lệnh trong hơn bốn năm, và năm phiên tốt nhất đóng góp khoảng một nửa tiền lời.<sup class="ev"><a href="#ev-11" title="Một quy tắc bị overfit sống nhờ vài phiên, nhưng nhích tham số thì hầu như không đổi">11</a></sup> Bộ lọc nào nghe cũng có lý, nhưng gộp lại thì chúng chỉ đang khoanh vùng mấy phiên may mắn đó.</p>
+</div><p>Riêng cách nhích nhẹ từng tham số thì ở đây không bắt được lỗi. Mình nhích từng ngưỡng lên xuống một chút, Sharpe trung bình vẫn còn 1,54.<sup class="ev"><a href="#ev-11" title="Một quy tắc bị overfit sống nhờ vài phiên, nhưng nhích tham số thì hầu như không đổi">11</a></sup> Lý do giống hệt vùng xanh trên bản đồ. Tham số nhạy thì nên nghi, còn tham số ổn định chưa phải là bằng chứng.</p>
+<p>Không phép thử nào đủ một mình, vì mỗi cái mù ở một chỗ khác nhau.</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>Phép thử</th>
+<th>Bắt được</th>
+<th>Bỏ sót</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xáo trộn rồi dò lại</td>
+<td>Phần Sharpe do việc dò tạo ra</td>
+<td>Look-ahead, và quy tắc lọt nhờ may</td>
+</tr>
+<tr>
+<td>Chia khối, dò lại từng khối</td>
+<td>Cách dò không mang sang dữ liệu khác được</td>
+<td>Những lần thử không ghi lại</td>
+</tr>
+<tr>
+<td>Bỏ vài phiên tốt nhất</td>
+<td>Kết quả sống nhờ vài lệnh</td>
+<td>Dễ loại oan chiến lược trend, vốn kiếm từ ít lệnh lớn</td>
+</tr>
+<tr>
+<td>Nhích tham số</td>
+<td>Con số đẹp đứng lẻ loi</td>
+<td>Cả vùng cùng may</td>
+</tr>
+<tr>
+<td>Thử ở thị trường khác</td>
+<td>Quy tắc chỉ vừa một mẫu</td>
+<td>Edge có lý do riêng ở một thị trường</td>
+</tr>
+<tr>
+<td>Holdout, mở một lần</td>
+<td>Cả những lỗi chưa nghĩ ra</td>
+<td>Ngắn quá thì kết luận sai</td>
+</tr>
+</tbody>
+</table></div><h2 id="tránh-thì-phải-tránh-từ-trước-khi-mở-dữ-liệu">Tránh thì phải tránh từ trước khi mở dữ liệu</h2>
+<p>Khi đã có một backtest đẹp trong tay thì rất khó công bằng với nó. Phần lớn việc phòng overfitting vì vậy nằm ở đầu quá trình: viết ra trước sẽ dò gì, và kết quả phải vượt qua cái gì. Mẫu dưới đây điền mất vài phút, trước khi bấm chạy sweep.</p>
+<pre><code class="language-prompt">Quy tắc, một câu: ____
+Ai trả tiền cho edge này, vì sao: ____
+Tham số sẽ dò, và từng giá trị: ____
+Thứ chốt sẵn, không dò: ____
+Tổng số tổ hợp, tính cả lần thử trước: ____
+Thước đo duy nhất: ____
+Sharpe tốt nhất trên dữ liệu xáo trộn: ____
+Holdout: từ ngày nào, mở mấy lần rồi: ____
+Bỏ ý tưởng nếu: ____
+</code></pre>
+<p>Mình khuyên giữ ở hai hoặc ba điều kiện, và dò tham số theo bước thưa. Dò 10, 20, 50 phiên là hỏi xem ngắn, vừa hay dài thì hợp hơn. Với một điều kiện thêm vào sau khi đã xem lệnh lỗ, câu cần hỏi là nếu chưa thấy những lệnh đó thì mình có nghĩ ra nó không. Cũng cần đủ lệnh so với số thứ đã chỉnh. Mình không có một tỷ lệ chuẩn để đưa ra, nhưng một bộ lọc bỏ đi chín phần mười số lệnh thì gần như chắc chắn cần thêm dữ liệu, chứ không cần thêm bộ lọc.</p>
+<div class="cited"><aside><p id="ev-12"><b>12</b> <span>Chiến lược nhiễu đẹp nhất trong nhiều cái trông rất ổn suốt năm năm, rồi năm sau chẳng còn gì.</span> Mô phỏng trên lợi nhuận ngày ngẫu nhiên, 252 ngày mỗi năm, lặp 500 lần, cố định seed. Kế hoạch viết trước khi chạy; script nằm trong gói tải về của bài. <a href="../ledger/#C-noise-best-of-many">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Mọi lần thử đều phải ghi lại, vì thử nhiều chiến lược rồi giữ cái tốt nhất cũng là overfitting, dù không chỉnh gì ở từng cái.<sup class="ev"><a href="#ev-12" title="Chiến lược nhiễu đẹp nhất trong nhiều cái trông rất ổn suốt năm năm, rồi năm sau chẳng còn gì">12</a></sup> Chuyện đó mình viết trong bài <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin</a>.</p>
+</div><div class="cited"><aside><p id="ev-13"><b>13</b> <span>Một hai năm holdout hay cho kết luận sai.</span> Xấp xỉ phân phối chuẩn, sai số chuẩn của Sharpe năm lấy bằng một chia căn bậc hai số năm. <a href="../ledger/#C-short-holdout">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Sau cùng là holdout, mở một lần, cho một chiến lược đã chốt. Bước này không bỏ được, nhưng holdout ngắn thì cho kết luận rất yếu.<sup class="ev"><a href="#ev-13" title="Một hai năm holdout hay cho kết luận sai">13</a></sup></p>
+</div><div class="tablewrap"><table><thead>
+<tr>
+<th>Độ dài holdout</th>
+<th>Chiến lược tốt (Sharpe thật bằng 1) mà vẫn lỗ</th>
+<th>Chiến lược vô dụng mà Sharpe từ 0,5 trở lên</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 năm</td>
+<td>16%</td>
+<td>31%</td>
+</tr>
+<tr>
+<td>2 năm</td>
+<td>8%</td>
+<td>24%</td>
+</tr>
+<tr>
+<td>3 năm</td>
+<td>4%</td>
+<td>19%</td>
+</tr>
+<tr>
+<td>5 năm</td>
+<td>1%</td>
+<td>13%</td>
+</tr>
+</tbody>
+</table></div><p>Walk-forward, tức là dò trên một đoạn rồi chấm trên đoạn kế tiếp và trượt dần, dùng dữ liệu tiết kiệm hơn. Nhưng nếu xem kết quả walk-forward xong lại quay về sửa quy tắc thì nó cũng thành dữ liệu để dò. Dữ liệu duy nhất không ai dò trước được là dữ liệu chưa xảy ra, nên bước cuối vẫn là forward test, như trong <a href="../quy-trinh-kiem-chung-chien-luoc-giao-dich/">quy trình kiểm chứng</a>.</p>
+<h2 id="tới-lúc-chạy-mà-vẫn-hỏng">Tới lúc chạy mà vẫn hỏng</h2>
+<p>Cẩn thận tới đâu thì vẫn có chiến lược hỏng khi ra dữ liệu mới. Lúc đó đổ cho overfitting rất dễ, nhưng mỗi nguyên nhân cần cách sửa khác nhau. Bảng này là cách mình đoán trước khi đi kiểm tra, không phải quy luật.</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>Thấy gì</th>
+<th>Nghi trước</th>
+<th>Kiểm tra bằng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hỏng ngay khi sang dữ liệu mới</td>
+<td>Overfitting</td>
+<td>Xáo trộn rồi dò lại</td>
+</tr>
+<tr>
+<td>Chạy tốt một thời gian rồi yếu dần</td>
+<td>Edge phai, hoặc regime đã đổi</td>
+<td>Tách kết quả theo năm, xem các chiến lược cùng loại</td>
+</tr>
+<tr>
+<td>Đẹp khó tin ở cả hai phần dữ liệu</td>
+<td>Look-ahead</td>
+<td>Lùi signal một phiên</td>
+</tr>
+<tr>
+<td>Backtest trên dữ liệu mới vẫn tốt, lệnh thật thì xấu</td>
+<td>Slippage, phí</td>
+<td>So giá khớp thật với giá trong backtest</td>
+</tr>
+<tr>
+<td>Mới lỗ vài chục lệnh</td>
+<td>Chưa kết luận được</td>
+<td>So với khoảng kết quả đã viết trước</td>
+</tr>
+</tbody>
+</table></div><div class="cited"><aside><p id="ev-14"><b>14</b> <span>Sổ forward rất lâu mới cho thấy edge đã mất.</span> 20.000 chiến lược giả lập. Edge trong backtest bằng 0,15 độ lệch chuẩn mỗi lệnh (t khoảng 3 trên 400 lệnh) rồi biến mất. Ngưỡng dừng là mức drawdown mà chiến lược còn edge chỉ vượt qua 5% số lần. <a href="../ledger/#C-forward-slow">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Vài chục lệnh lỗ là lúc dễ sửa bậy nhất. Trong một mô phỏng mình làm trước đây, sau 20 lệnh thì một phần tư số chiến lược còn tốt vẫn đang lỗ.<sup class="ev"><a href="#ev-14" title="Sổ forward rất lâu mới cho thấy edge đã mất">14</a></sup> Sửa quy tắc vào lúc đó chính là overfit vào hai mươi lệnh vừa rồi.</p>
+</div><p>Quy tắc VN30F1M ở đầu bài thì không cần tới bảng này, vì có thể loại từ trước: dữ liệu xáo trộn cho ra kết quả gần bằng, và khoảng một nửa tiền lời nằm trong năm phiên. Làm đủ những bước ấy thì backtest nào cũng xấu đi: Sharpe thấp hơn, ít bộ lọc hơn, và những đoạn lỗ mà mình biết thừa cách né vẫn nằm nguyên trên đường vốn. Đó là cái giá để con số còn lại gần với những gì sẽ gặp sau này hơn.</p>
 </div>
 <aside class="ask"><h2>Hỏi bạn đọc</h2><p>Chiến lược của bạn có bao nhiêu điều kiện, và điều kiện nào được thêm vào sau khi đã xem backtest?</p>
 </aside></div>

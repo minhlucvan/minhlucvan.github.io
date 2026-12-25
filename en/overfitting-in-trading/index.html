@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What is overfitting in trading, and how do you avoid it?</title>
-<meta name="description" content="Overfitting is when a strategy memorises the luck in old data, so the backtest looks good and new data breaks it. The cheapest way to spot it is to shuffle the data and run your whole parameter search again.">
+<meta name="description" content="Overfitting is when a strategy memorises the luck in old data, so the backtest looks good and new data breaks it. This post covers why a simple edge deserves more trust, what makes parameter sweeps dangerous, and what each test catches and misses.">
 <meta property="og:title" content="What is overfitting in trading, and how do you avoid it?">
-<meta property="og:description" content="Overfitting is when a strategy memorises the luck in old data, so the backtest looks good and new data breaks it. The cheapest way to spot it is to shuffle the data and run your whole parameter search again.">
+<meta property="og:description" content="Overfitting is when a strategy memorises the luck in old data, so the backtest looks good and new data breaks it. This post covers why a simple edge deserves more trust, what makes parameter sweeps dangerous, and what each test catches and misses.">
 <meta property="og:site_name" content="The Solo Quant">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_US">
 <meta name="robots" content="max-image-preview:large">
 <meta name="google-site-verification" content="AYrQxWs_HVjciAcaRntGKkKWUL1UUP0igblLdlPh4zs">
 <meta property="article:published_time" content="2026-12-25T12:36:00+07:00">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "What is overfitting in trading, and how do you avoid it?", "description": "Overfitting is when a strategy memorises the luck in old data, so the backtest looks good and new data breaks it. The cheapest way to spot it is to shuffle the data and run your whole parameter search again.", "abstract": "It is memorising the luck in old data. Shuffling the data and repeating the whole search is the cheapest way to spot it.", "url": "https://minhlucvan.github.io/en/overfitting-in-trading/", "mainEntityOfPage": "https://minhlucvan.github.io/en/overfitting-in-trading/", "inLanguage": "en", "datePublished": "2026-12-25T12:36:00+07:00", "dateModified": "2026-12-25T12:36:00+07:00", "articleSection": "Quant", "image": "https://minhlucvan.github.io/static/share.en.png", "author": {"@type": "Person", "name": "Minh Luc Van", "url": "https://minhlucvan.github.io/en/about/"}, "publisher": {"@type": "Organization", "name": "The Solo Quant", "url": "https://minhlucvan.github.io/", "logo": "https://minhlucvan.github.io/static/icon-180.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Quant", "item": "https://minhlucvan.github.io/en/quant/"}, {"@type": "ListItem", "position": 2, "name": "What is overfitting in trading, and how do you avoid it?"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "What is overfitting in trading, and how do you avoid it?", "description": "Overfitting is when a strategy memorises the luck in old data, so the backtest looks good and new data breaks it. This post covers why a simple edge deserves more trust, what makes parameter sweeps dangerous, and what each test catches and misses.", "abstract": "It is memorising the luck in old data. More conditions, and more kinds of settings to search, make it more likely.", "url": "https://minhlucvan.github.io/en/overfitting-in-trading/", "mainEntityOfPage": "https://minhlucvan.github.io/en/overfitting-in-trading/", "inLanguage": "en", "datePublished": "2026-12-25T12:36:00+07:00", "dateModified": "2026-12-25T12:36:00+07:00", "articleSection": "Quant", "image": "https://minhlucvan.github.io/static/share.en.png", "author": {"@type": "Person", "name": "Minh Luc Van", "url": "https://minhlucvan.github.io/en/about/"}, "publisher": {"@type": "Organization", "name": "The Solo Quant", "url": "https://minhlucvan.github.io/", "logo": "https://minhlucvan.github.io/static/icon-180.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Quant", "item": "https://minhlucvan.github.io/en/quant/"}, {"@type": "ListItem", "position": 2, "name": "What is overfitting in trading, and how do you avoid it?"}]}]}</script>
 <meta property="og:image" content="https://minhlucvan.github.io/static/share.en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -48,23 +48,135 @@
 <header class="wrap title">
   <p class="where"><a href="../quant/">Quant</a> <a class="quiet" href="../quant/#not-fooling-yourself">Don&#39;t fool yourself, part 6</a></p>
   <h1>What is overfitting in trading, and how do you avoid it?</h1>
-  <p class="abstract">Overfitting is when a strategy memorises the luck in old data, so the backtest looks good and new data breaks it. The cheapest way to spot it is to shuffle the data and run your whole parameter search again.</p>
-  <p class="by"><span>Minh Luc Van</span> <time datetime="2026-12-25T12:36:00+07:00">25 December 2026</time> <span>5 min read</span> <a href="../../overfitting-la-gi/" hreflang="vi">The Vietnamese version is the original</a><br>This article shares my personal views. It is not investment advice or a recommendation to buy or sell. Past results do not predict future ones.</p>
+  <p class="abstract">Overfitting is when a strategy memorises the luck in old data, so the backtest looks good and new data breaks it. This post covers why a simple edge deserves more trust, what makes parameter sweeps dangerous, and what each test catches and misses.</p>
+  <p class="by"><span>Minh Luc Van</span> <time datetime="2026-12-25T12:36:00+07:00">25 December 2026</time> <span>14 min read</span> <a href="../../overfitting-la-gi/" hreflang="vi">The Vietnamese version is the original</a><br>This article shares my personal views. It is not investment advice or a recommendation to buy or sell. Past results do not predict future ones.</p>
 </header>
 <figure class="lead tone-plate"><div class="wrap"><div class="art" role="img" aria-label="An illustration. Black dots are old data, grey rings are new data. The blue curve passes through every black dot and the straight line does not, but the line misses the grey rings by less."><svg viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg"><path class="line" d="M60 328L1140 140"/><path class="bluel" d="M60 267L65 294L69 318L74 340L78 359L83 375L87 390L92 402L96 413L101 422L105 429L110 435L114 439L119 442L123 444L128 445L132 445L137 444L141 442L146 440L150 436L155 433L159 428L164 424L168 419L173 413L177 408L182 402L187 396L191 390L196 384L200 378L205 371L209 365L214 359L218 353L223 347L227 341L232 335L236 330L241 324L245 319L250 314L254 309L259 305L263 300L268 296L272 292L277 289L281 285L286 282L290 279L295 276L299 273L304 271L309 269L313 267L318 265L322 264L327 263L331 261L336 260L340 260L345 259L349 258L354 258L358 258L363 258L367 258L372 258L376 258L381 258L385 258L390 259L394 259L399 259L403 260L408 260L412 261L417 261L422 262L426 262L431 263L435 263L440 263L444 264L449 264L453 264L458 264L462 265L467 265L471 265L476 265L480 264L485 264L489 264L494 263L498 263L503 262L507 262L512 261L516 260L521 259L525 258L530 257L534 256L539 255L544 253L548 252L553 251L557 249L562 248L566 246L571 244L575 243L580 241L584 239L589 237L593 235L598 234L602 232L607 230L611 228L616 226L620 224L625 222L629 220L634 219L638 217L643 215L647 213L652 212L656 210L661 209L666 207L670 206L675 205L679 204L684 202L688 201L693 200L697 200L702 199L706 198L711 198L715 197L720 197L724 197L729 197L733 197L738 197L742 197L747 197L751 198L756 198L760 199L765 200L769 200L774 201L778 202L783 203L788 204L792 205L797 207L801 208L806 209L810 211L815 212L819 213L824 215L828 216L833 217L837 218L842 220L846 221L851 222L855 223L860 224L864 225L869 225L873 226L878 226L882 227L887 227L891 227L896 226L901 226L905 225L910 224L914 223L919 222L923 220L928 218L932 216L937 213L941 211L946 207L950 204L955 200L959 196L964 192L968 188L973 183L977 178L982 172L986 166L991 160L995 154L1000 148L1004 141L1009 134L1013 128L1018 121L1023 113L1027 106L1032 99L1036 92L1041 85L1045 78L1050 72L1054 65L1059 60L1063 54L1068 49L1072 45L1077 41L1081 38L1086 36L1090 35L1095 35L1099 37L1104 39L1108 44L1113 50L1117 58L1122 68L1126 80L1131 95L1135 112L1140 132"/><circle cx="60" cy="267" r="10" fill="var(--c-ink)"/><circle cx="195" cy="385" r="10" fill="var(--c-ink)"/><circle cx="330" cy="262" r="10" fill="var(--c-ink)"/><circle cx="465" cy="265" r="10" fill="var(--c-ink)"/><circle cx="600" cy="233" r="10" fill="var(--c-ink)"/><circle cx="735" cy="197" r="10" fill="var(--c-ink)"/><circle cx="870" cy="226" r="10" fill="var(--c-ink)"/><circle cx="1005" cy="140" r="10" fill="var(--c-ink)"/><circle cx="1140" cy="132" r="10" fill="var(--c-ink)"/><circle cx="128" cy="212" r="9" fill="none" stroke="var(--c-grey)" stroke-width="4"/><circle cx="262" cy="282" r="9" fill="none" stroke="var(--c-grey)" stroke-width="4"/><circle cx="398" cy="272" r="9" fill="none" stroke="var(--c-grey)" stroke-width="4"/><circle cx="532" cy="241" r="9" fill="none" stroke="var(--c-grey)" stroke-width="4"/><circle cx="668" cy="225" r="9" fill="none" stroke="var(--c-grey)" stroke-width="4"/><circle cx="802" cy="209" r="9" fill="none" stroke="var(--c-grey)" stroke-width="4"/><circle cx="938" cy="160" r="9" fill="none" stroke="var(--c-grey)" stroke-width="4"/><circle cx="1072" cy="104" r="9" fill="none" stroke="var(--c-grey)" stroke-width="4"/></svg>
 </div><figcaption class="cap">An illustration. Black dots are old data, grey rings are new data. The blue curve passes through every black dot and the straight line does not, but the line misses the grey rings by less.</figcaption></div></figure>
-<div class="wrap"><div class="body"><p>Any price history mixes two things: a little regularity that may repeat, and a lot of luck that happens once. When you build a strategy from old data you want the first and not the second. Overfitting means taking both. The strategy then describes the past very precisely, including the parts that mean nothing, and predicts badly because of it.</p>
-<p>The picture above is the simplest version. The data came from a straight line plus noise. The blue curve can bend enough to touch every dot, so its error on old data is zero. All that bending is noise, though, and when new dots arrive it misses them by more than the line does.</p>
+<div class="wrap"><div class="body"><div class="cited"><aside><p id="ev-1"><b>1</b> <span>Adding conditions lifted the backtest on VN30F1M and left almost nothing on later data.</span> VN30F1M, one return per session from first to last continuous price, October 2018 to December 2026, 0.71 points a trade. Conditions added one at a time by best Sharpe; average of 300 searches, each on a random half of 96 conditions. <a href="../ledger/#C-overfit-conditions">Recheck by 31 December 2028</a></p></aside><p>I had a computer improve a losing rule on VN30F1M, Vietnam's front-month VN30 index future, by adding one reasonable-sounding filter at a time. After a few steps the backtest had a Sharpe ratio (profit divided by volatility) above 1, which looks worth pursuing. On data the computer had never seen, almost nothing was left.<sup class="ev"><a href="#ev-1" title="Adding conditions lifted the backtest on VN30F1M and left almost nothing on later data">1</a></sup></p>
+</div><p>That is overfitting. Any price history mixes two things: a little regularity that may repeat, and a lot of luck that happens once. When you build a strategy you want the first and not the second, and overfitting takes both. The strategy then describes the past very precisely, including the parts that mean nothing, and predicts badly because of it.</p>
+<p>The picture above is the simplest version of this. The data came from a straight line plus noise. The blue curve can bend enough to touch every dot, so its error on old data is zero. All that bending is noise, though, and when new dots arrive it misses them by more than the line does.</p>
 <p>The opposite is underfitting: a model so crude that it misses the real pattern too. In trading that is the less dangerous mistake. An underfitted strategy has a poor backtest and gets dropped, while an overfitted one has the best backtest of everything you tried.</p>
 <h2 id="every-added-condition-sounds-reasonable">Every added condition sounds reasonable</h2>
-<div class="cited"><aside><p id="ev-1"><b>1</b> <span>Adding conditions lifted the backtest on VN30F1M and left almost nothing on later data.</span> VN30F1M, one return per session from first to last continuous price, October 2018 to December 2026, 0.71 points a trade. Conditions added one at a time by best Sharpe; average of 300 searches, each on a random half of 96 conditions. <a href="../ledger/#C-overfit-conditions">Recheck by 31 December 2028</a></p></aside><p>Few people set out to overfit. It usually starts with a rule that sort of works, then a filter to remove some losing trades, then a threshold nudged into place. I had a computer repeat that process on VN30F1M, Vietnam's front-month VN30 index future. The starting rule was as crude as possible: take the same side every session and hold from start to finish. Each step then added one condition, whichever raised the Sharpe ratio most (profit divided by volatility), from a list of ordinary measures such as recent returns, distance from a moving average or the width of the range. Data up to the end of 2022 was used for the search. Everything from 2023 was only for scoring.<sup class="ev"><a href="#ev-1" title="Adding conditions lifted the backtest on VN30F1M and left almost nothing on later data">1</a></sup></p>
-</div><figure class="bars"><div class="legend"><span><i class="a"></i>2018 to 2022, searched</span><span><i class="b"></i>From 2023, never used</span></div><div class="row"><span class="lab">No conditions</span><span class="pair"><span class="bar"><i class="a neg" style="left:12.15%;width:23.36%"></i></span><span class="val">−0.50</span><span class="bar"><i class="b neg" style="left:0.00%;width:35.51%"></i></span><span class="val">−0.76</span></span></div><div class="row"><span class="lab">1 condition</span><span class="pair"><span class="bar"><i class="a" style="left:35.51%;width:20.09%"></i></span><span class="val">0.43</span><span class="bar"><i class="b neg" style="left:28.04%;width:7.48%"></i></span><span class="val">−0.16</span></span></div><div class="row"><span class="lab">2 conditions</span><span class="pair"><span class="bar"><i class="a" style="left:35.51%;width:49.53%"></i></span><span class="val">1.06</span><span class="bar"><i class="b neg" style="left:35.05%;width:0.47%"></i></span><span class="val">−0.01</span></span></div><div class="row"><span class="lab">3 conditions</span><span class="pair"><span class="bar"><i class="a" style="left:35.51%;width:60.28%"></i></span><span class="val">1.29</span><span class="bar"><i class="b" style="left:35.51%;width:7.01%"></i></span><span class="val">0.15</span></span></div><div class="row"><span class="lab">6 conditions</span><span class="pair"><span class="bar"><i class="a" style="left:35.51%;width:64.49%"></i></span><span class="val">1.38</span><span class="bar"><i class="b" style="left:35.51%;width:8.88%"></i></span><span class="val">0.19</span></span></div><figcaption>Sharpe by number of conditions added, after costs. Average of 300 searches on VN30F1M, each using a random half of the list.</figcaption></figure><p>Two conditions were enough to turn a losing rule into a backtest with a Sharpe above 1. On new data almost nothing was left. The paler bars do lose less as conditions are added, but at least part of that comes from trading less: a filter that skips sessions also skips their fees, and the result drifts toward zero by itself.</p>
-<p>Searching the later half and scoring on the earlier one gives the same shape.</p>
+<p>Few people do this on purpose. It usually starts with a rule that sort of works, then a filter to remove some losing trades, then a threshold nudged into place. I had a computer repeat that process on VN30F1M. The starting rule was as crude as possible: take the same side every session and hold from start to finish. Each step then added one condition, whichever raised the Sharpe ratio most, from a list of ordinary measures such as recent returns, distance from a moving average or the width of the range. Data up to the end of 2022 was used for the search. Everything from 2023 was only for scoring.<sup class="ev"><a href="#ev-1" title="Adding conditions lifted the backtest on VN30F1M and left almost nothing on later data">1</a></sup></p>
+<figure class="bars"><div class="legend"><span><i class="a"></i>2018 to 2022, searched</span><span><i class="b"></i>From 2023, never used</span></div><div class="row"><span class="lab">No conditions</span><span class="pair"><span class="bar"><i class="a neg" style="left:12.15%;width:23.36%"></i></span><span class="val">−0.50</span><span class="bar"><i class="b neg" style="left:0.00%;width:35.51%"></i></span><span class="val">−0.76</span></span></div><div class="row"><span class="lab">1 condition</span><span class="pair"><span class="bar"><i class="a" style="left:35.51%;width:20.09%"></i></span><span class="val">0.43</span><span class="bar"><i class="b neg" style="left:28.04%;width:7.48%"></i></span><span class="val">−0.16</span></span></div><div class="row"><span class="lab">2 conditions</span><span class="pair"><span class="bar"><i class="a" style="left:35.51%;width:49.53%"></i></span><span class="val">1.06</span><span class="bar"><i class="b neg" style="left:35.05%;width:0.47%"></i></span><span class="val">−0.01</span></span></div><div class="row"><span class="lab">3 conditions</span><span class="pair"><span class="bar"><i class="a" style="left:35.51%;width:60.28%"></i></span><span class="val">1.29</span><span class="bar"><i class="b" style="left:35.51%;width:7.01%"></i></span><span class="val">0.15</span></span></div><div class="row"><span class="lab">6 conditions</span><span class="pair"><span class="bar"><i class="a" style="left:35.51%;width:64.49%"></i></span><span class="val">1.38</span><span class="bar"><i class="b" style="left:35.51%;width:8.88%"></i></span><span class="val">0.19</span></span></div><figcaption>Sharpe by number of conditions added, after costs. Average of 300 searches on VN30F1M, each using a random half of the list.</figcaption></figure><p>Two conditions were enough to turn a losing rule into a backtest with a Sharpe above 1. On new data almost nothing was left. The paler bars do lose less as conditions are added, but at least part of that comes from trading less: a filter that skips sessions also skips their fees, and the result drifts toward zero by itself. Searching the later half and scoring on the earlier one gives the same shape.</p>
+<div class="cited"><aside><p id="ev-2"><b>2</b> <span>With one true condition planted, every condition added after the first raised the backtest and lowered the later result.</span> Simulation with a fixed seed; plan written before the run. Real VN30F1M conditions, session returns shuffled, then an edge with a Sharpe of 1 added on one random condition. 300 repeats. <a href="../ledger/#C-overfit-planted-edge">Recheck by 31 December 2028</a></p></aside><p>You could object that this test is unfair, since the list may contain no real pattern to find. Real data cannot settle that, so I ran a second test where the answer is known. I shuffled the session returns to erase any old pattern, then planted an edge with a Sharpe of 1 on exactly one condition. The computer was not told which one and had to search as before.<sup class="ev"><a href="#ev-2" title="With one true condition planted, every condition added after the first raised the backtest and lowered the later result">2</a></sup></p>
+</div><figure class="bars"><div class="legend"><span><i class="a"></i>The data searched</span><span><i class="b"></i>Later data</span></div><div class="row"><span class="lab">1 condition</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:65.80%"></i></span><span class="val">1.27</span><span class="bar"><i class="b" style="left:0.00%;width:28.50%"></i></span><span class="val">0.55</span></span></div><div class="row"><span class="lab">2 conditions</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:84.46%"></i></span><span class="val">1.63</span><span class="bar"><i class="b" style="left:0.00%;width:21.76%"></i></span><span class="val">0.42</span></span></div><div class="row"><span class="lab">3 conditions</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:92.75%"></i></span><span class="val">1.79</span><span class="bar"><i class="b" style="left:0.00%;width:19.69%"></i></span><span class="val">0.38</span></span></div><div class="row"><span class="lab">6 conditions</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:100.00%"></i></span><span class="val">1.93</span><span class="bar"><i class="b" style="left:0.00%;width:17.10%"></i></span><span class="val">0.33</span></span></div><figcaption>Sharpe by number of conditions when one real edge has been planted on one condition. Simulated data, average of 300 runs.</figcaption></figure><p>The backtest improves with every condition while the later result gets worse. Even when the edge is real, more filters hurt it, because a filter chosen from noise also throws away good sessions. With a single condition the later result is only a little over half of what was planted, since the search often picks the wrong place. The test does favour simplicity: the planted edge used one condition, so a one-condition rule fits it exactly. Had the truth needed two, two would have been best. What matters is that the two bars move in opposite directions, so the darker one cannot tell you where to stop.</p>
+<h2 id="why-a-simpler-edge-deserves-more-trust">Why a simpler edge deserves more trust</h2>
+<p>If the backtest cannot tell you where to stop, you need some other reason to stop early. One reason can be counted. From the list of 96 conditions above, the number of different rules you can build grows very quickly.</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>Conditions in the rule</th>
+<th>Possible rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>96</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4,560</td>
+</tr>
+<tr>
+<td>3</td>
+<td>142,880</td>
+</tr>
+<tr>
+<td>6</td>
+<td>over 900 million</td>
+</tr>
+</tbody>
+</table></div><p>Each is another chance to match the noise. If one of 96 rules shows a Sharpe of 1, it had to be luckier than 95 others. If it is one of 143 thousand, a few rules at that level are close to inevitable. The number is the same and the evidence behind it is not.</p>
+<p>A simple rule is also easier to prove wrong. &quot;Buy when the price is above its 200-day average&quot; says something about every period and every market, so there are many places where it could fail. Add &quot;only when the range is narrow, except on Mondays, and when the three-day gain is under 2%&quot;, and any failure can be explained by a condition that was not quite met. A rule that is hard to refute because it claims so little has not been tested.</p>
+<p>Then there is the number of trades. Every filter removes some, and with fewer trades every statistic is noisier. A complicated rule therefore has more chances to be lucky and less evidence with which to find out. The two always arrive together, which in my view makes this the strongest reason.</p>
+<div class="cited"><aside><p id="ev-3"><b>3</b> <span>A published backtesting protocol asks for the reason first, a count of every combination, and simple models.</span> Arnott, Harvey and Markowitz, A Backtesting Protocol in the Era of Machine Learning, Journal of Financial Data Science, Winter 2019; full text. <a href="../ledger/#C-complexity-slippage">Recheck by 31 December 2028</a></p></aside><p>A simple edge can usually say who pays for it: someone who needs a hedge, someone forced to sell, someone slow to react. A backtesting protocol by three researchers, Harry Markowitz among them, asks for the economic reason before the data is opened, because a reason invented afterwards can be told in either direction. They also expect a larger gap between backtest and live results as models get more complex.<sup class="ev"><a href="#ev-3" title="A published backtesting protocol asks for the reason first, a count of every combination, and simple models">3</a></sup> That is professional judgement and not a measurement, but it agrees with the two charts above.</p>
+</div><div class="cited"><aside><p id="ev-4"><b>4</b> <span>Published stock predictors earned less after their sample ended, and less again after publication.</span> McLean and Pontiff, Journal of Finance, February 2016; full text. <a href="../ledger/#C-anomaly-decay">Recheck by 31 December 2028</a></p></aside><p>Simplicity is still no certificate. A one-line rule picked from five hundred one-line rules is as complex as all five hundred together; the complexity just doesn't show in the code. An edge that is easy to see is seen by many people and tends to shrink: 97 published signals for American stocks earned clearly less afterwards.<sup class="ev"><a href="#ev-4" title="Published stock predictors earned less after their sample ended, and less again after publication">4</a></sup> And some patterns really do take two or three conditions to describe. So I would not ban extra conditions. I would make each one pay: a reason written down beforehand, and a clear improvement on data that was not used to choose it.</p>
+</div><h2 id="parameter-sweeps-extra-dimensions-hurt-more-than-extra-values">Parameter sweeps: extra dimensions hurt more than extra values</h2>
+<div class="cited"><aside><p id="ev-5"><b>5</b> <span>Each new kind of setting in a sweep inflates the best result more than finer steps do.</span> Simulation with a fixed seed; plan written before the run. Random daily prices with no trend, no costs, 500 repeats. <a href="../ledger/#C-sweep-dimensions">Recheck by 31 December 2028</a></p></aside><p>A parameter sweep backtests every combination of settings and ranks them. It is so convenient that it is easy to forget each combination is another try. I ran sweeps on purely random prices, five years at a time, starting with a rule that holds while the price is above its moving average and adding one kind of setting at each step.<sup class="ev"><a href="#ev-5" title="Each new kind of setting in a sweep inflates the best result more than finer steps do">5</a></sup></p>
+</div><figure class="bars"><div class="row"><span class="lab">20 average lengths</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:35.35%"></i></span><span class="val">0.35</span></span></div><div class="row"><span class="lab">Add long or short</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:55.56%"></i></span><span class="val">0.55</span></span></div><div class="row"><span class="lab">Add a volatility filter</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:76.77%"></i></span><span class="val">0.76</span></span></div><div class="row"><span class="lab">Add a skipped weekday</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:100.00%"></i></span><span class="val">0.99</span></span></div><figcaption>Sharpe of the best combination when sweeping random prices, five years of data. Average of 500 runs, before costs.</figcaption></figure><p>In the following year all four were back around zero. The last grid has 1,080 combinations, not large by the standards of what people run, and it was enough to make a Sharpe of nearly 1 out of nothing.</p>
+<p>A finer grid does less damage. With a single setting and all 196 lengths from 5 to 200 days, the best Sharpe averaged only 0.43.<sup class="ev"><a href="#ev-5" title="Each new kind of setting in a sweep inflates the best result more than finer steps do">5</a></sup> The 180 combinations spread over three kinds of setting reached 0.76. A 50-day and a 51-day average are almost the same rule, so trying both is barely more than trying one. Changing the side or adding a filter creates rules that behave differently, and those are real extra tries. To reduce the danger, cut the number of settings first and worry about the step size second.</p>
+<div class="cited"><aside><p id="ev-6"><b>6</b> <span>A smooth area of good settings appears in a sweep of random prices too.</span> Simulation with a fixed seed; plan written before the run. 500 random price paths for the averages; the map is the path out of 200 whose best ratio is nearest the average. <a href="../ledger/#C-sweep-plateau">Recheck by 31 December 2028</a></p></aside><p>The map of results can mislead more than the top number does. The usual advice is to distrust a good cell standing alone and look for a whole region that works. The figure below maps pairs of moving averages, again on random prices.<sup class="ev"><a href="#ev-6" title="A smooth area of good settings appears in a sweep of random prices too">6</a></sup></p>
+</div><figure class="pic"><img src="hinh-sweep.en.svg" alt="Map of Sharpe ratios for pairs of moving averages on random prices: most cells are blue and form one large region"><figcaption>Each cell is a pair of moving averages, long when the short one is above the long one. Random prices, five years. The outlined cell has the highest Sharpe. This is the price path, out of 200, whose result was closest to the average.</figcaption></figure>
+<p>The blue area is large and connected, and it means nothing. Neighbouring pairs hold almost the same sessions, so one lucky stretch of prices colours a whole region. On this particular path the chosen cell went on to make money the next year too, with a Sharpe of about 1. That was also luck, since the average over 500 paths was zero, and it shows how little one more good year proves.</p>
+<p>A sweep is still useful when its purpose is to understand the idea and not to find the best number.</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>Use a sweep to</th>
+<th>Read</th>
+<th>Avoid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Know what luck can do</td>
+<td>The best Sharpe from the same grid on shuffled data</td>
+<td>Comparing with a general rule such as 1</td>
+</tr>
+<tr>
+<td>See whether the idea hangs on one number</td>
+<td>The median of the whole map, the share of cells that profit after costs</td>
+<td>Reporting the best cell</td>
+</tr>
+<tr>
+<td>Understand the mechanism</td>
+<td>Whether the shape matches the reason</td>
+<td>Finding the reason after seeing the shape</td>
+</tr>
+<tr>
+<td>Choose a setting to run</td>
+<td>A value from the middle of the region, or an average of several</td>
+<td>Taking the peak and sweeping again around it</td>
+</tr>
+</tbody>
+</table></div><div class="cited"><aside><p id="ev-7"><b>7</b> <span>How high a Sharpe ratio luck alone produces depends on the number of tries and the years of data.</span> Average largest of n normal draws divided by the square root of the years; 20,000 repeats. <a href="../ledger/#C-noise-tries-years">Recheck by 31 December 2028</a></p></aside><p>What luck can do has to be known first, because the Sharpe worth noticing depends on how many things you tried and how many years you have. This table shows what luck alone produces.<sup class="ev"><a href="#ev-7" title="How high a Sharpe ratio luck alone produces depends on the number of tries and the years of data">7</a></sup></p>
+</div><div class="tablewrap"><table><thead>
+<tr>
+<th>Independent tries</th>
+<th>1 year</th>
+<th>3 years</th>
+<th>5 years</th>
+<th>10 years</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>1.5</td>
+<td>0.9</td>
+<td>0.7</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>50</td>
+<td>2.2</td>
+<td>1.3</td>
+<td>1.0</td>
+<td>0.7</td>
+</tr>
+<tr>
+<td>200</td>
+<td>2.7</td>
+<td>1.6</td>
+<td>1.2</td>
+<td>0.9</td>
+</tr>
+<tr>
+<td>1,000</td>
+<td>3.2</td>
+<td>1.9</td>
+<td>1.4</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table></div><p>The difficulty is that nobody knows for sure which row they are in. Combinations in one grid resemble each other, so they should count for less: the 1,080 above were worth about 50 separate tries. Other tries never appear in any grid and get missed. Leaving out 2020 because it was abnormal, moving to the 15-minute chart because &quot;it suits it better&quot;, adding a stop loss to be safe, changing the measure from profit to Sharpe: each is a choice made after seeing a result.</p>
+<div class="cited"><aside><p id="ev-8"><b>8</b> <span>Researchers of backtest overfitting consider a single holdout unreliable, partly because the researcher already knows the period.</span> Bailey, Borwein, López de Prado and Zhu, The Probability of Backtest Overfitting; section on other approaches, authors&#x27; copy. <a href="../ledger/#C-holdout-limits">Recheck by 31 December 2028</a></p></aside><p>Memory is the hardest part. Someone with years of experience already knows that 2022 fell hard, so the trend filter they think of has been partly tested on that year before any code runs. The authors of a study on backtest overfitting give this as one reason not to rely on a single holdout.<sup class="ev"><a href="#ev-8" title="Researchers of backtest overfitting consider a single holdout unreliable, partly because the researcher already knows the period">8</a></sup> I think the same applies when AI suggests the strategy, since the model has read a great deal about those very years.</p>
+</div><p>With a count that is too high in one way and too low in another, it is more reliable to measure directly, and let the computer show how much your search can make out of nothing.</p>
 <h2 id="spotting-it-when-one-backtest-is-all-you-have">Spotting it when one backtest is all you have</h2>
 <p>The clearest sign is a result that collapses on unused data. By the time you see that, the data you set aside has been spent, so it helps to know sooner.</p>
-<div class="cited"><aside><p id="ev-2"><b>2</b> <span>The same search on shuffled returns found almost as much as on real ones.</span> VN30F1M, one return per session from first to last continuous price, October 2018 to December 2026, 0.71 points a trade. Fitted up to 2022 with all 96 conditions; the whole search is repeated on each shuffle. <a href="../ledger/#C-overfit-shuffle">Recheck by 31 December 2028</a></p></aside><p>The first thing to try is shuffling. Keep the conditions as they are, deal the session returns out again at random, and run the whole search from the start. After shuffling there is no pattern left to find, so whatever Sharpe comes out was created by the search. I did this 300 times, this time with the full list of conditions.<sup class="ev"><a href="#ev-2" title="The same search on shuffled returns found almost as much as on real ones">2</a></sup></p>
+<div class="cited"><aside><p id="ev-9"><b>9</b> <span>The same search on shuffled returns found almost as much as on real ones.</span> VN30F1M, one return per session from first to last continuous price, October 2018 to December 2026, 0.71 points a trade. Fitted up to 2022 with all 96 conditions; the whole search is repeated on each shuffle. <a href="../ledger/#C-overfit-shuffle">Recheck by 31 December 2028</a></p></aside><p>That measurement is shuffling. Keep the conditions as they are, deal the session returns out again at random, and run the whole search from the start. After shuffling there is no pattern left to find, so whatever Sharpe comes out was created by the search. I went back to the VN30F1M rule from the start of this post, allowed the full list of conditions, and did this 300 times.<sup class="ev"><a href="#ev-9" title="The same search on shuffled returns found almost as much as on real ones">9</a></sup></p>
 </div><figure class="bars"><div class="row"><span class="lab">Real data</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:93.18%"></i></span><span class="val">1.64</span></span></div><div class="row"><span class="lab">Shuffled, average</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:78.98%"></i></span><span class="val">1.39</span></span></div><div class="row"><span class="lab">Shuffled, top 5%</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:100.00%"></i></span><span class="val">1.76</span></span></div><figcaption>Sharpe after six added conditions, VN30F1M from 2018 to 2022. The shuffled data has no pattern left in it.</figcaption></figure><p>By itself, 1.64 looks worth pursuing. Beside the 1.39 that meaningless data gives, it says very little, since roughly one shuffle in ten did as well or better. After shuffling you have to <strong>repeat the search</strong>. Scoring only the finished strategy on shuffled data will show it losing, and leave you more convinced for the wrong reason.</p>
-<p>The test can reject a rule but not certify it. Had I stopped at two conditions, the rule would have passed: only 2% of shuffles matched it, and yet its Sharpe from 2023 was 0.09.<sup class="ev"><a href="#ev-2" title="The same search on shuffled returns found almost as much as on real ones">2</a></sup></p>
 <pre><code class="language-python">import numpy as np
 rng = np.random.default_rng(7)
 
@@ -75,15 +187,133 @@ def shuffle_test(search, signals, returns, n=300):
     return real, fake.mean(), (fake &gt;= real).mean()
 </code></pre>
 <p>The last number this returns is the share of shuffles that did at least as well as the real data. Smaller is better. The code is right when each row is a separate trade or session. If trades overlap for several days, shuffle in blocks instead.</p>
-<div class="cited"><aside><p id="ev-3"><b>3</b> <span>An overfitted rule lived on a few sessions, yet barely moved when its settings were nudged.</span> VN30F1M, one return per session from first to last continuous price, October 2018 to December 2026, 0.71 points a trade. The rule found with all 96 conditions, six kept; each threshold moved by 5 percentile points either way. <a href="../ledger/#C-overfit-checks">Recheck by 31 December 2028</a></p></aside><p>The trade list says a lot too. After six conditions my rule was down to 40 trades in just over four years, and the best five sessions made about half of the profit.<sup class="ev"><a href="#ev-3" title="An overfitted rule lived on a few sessions, yet barely moved when its settings were nudged">3</a></sup> Each filter sounded sensible, but together they were only drawing a fence around those few lucky sessions.</p>
-</div><p>One commonly recommended check failed to catch the problem here: nudging each setting a little. It is often useful. If a 20-day average makes money while 19 and 21 both lose, the 20 is suspicious. But when I moved each threshold slightly up and down, the average Sharpe was still 1.54.<sup class="ev"><a href="#ev-3" title="An overfitted rule lived on a few sessions, yet barely moved when its settings were nudged">3</a></sup> Nearby thresholds pick almost the same sessions, so they look good or bad together. A fragile setting is a reason for doubt, but a stable one is not proof.</p>
-<h2 id="most-of-the-prevention-comes-before-you-open-the-data">Most of the prevention comes before you open the data</h2>
-<p>It is hard to be fair to a good backtest once you have one. That puts most of the work at the start.</p>
-<p>First, keep the strategy small. Use two or three conditions, each with a reason you can write as a sentence before seeing results, and search settings in coarse steps. Trying 10, 20 and 50 days asks whether short, medium or long suits the idea. Trying every length from 5 to 200 looks for the luckiest number. When several neighbouring values do about equally well, take one from the middle of that region and not the peak. For a condition added after looking at losing trades, ask whether you would have thought of it without seeing them.</p>
-<p>You also need enough trades for the number of things you adjusted. I have no standard ratio to offer, but a filter that removes nine trades in ten almost certainly calls for more data and not for another filter.</p>
-<div class="cited"><aside><p id="ev-4"><b>4</b> <span>The best of many noise strategies looks good on five years and earns nothing the year after.</span> Simulation on random daily returns, 252 days a year, 500 repeats, fixed seed. Plan written before the run; the script is in the post&#x27;s download. <a href="../ledger/#C-noise-best-of-many">Recheck by 31 December 2028</a></p></aside><p>Then record every attempt. Even if no single strategy was tuned, trying many and keeping the best is overfitting as well.<sup class="ev"><a href="#ev-4" title="The best of many noise strategies looks good on five years and earns nothing the year after">4</a></sup> I wrote about that in <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a>.</p>
-</div><p>Finally, set some data aside and open it once, for one finished strategy. Walk-forward testing, which searches one stretch, scores the next and slides along, uses data more economically. But if you look at the walk-forward result and go back to change the rule, that data has joined the search too. The only data nobody can search in advance is data that has not happened yet, so the last step is still a forward test, as in <a href="../validate-a-trading-strategy/">the validation process</a>.</p>
-<p>Do all this and the backtest will look worse. The Sharpe is lower, there are fewer filters, and the losing stretches you know exactly how to dodge stay on the equity curve. In exchange, the number that remains is closer to what you will meet later.</p>
+<p>The test can reject a rule but not certify it. Had I stopped at two conditions, the rule would have passed: only 2% of shuffles matched it, and yet its Sharpe from 2023 was 0.09.<sup class="ev"><a href="#ev-9" title="The same search on shuffled returns found almost as much as on real ones">9</a></sup> Two conditions is already a fairly simple rule, so this also shows the limits of simplicity.</p>
+<div class="cited"><aside><p id="ev-10"><b>10</b> <span>Repeating the search inside the fitting data and scoring on the part left out came close to the later result.</span> Simulation with a fixed seed; plan written before the run. Five consecutive blocks, whole search repeated on four and scored on the fifth. 300 repeats. <a href="../ledger/#C-overfit-inner-check">Recheck by 31 December 2028</a></p></aside><p>The second method cuts the old data itself into five blocks, repeats the whole search on four, scores on the one left out, and rotates until each has been left out once. In the simulation with a planted edge, the six-condition rule boasted a Sharpe of 1.93, while the left-out blocks averaged 0.42, close to the 0.33 it earned later.<sup class="ev"><a href="#ev-10" title="Repeating the search inside the fitting data and scoring on the part left out came close to the later result">10</a></sup> That number is much uglier and nearer the truth, and the holdout has not been touched. Real markets also change over time, which this simulation leaves out, so in practice it will still be somewhat optimistic.</p>
+</div><div class="cited"><aside><p id="ev-11"><b>11</b> <span>An overfitted rule lived on a few sessions, yet barely moved when its settings were nudged.</span> VN30F1M, one return per session from first to last continuous price, October 2018 to December 2026, 0.71 points a trade. The rule found with all 96 conditions, six kept; each threshold moved by 5 percentile points either way. <a href="../ledger/#C-overfit-checks">Recheck by 31 December 2028</a></p></aside><p>The trade list says a lot too. After six conditions the VN30F1M rule was down to 40 trades in just over four years, and the best five sessions made about half of the profit.<sup class="ev"><a href="#ev-11" title="An overfitted rule lived on a few sessions, yet barely moved when its settings were nudged">11</a></sup> Each filter sounded sensible, but together they were only drawing a fence around those few lucky sessions.</p>
+</div><p>Nudging each setting a little failed to catch the problem here. When I moved each threshold slightly up and down, the average Sharpe was still 1.54.<sup class="ev"><a href="#ev-11" title="An overfitted rule lived on a few sessions, yet barely moved when its settings were nudged">11</a></sup> The reason is the same as for the blue region on the map. A fragile setting is a reason for doubt, but a stable one is not proof.</p>
+<p>No single test is enough, because each is blind in a different place.</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>Test</th>
+<th>Catches</th>
+<th>Misses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shuffle and search again</td>
+<td>The part of the Sharpe made by searching</td>
+<td>Look-ahead, and rules that pass by luck</td>
+</tr>
+<tr>
+<td>Split into blocks, search in each</td>
+<td>A search that does not carry over</td>
+<td>Tries you never recorded</td>
+</tr>
+<tr>
+<td>Remove the best few sessions</td>
+<td>Results that live on a few trades</td>
+<td>Can wrongly reject trend strategies, which earn from a few large trades</td>
+</tr>
+<tr>
+<td>Nudge the settings</td>
+<td>A good number standing alone</td>
+<td>A whole region that was lucky</td>
+</tr>
+<tr>
+<td>Try another market</td>
+<td>Rules fitted to one sample</td>
+<td>Edges with a reason specific to one market</td>
+</tr>
+<tr>
+<td>Holdout, opened once</td>
+<td>Even mistakes you haven't thought of</td>
+<td>Too short, and the verdict is wrong</td>
+</tr>
+</tbody>
+</table></div><h2 id="most-of-the-prevention-comes-before-you-open-the-data">Most of the prevention comes before you open the data</h2>
+<p>It is hard to be fair to a good backtest once you have one. That puts most of the work at the start: write down what you will search and what the result has to beat. This form takes a few minutes, before you press run.</p>
+<pre><code class="language-prompt">The rule, in one sentence: ____
+Who pays for this edge, and why: ____
+Settings to search, and every value: ____
+Fixed in advance, not searched: ____
+Total combinations, earlier tries included: ____
+The one measure: ____
+Best Sharpe on shuffled data: ____
+Holdout: from which date, opened how often: ____
+I drop the idea if: ____
+</code></pre>
+<p>I would keep to two or three conditions and search settings in coarse steps. Trying 10, 20 and 50 days asks whether short, medium or long suits the idea. For a condition added after looking at losing trades, ask whether you would have thought of it without seeing them. You also need enough trades for the number of things you adjusted. I have no standard ratio to offer, but a filter that removes nine trades in ten almost certainly calls for more data and not for another filter.</p>
+<div class="cited"><aside><p id="ev-12"><b>12</b> <span>The best of many noise strategies looks good on five years and earns nothing the year after.</span> Simulation on random daily returns, 252 days a year, 500 repeats, fixed seed. Plan written before the run; the script is in the post&#x27;s download. <a href="../ledger/#C-noise-best-of-many">Recheck by 31 December 2028</a></p></aside><p>Record every attempt, because trying many strategies and keeping the best is overfitting as well, even if no single one was tuned.<sup class="ev"><a href="#ev-12" title="The best of many noise strategies looks good on five years and earns nothing the year after">12</a></sup> I wrote about that in <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a>.</p>
+</div><div class="cited"><aside><p id="ev-13"><b>13</b> <span>One or two years of held-out data often gives the wrong verdict.</span> Normal approximation, standard error of a yearly Sharpe ratio taken as one over the square root of the years. <a href="../ledger/#C-short-holdout">Recheck by 31 December 2028</a></p></aside><p>Last comes the holdout, opened once, for one finished strategy. It cannot be skipped, but a short one gives a weak verdict.<sup class="ev"><a href="#ev-13" title="One or two years of held-out data often gives the wrong verdict">13</a></sup></p>
+</div><div class="tablewrap"><table><thead>
+<tr>
+<th>Holdout length</th>
+<th>A good strategy (true Sharpe of 1) still loses</th>
+<th>A useless one shows a Sharpe of 0.5 or more</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 year</td>
+<td>16%</td>
+<td>31%</td>
+</tr>
+<tr>
+<td>2 years</td>
+<td>8%</td>
+<td>24%</td>
+</tr>
+<tr>
+<td>3 years</td>
+<td>4%</td>
+<td>19%</td>
+</tr>
+<tr>
+<td>5 years</td>
+<td>1%</td>
+<td>13%</td>
+</tr>
+</tbody>
+</table></div><p>Walk-forward testing, which searches one stretch, scores the next and slides along, uses data more economically. But if you look at the walk-forward result and go back to change the rule, that data has joined the search too. The only data nobody can search in advance is data that has not happened yet, so the last step is still a forward test, as in <a href="../validate-a-trading-strategy/">the validation process</a>.</p>
+<h2 id="when-it-still-fails-on-new-data">When it still fails on new data</h2>
+<p>However careful you are, some strategies will still fail on new data. Overfitting is then an easy thing to blame, but each cause needs a different repair. This table is what I would suspect before checking. It is not a law.</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>What you see</th>
+<th>Suspect first</th>
+<th>Check with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Breaks as soon as the data is new</td>
+<td>Overfitting</td>
+<td>Shuffle and search again</td>
+</tr>
+<tr>
+<td>Works for a while, then fades</td>
+<td>A fading edge, or a change of regime</td>
+<td>Results by year, and similar strategies</td>
+</tr>
+<tr>
+<td>Too good on both halves of the data</td>
+<td>Look-ahead</td>
+<td>Delay the signal by one session</td>
+</tr>
+<tr>
+<td>Backtest on new data still good, real trades poor</td>
+<td>Slippage, fees</td>
+<td>Compare real fills with backtest prices</td>
+</tr>
+<tr>
+<td>A few dozen losing trades so far</td>
+<td>Too early to say</td>
+<td>The range of results written down beforehand</td>
+</tr>
+</tbody>
+</table></div><div class="cited"><aside><p id="ev-14"><b>14</b> <span>A forward record is slow to show that an edge is gone.</span> 20,000 simulated strategies. The backtest edge is 0.15 standard deviations per trade (t about 3 over 400 trades) and then disappears. The stop line is the drawdown that a live edge exceeds 5% of the time. <a href="../ledger/#C-forward-slow">Recheck by 31 December 2028</a></p></aside><p>A few dozen losing trades is when a bad change is most tempting. In a simulation I ran earlier, a quarter of the strategies that still worked were losing after 20 trades.<sup class="ev"><a href="#ev-14" title="A forward record is slow to show that an edge is gone">14</a></sup> Changing the rule at that point is overfitting to those twenty trades.</p>
+</div><p>The VN30F1M rule from the start of this post doesn't need the table, because it could have been dropped earlier: shuffled data did nearly as well, and about half of the profit sat in five sessions. Take these steps and any backtest will look worse. The Sharpe is lower, there are fewer filters, and the losing stretches you know exactly how to dodge stay on the equity curve. In exchange, the number that remains is closer to what you will meet later.</p>
 </div>
 <aside class="ask"><h2>A question for you</h2><p>How many conditions does your strategy have, and which were added after you had seen the backtest?</p>
 </aside></div>

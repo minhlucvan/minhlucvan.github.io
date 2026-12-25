@@ -79,7 +79,7 @@
     <div><h2>Published stock predictors earned less after their sample ended, and less again after publication</h2>
     <p class="num">26% lower out of sample and 58% lower after publication, across 97 predictors</p>
     <p class="note">McLean and Pontiff, Journal of Finance, February 2016; full text.</p>
-    <p class="note">Recheck by 31 December 2028. Used in: <a href="../efficient-market-vietnam/">Is the stock market efficient? How to find an edge, tested in Vietnam</a>, <a href="../validate-a-trading-strategy/">How to validate a trading strategy, from idea to forward test</a>, <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a></p></div>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../overfitting-in-trading/">What is overfitting in trading, and how do you avoid it?</a>, <a href="../efficient-market-vietnam/">Is the stock market efficient? How to find an edge, tested in Vietnam</a>, <a href="../validate-a-trading-strategy/">How to validate a trading strategy, from idea to forward test</a>, <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a></p></div>
   </li>
   <li id="C-backtest-45-tries" class="sourced">
     <div class="side"><span class="st">Holds</span><span>External</span></div>
@@ -213,6 +213,13 @@
     <p class="num">Filled by Monday’s close: 37% against 37% for the imaginary gap, then 24% against 33%</p>
     <p class="note">Gaps of 1.5% or more over two years: 19 weekends, then 21. The control is a level the same distance away on the other side.</p>
     <p class="note">Recheck by 31 December 2027. Used in: <a href="../most-trading-ideas-fail/">Why do most trading strategies fail when you test them?</a></p></div>
+  </li>
+  <li id="C-complexity-slippage" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>A published backtesting protocol asks for the reason first, a count of every combination, and simple models</h2>
+    <p class="num">20 variables allow 190 pairs, and significance should be judged against all of them</p>
+    <p class="note">Arnott, Harvey and Markowitz, A Backtesting Protocol in the Era of Machine Learning, Journal of Financial Data Science, Winter 2019; full text.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../overfitting-in-trading/">What is overfitting in trading, and how do you avoid it?</a></p></div>
   </li>
   <li id="C-correlation-years" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
@@ -373,7 +380,7 @@
     <div><h2>A forward record is slow to show that an edge is gone</h2>
     <p class="num">A stop line catches a dead edge 14% of the time by 20 trades, 36% by 120, 52% by 250 and 70% by 500</p>
     <p class="note">20,000 simulated strategies. The backtest edge is 0.15 standard deviations per trade (t about 3 over 400 trades) and then disappears. The stop line is the drawdown that a live edge exceeds 5% of the time.</p>
-    <p class="note">Recheck by 31 December 2028. Used in: <a href="../is-your-trading-edge-real/">What is an edge in trading, and how do you know yours is real?</a>, <a href="../validate-a-trading-strategy/">How to validate a trading strategy, from idea to forward test</a></p></div>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../overfitting-in-trading/">What is overfitting in trading, and how do you avoid it?</a>, <a href="../is-your-trading-edge-real/">What is an edge in trading, and how do you know yours is real?</a>, <a href="../validate-a-trading-strategy/">How to validate a trading strategy, from idea to forward test</a></p></div>
   </li>
   <li id="C-forward-too-early" class="measured">
     <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
@@ -451,6 +458,13 @@
     <p class="num">299 stocks; daily limit from 10% to 7%; no trading on 24 and 25/12</p>
     <p class="note">Press reports of the exchange&#39;s notice and two brokers&#39; client notices, December 2026, read before the move took place.</p>
     <p class="note">Recheck by 29 December 2026. Used in: <a href="../vietnam-market-rules/">Backtesting Vietnamese stocks: T+2, price limits, taxes and fees in code</a></p></div>
+  </li>
+  <li id="C-holdout-limits" class="sourced">
+    <div class="side"><span class="st">Holds</span><span>External</span></div>
+    <div><h2>Researchers of backtest overfitting consider a single holdout unreliable, partly because the researcher already knows the period</h2>
+    <p class="num">They cite advice not to use a holdout with fewer than 1,000 observations</p>
+    <p class="note">Bailey, Borwein, López de Prado and Zhu, The Probability of Backtest Overfitting; section on other approaches, authors&#39; copy.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../overfitting-in-trading/">What is overfitting in trading, and how do you avoid it?</a></p></div>
   </li>
   <li id="C-hose-limit-7" class="sourced">
     <div class="side"><span class="st">Holds</span><span>External</span></div>
@@ -655,6 +669,13 @@
     <p class="note">Simulation on random daily returns, 252 days a year, 500 repeats, fixed seed. Plan written before the run; the script is in the post&#39;s download. Best 20 of 1,000 on five years, then the best of those on year six.</p>
     <p class="note">Recheck by 31 December 2028. Used in: <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a></p></div>
   </li>
+  <li id="C-noise-tries-years" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
+    <div><h2>How high a Sharpe ratio luck alone produces depends on the number of tries and the years of data</h2>
+    <p class="num">Expected best Sharpe from independent tries with no edge. 10 tries: 1.5, 0.9, 0.7, 0.5 on 1, 3, 5, 10 years; 50: 2.2, 1.3, 1.0, 0.7; 200: 2.7, 1.6, 1.2, 0.9; 1,000: 3.2, 1.9, 1.4, 1.0</p>
+    <p class="note">Average largest of n normal draws divided by the square root of the years; 20,000 repeats.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../overfitting-in-trading/">What is overfitting in trading, and how do you avoid it?</a></p></div>
+  </li>
   <li id="C-overfit-checks" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
     <div><h2>An overfitted rule lived on a few sessions, yet barely moved when its settings were nudged</h2>
@@ -667,6 +688,20 @@
     <div><h2>Adding conditions lifted the backtest on VN30F1M and left almost nothing on later data</h2>
     <p class="num">Sharpe with 0, 1, 2, 3 and 6 conditions: −0.50, 0.43, 1.06, 1.29, 1.38 where fitted; −0.76, −0.16, −0.01, 0.15, 0.19 from 2023</p>
     <p class="note">VN30F1M, one return per session from first to last continuous price, October 2018 to December 2026, 0.71 points a trade. Conditions added one at a time by best Sharpe; average of 300 searches, each on a random half of 96 conditions.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../overfitting-in-trading/">What is overfitting in trading, and how do you avoid it?</a></p></div>
+  </li>
+  <li id="C-overfit-inner-check" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
+    <div><h2>Repeating the search inside the fitting data and scoring on the part left out came close to the later result</h2>
+    <p class="num">Six conditions, edge planted: fitted 1.93, left-out blocks 0.42, later 0.33. No edge: 1.47, −0.22, −0.27</p>
+    <p class="note">Simulation with a fixed seed; plan written before the run. Five consecutive blocks, whole search repeated on four and scored on the fifth. 300 repeats.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../overfitting-in-trading/">What is overfitting in trading, and how do you avoid it?</a></p></div>
+  </li>
+  <li id="C-overfit-planted-edge" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
+    <div><h2>With one true condition planted, every condition added after the first raised the backtest and lowered the later result</h2>
+    <p class="num">Sharpe with 1, 2, 3 and 6 conditions: 1.27, 1.63, 1.79, 1.93 where fitted; 0.55, 0.42, 0.38, 0.33 later</p>
+    <p class="note">Simulation with a fixed seed; plan written before the run. Real VN30F1M conditions, session returns shuffled, then an edge with a Sharpe of 1 added on one random condition. 300 repeats.</p>
     <p class="note">Recheck by 31 December 2028. Used in: <a href="../overfitting-in-trading/">What is overfitting in trading, and how do you avoid it?</a></p></div>
   </li>
   <li id="C-overfit-shuffle" class="measured">
@@ -844,6 +879,13 @@
     <p class="note">9,375 twelve-month holdings of liquid HOSE stocks, 2013 to 2024. Rules written before the run. Average true range over 20 sessions.</p>
     <p class="note">Recheck by 31 December 2027. Used in: <a href="../seven-percent-stop/">What stop-loss percentage works best? 7% vs 20%, with a calculator</a></p></div>
   </li>
+  <li id="C-short-holdout" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
+    <div><h2>One or two years of held-out data often gives the wrong verdict</h2>
+    <p class="num">A strategy with a true Sharpe of 1 loses in 16%, 8%, 4%, 1% of holdouts of 1, 2, 3, 5 years; one with no edge shows 0.5 or more in 31%, 24%, 19%, 13%</p>
+    <p class="note">Normal approximation, standard error of a yearly Sharpe ratio taken as one over the square root of the years.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../overfitting-in-trading/">What is overfitting in trading, and how do you avoid it?</a></p></div>
+  </li>
   <li id="C-skeptic-no-search" class="measured">
     <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
     <div><h2>My reviewer agents rejected every idea, several without searching</h2>
@@ -871,6 +913,20 @@
     <p class="num">2025: 10 of 10 hit, 7 ended higher. 2024: 7 of 10 hit, 1 ended higher</p>
     <p class="note">The ten HOSE stocks with the highest traded value in the previous December, bought at the first close of the year. List fixed before the run.</p>
     <p class="note">Recheck by 31 December 2027. Used in: <a href="../seven-percent-stop/">What stop-loss percentage works best? 7% vs 20%, with a calculator</a></p></div>
+  </li>
+  <li id="C-sweep-dimensions" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
+    <div><h2>Each new kind of setting in a sweep inflates the best result more than finer steps do</h2>
+    <p class="num">Average best Sharpe on random prices, five years: 0.35 for 20 average lengths, 0.55 adding side, 0.76 adding a volatility filter, 0.99 adding a skipped weekday (1,080 settings). 196 lengths of one average: 0.43. All near zero the year after</p>
+    <p class="note">Simulation with a fixed seed; plan written before the run. Random daily prices with no trend, no costs, 500 repeats.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../overfitting-in-trading/">What is overfitting in trading, and how do you avoid it?</a></p></div>
+  </li>
+  <li id="C-sweep-plateau" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
+    <div><h2>A smooth area of good settings appears in a sweep of random prices too</h2>
+    <p class="num">Best average length: Sharpe 0.43; all lengths within 10% of it: 0.37 on average. In the drawn map 74% of cells are positive; its best cell has 0.51, and 1.0 the year after</p>
+    <p class="note">Simulation with a fixed seed; plan written before the run. 500 random price paths for the averages; the map is the path out of 200 whose best ratio is nearest the average.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../overfitting-in-trading/">What is overfitting in trading, and how do you avoid it?</a></p></div>
   </li>
   <li id="C-t2-locked" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
