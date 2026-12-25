@@ -95,6 +95,20 @@
     <p class="note">Press and exchange reports for Taiwan, Thailand and Korea; VNINDEX closes for Vietnam.</p>
     <p class="note">Recheck by 31 December 2028. Used in: <a href="../vietnam-emerging-market-upgrade/">After Vietnam&#39;s market upgrade: the next Taiwan, Korea or Thailand?</a></p></div>
   </li>
+  <li id="C-average-down-account" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Over 250 sessions nearly every averaging account was closed by the broker at least once</h2>
+    <p class="num">Forced close at least once: 98.6%, or 36.8% with twice the capital. Median result: -38.5%, -22.2% with twice the capital, -12.5% with a stop. Accounts in profit: 16.7%, 33.6% and 8.6%</p>
+    <p class="note">One-minute VN30F1M bars from a broker&#39;s public chart, 1,943 sessions, August 2018 to December 2026. 2,000 simulated accounts with random start and direction, costs of 6.2 ticks included.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../averaging-down-vn30f1m/">Should you average down on a losing trade? A futures test</a></p></div>
+  </li>
+  <li id="C-average-down-trade" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Averaging down on VN30F1M closes most trades in profit and still loses on average before costs</h2>
+    <p class="num">Closed in profit: 93.4%, against 64.7% with a 1% stop. After costs the average gain was 0.76% of capital and the average loss 20.24%. Average before costs: -0.55%, interval -0.86% to -0.23%</p>
+    <p class="note">One-minute VN30F1M bars from a broker&#39;s public chart, 1,943 sessions, August 2018 to December 2026. 3,885 trades, both directions. One contract added every 1% against, up to 4; capital equal to one contract&#39;s value; forced close when equity is under 20% of the position. Written before the run; the interval was added after it.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../averaging-down-vn30f1m/">Should you average down on a losing trade? A futures test</a></p></div>
+  </li>
   <li id="C-backtest-45-tries" class="sourced">
     <div class="side"><span class="st">Holds</span><span>External</span></div>
     <div><h2>With five years of data, about 45 independent tries are enough to expect a Sharpe ratio of 1 from no skill</h2>
@@ -150,6 +164,20 @@
     <p class="num">Against VNINDEX over 20 sessions, before costs: +1.7% in 2015 to 2021 (281 cases), −3.4% from 2022 (69 cases). Random dates: +1.4% and −0.9%</p>
     <p class="note">Buyback registrations on HOSE, bought at the close of the first day of the buying window.</p>
     <p class="note">Recheck by 31 December 2027. Used in: <a href="../insider-buying-and-buybacks/">Should you follow insider buying and share buybacks?</a></p></div>
+  </li>
+  <li id="C-candles-futures" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Pin bars, engulfing bars and dojis on 15-minute VN30F1M bars reverse no more often than other bars after the same run</h2>
+    <p class="num">Share going the reversal way over the next four bars, pattern and other bars: pin bar 50% and 49%, engulfing 50% and 49%, doji 46% and 49%</p>
+    <p class="note">One-minute VN30F1M bars from a broker&#39;s public chart, 1,943 sessions, August 2018 to December 2026. 269 pin bars, 1,114 engulfing bars, 274 dojis; one definition each, written before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../reversal-candles-tested/">Do candlestick reversal patterns work? Pin bar, engulfing, doji</a></p></div>
+  </li>
+  <li id="C-candles-index" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>On daily VNINDEX bars, only engulfing reversed more often than other days after the same run</h2>
+    <p class="num">Share going the reversal way over five sessions, 2014 to 2026, pattern and other days: pin bar 57% and 51%, engulfing 58% and 46%, doji 51% and 47%. Only the engulfing difference is clear of zero: 4 to 18 points</p>
+    <p class="note">Daily VNINDEX, 58 pin bars, 150 engulfing days, 77 dojis. Definitions written before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../reversal-candles-tested/">Do candlestick reversal patterns work? Pin bar, engulfing, doji</a></p></div>
   </li>
   <li id="C-capitulation" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
@@ -346,6 +374,13 @@
     <p class="num">Win rate after two wins against every cross: 42% against 38% in 2018 to 2022, then 21% against 35% in 2023 to 2026</p>
     <p class="note">EMA 20 and 50 on 5-minute bars, target twice the stop: 1,765 crosses, of which 109 followed two wins (66, then 43). A random walk wins 33% at that ratio.</p>
     <p class="note">Recheck by 31 December 2027. Used in: <a href="../vn30f1m-signals-tested/">Do gaps always fill? Four familiar signals tested on VN30F1M</a></p></div>
+  </li>
+  <li id="C-engulfing-bullish" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Bullish engulfing days on VNINDEX were followed by a rise more often, also in years not used in the first run</h2>
+    <p class="num">Higher after five sessions: 64% in 2007 to 2013 (28 days) and 70% in 2014 to 2026 (61 days), against 43% and 56% on other days after a fall. Against similar strong up days that do not engulf, 2007 to 2026: 69% against 55%, difference 3 to 24 points. Average gain over five sessions in 2014 to 2026: 0.43%. Bearish engulfing in the same years: 50% against 40%</p>
+    <p class="note">Daily VNINDEX. All these checks were added after the first run, with the rule unchanged.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../reversal-candles-tested/">Do candlestick reversal patterns work? Pin bar, engulfing, doji</a></p></div>
   </li>
   <li id="C-expiry-auction" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
@@ -928,6 +963,20 @@
     <p class="note">A report in Báo Pháp luật Việt Nam, read on 25 December 2026.</p>
     <p class="note">Recheck by 30 June 2027. Used in: <a href="../high-frequency-trading-vietnam/">Can a retail trader do high-frequency trading? The costs in Vietnam</a></p></div>
   </li>
+  <li id="C-rr-arithmetic" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Costs raise the win rate a trade needs, and the narrower the stop the more they raise it</h2>
+    <p class="num">Target 2 times the stop, cost 6.2 ticks: break-even at 43.7%, 38.5% and 35.9% for stops of 20, 40 and 80 ticks, against 33.3% without costs. A run of 10 losses somewhere in 100 trades: 4% at a 50% win rate, 79% at 25%</p>
+    <p class="note">Arithmetic; the streak assumes independent trades.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../risk-reward-ratio-tested/">What is a good risk-reward ratio? Testing 1:0.5 to 1:5 on futures</a></p></div>
+  </li>
+  <li id="C-rr-random" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>With random entries on VN30F1M, a larger target lowers the win rate almost as fast as it raises the reward</h2>
+    <p class="num">Targets of 0.5, 1, 2, 3 and 5 stops were reached 64%, 45%, 24%, 13% and 5% of the time. Average before costs: -0.6, 0.0, 1.2, 2.2 and 3.5 ticks. With a target of 5 stops the average gain was 74.1 ticks and the average loss 35.6</p>
+    <p class="note">One-minute VN30F1M bars from a broker&#39;s public chart, 1,943 sessions, August 2018 to December 2026. 38,860 random entries, stop 0.3% of price, out by 14:25. Written before the run.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../risk-reward-ratio-tested/">What is a good risk-reward ratio? Testing 1:0.5 to 1:5 on futures</a></p></div>
+  </li>
   <li id="C-rule-changes" class="sourced">
     <div class="side"><span class="st">Holds</span><span>External</span></div>
     <div><h2>Vietnam&#39;s trading limits, price steps, lot size and settlement all changed between 2013 and 2022</h2>
@@ -1024,7 +1073,7 @@
     <div><h2>Smaller Vietnamese stocks were more predictable from day to day than the most traded ones, and still did not pay for the trade</h2>
     <p class="num">Day-to-day correlation in 2020 to 2026: 0.08 for the 30 most traded, 0.15 for ranks 31 to 100, 0.20 for ranks 101 to 200 (t 2.3, 4.1, 5.4). Extra return from buying at the close of a rising day and holding two sessions: 0.09%, 0.17% and 0.25%, against a cost of about 0.40%</p>
     <p class="note">HOSE stocks still listed, ranked each month by traded value over 60 sessions; equal-weight return of each group. The tradable check was added after seeing the first results.</p>
-    <p class="note">Recheck by 31 December 2027. Used in: <a href="../efficient-market-vietnam/">Is the stock market efficient? How to find an edge, tested in Vietnam</a></p></div>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../reversal-candles-tested/">Do candlestick reversal patterns work? Pin bar, engulfing, doji</a>, <a href="../efficient-market-vietnam/">Is the stock market efficient? How to find an edge, tested in Vietnam</a></p></div>
   </li>
   <li id="C-smc-three-rules" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
@@ -1053,6 +1102,13 @@
     <p class="num">2025: 10 of 10 hit, 7 ended higher. 2024: 7 of 10 hit, 1 ended higher</p>
     <p class="note">The ten HOSE stocks with the highest traded value in the previous December, bought at the first close of the year. List fixed before the run.</p>
     <p class="note">Recheck by 31 December 2027. Used in: <a href="../seven-percent-stop/">What stop-loss percentage works best? 7% vs 20%, with a calculator</a></p></div>
+  </li>
+  <li id="C-stop-7-comeback" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Most stocks sold at a 7% stop were back above the purchase price within the year</h2>
+    <p class="num">78% of holdings hit the stop; 71% of those were above cost again later in the 12 months; 37% ended above cost</p>
+    <p class="note">The same 9,375 holdings.</p>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../averaging-down-vn30f1m/">Should you average down on a losing trade? A futures test</a></p></div>
   </li>
   <li id="C-sweep-dimensions" class="measured">
     <div class="side"><span class="st">Holds</span><span>Self-audit</span></div>
@@ -1325,7 +1381,7 @@
     <div><h2>Tax is about half of what a quick round trip in VN30F1M costs an individual</h2>
     <p class="num">6.2 ticks a round trip: tax 3.2, spread 1.9, exchange and clearing fees 1.1</p>
     <p class="note">Every trade and order-book update of the front-month VN30 future from one broker&#39;s feed, 73 sessions, 5 August to 1 December 2026, continuous trading. Rules written before the run.</p>
-    <p class="note">Recheck by 31 December 2027. Used in: <a href="../smart-money-concepts-tested/">Do Smart Money Concepts work? FVG, order blocks and sweeps tested on futures</a>, <a href="../volume-on-vn30f1m/">What does a volume spike mean? Eight years of VN30 futures</a>, <a href="../high-frequency-trading-vietnam/">Can a retail trader do high-frequency trading? The costs in Vietnam</a></p></div>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../reversal-candles-tested/">Do candlestick reversal patterns work? Pin bar, engulfing, doji</a>, <a href="../risk-reward-ratio-tested/">What is a good risk-reward ratio? Testing 1:0.5 to 1:5 on futures</a>, <a href="../smart-money-concepts-tested/">Do Smart Money Concepts work? FVG, order blocks and sweeps tested on futures</a>, <a href="../volume-on-vn30f1m/">What does a volume spike mean? Eight years of VN30 futures</a>, <a href="../high-frequency-trading-vietnam/">Can a retail trader do high-frequency trading? The costs in Vietnam</a></p></div>
   </li>
   <li id="C-vn30f-us-morning" class="measured">
     <div class="side"><span class="st">Holds</span><span>Holdout</span></div>

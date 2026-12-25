@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do candlestick reversal patterns work? Pin bar, engulfing, doji</title>
+<meta name="description" content="Mostly no: on Vietnam&#39;s VN30 future none of the three reversed more often than ordinary candles. Bullish engulfing on the daily VNINDEX did show something real, but only 89 times in 19 years, and the rise that followed was small.">
+<meta property="og:title" content="Do candlestick reversal patterns work? Pin bar, engulfing, doji">
+<meta property="og:description" content="Mostly no: on Vietnam&#39;s VN30 future none of the three reversed more often than ordinary candles. Bullish engulfing on the daily VNINDEX did show something real, but only 89 times in 19 years, and the rise that followed was small.">
+<meta property="og:site_name" content="The Solo Quant">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="robots" content="max-image-preview:large">
+<meta name="google-site-verification" content="AYrQxWs_HVjciAcaRntGKkKWUL1UUP0igblLdlPh4zs">
+<meta property="article:published_time" content="2026-12-25T18:36:00+07:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Do candlestick reversal patterns work? Pin bar, engulfing, doji", "description": "Mostly no: on Vietnam's VN30 future none of the three reversed more often than ordinary candles. Bullish engulfing on the daily VNINDEX did show something real, but only 89 times in 19 years, and the rise that followed was small.", "abstract": "Pin bars and dojis showed nothing. Bullish engulfing on the daily VNINDEX shows a sign of something; on 15-minute futures candles it doesn't.", "url": "https://minhlucvan.github.io/en/reversal-candles-tested/", "mainEntityOfPage": "https://minhlucvan.github.io/en/reversal-candles-tested/", "inLanguage": "en", "datePublished": "2026-12-25T18:36:00+07:00", "dateModified": "2026-12-25T18:36:00+07:00", "articleSection": "Quant", "image": "https://minhlucvan.github.io/static/share.en.png", "author": {"@type": "Person", "name": "Minh Luc Van", "url": "https://minhlucvan.github.io/en/about/"}, "publisher": {"@type": "Organization", "name": "The Solo Quant", "url": "https://minhlucvan.github.io/", "logo": "https://minhlucvan.github.io/static/icon-180.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Quant", "item": "https://minhlucvan.github.io/en/quant/"}, {"@type": "ListItem", "position": 2, "name": "Do candlestick reversal patterns work? Pin bar, engulfing, doji"}]}]}</script>
+<meta property="og:image" content="https://minhlucvan.github.io/static/share.en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://minhlucvan.github.io/en/reversal-candles-tested/">
+<link rel="alternate" hreflang="en" href="https://minhlucvan.github.io/en/reversal-candles-tested/">
+<link rel="alternate" hreflang="vi" href="https://minhlucvan.github.io/nen-dao-chieu-co-dung-khong/">
+<link rel="alternate" hreflang="x-default" href="https://minhlucvan.github.io/nen-dao-chieu-co-dung-khong/">
+<link rel="alternate" type="application/atom+xml" title="The Solo Quant (en)" href="../../en/feed.xml">
+<link rel="icon" href="../../static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../static/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar wrap">
+  <a class="name" href="../../en/"><img src="../../static/logo.svg" alt="" width="34" height="34">The Solo Quant</a>
+  <nav aria-label="Main">
+<a href="../../en/quant/" aria-current="true">Quant</a>
+<a href="../../en/ai-agents/">AI agents</a>
+<a href="../../en/investing/">Investing</a>
+<a href="../../en/notes/">Notes</a>
+    <a href="../../en/about/">About</a>
+  </nav>
+  <a class="lang" href="../../nen-dao-chieu-co-dung-khong/" hreflang="vi" lang="vi">Tiếng Việt</a>
+</header>
+<main id="main">
+<article>
+<header class="wrap title">
+  <p class="where"><a href="../quant/">Quant</a></p>
+  <h1>Do candlestick reversal patterns work? Pin bar, engulfing, doji</h1>
+  <p class="abstract">Mostly no: on Vietnam&#39;s VN30 future none of the three reversed more often than ordinary candles. Bullish engulfing on the daily VNINDEX did show something real, but only 89 times in 19 years, and the rise that followed was small.</p>
+  <p class="by"><span>Minh Luc Van</span> <time datetime="2026-12-25T18:36:00+07:00">25 December 2026</time> <span>4 min read</span> <a href="../../nen-dao-chieu-co-dung-khong/" hreflang="vi">The Vietnamese version is the original</a><br>This article shares my personal views. It is not investment advice or a recommendation to buy or sell. Past results do not predict future ones.</p>
+</header>
+<figure class="lead tone-plate"><div class="wrap"><div class="art" role="img" aria-label="Each dot is how much more often a pattern reversed than ordinary candles did, the bar is its confidence interval, and the horizontal line means no difference. From left: pin bar, engulfing and doji on VN30F1M, then the same three on VNINDEX."><svg viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg"><path class="line" d="M60 260H560M620 260H1140"/><rect class="grey" x="155" y="170" width="10" height="140"/><circle class="grey" cx="160" cy="242" r="20"/><rect class="grey" x="315" y="215" width="10" height="69"/><circle class="grey" cx="320" cy="250" r="20"/><rect class="grey" x="475" y="214" width="10" height="144"/><circle class="grey" cx="480" cy="286" r="20"/><rect class="grey" x="715" y="47" width="10" height="304"/><circle class="grey" cx="720" cy="194" r="20"/><rect class="blue" x="875" y="50" width="10" height="160"/><circle class="blue" cx="880" cy="127" r="20"/><rect class="grey" x="1035" y="86" width="10" height="258"/><circle class="grey" cx="1040" cy="217" r="20"/></svg>
+</div><figcaption class="cap">Each dot is how much more often a pattern reversed than ordinary candles did, the bar is its confidence interval, and the horizontal line means no difference. From left: pin bar, engulfing and doji on VN30F1M, then the same three on VNINDEX.</figcaption></div></figure>
+<div class="wrap"><div class="body"><p>Books on Japanese candlesticks usually draw the reversal pattern right at the bottom. A pin bar pokes down and snaps back, the next candle rises, the trend changes. Every picture is right, because whoever drew it already knew what came next.</p>
+<p>In front of a live chart there is only the left half. What we need to know is, of <em>all</em> the times the pattern appeared after a fall, how often the price really turned up, and whether that beats ordinary candles that also followed a fall. The second part is often forgotten. Prices drop for a few candles and recover all the time, with or without a pin bar.</p>
+<h2 id="three-patterns-written-as-numbers">Three patterns, written as numbers</h2>
+<p>Candle patterns are hard to test because everyone sees them a little differently. I fixed one definition for each before the run and used it in both directions. Before the pattern there has to be a run of five candles.</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>Pattern</th>
+<th>Has to have</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pin bar</td>
+<td>Body at most a third of the candle, long wick at least two thirds</td>
+</tr>
+<tr>
+<td>Engulfing</td>
+<td>Opposite colour, body covering the previous body, not too small</td>
+</tr>
+<tr>
+<td>Doji</td>
+<td>Body at most a tenth of the candle</td>
+</tr>
+</tbody>
+</table></div><p>Pin bars and dojis also have to be at least as long as the average recent candle, to leave out the tiny ones from a sleeping market. I tested them on 15-minute candles of VN30F1M, the front-month VN30 index future, and on daily candles of the VNINDEX, Vietnam's main share index.</p>
+<h2 id="on-the-future-no-difference">On the future, no difference</h2>
+<div class="cited"><aside><p id="ev-1"><b>1</b> <span>Pin bars, engulfing bars and dojis on 15-minute VN30F1M bars reverse no more often than other bars after the same run.</span> One-minute VN30F1M bars from a broker&#x27;s public chart, 1,943 sessions, August 2018 to December 2026. 269 pin bars, 1,114 engulfing bars, 274 dojis; one definition each, written before the run. <a href="../ledger/#C-candles-futures">Recheck by 31 December 2027</a></p></aside><p>On the future, over the four candles after the pattern, the price went the reversal way 50% of the time for pin bars, 50% for engulfing and 46% for dojis. Ordinary candles after the same kind of run reversed 49% of the time too.<sup class="ev"><a href="#ev-1" title="Pin bars, engulfing bars and dojis on 15-minute VN30F1M bars reverse no more often than other bars after the same run">1</a></sup></p>
+</div><div class="cited"><aside><p id="ev-2"><b>2</b> <span>Tax is about half of what a quick round trip in VN30F1M costs an individual.</span> Every trade and order-book update of the front-month VN30 future from one broker&#x27;s feed, 73 sessions, 5 August to 1 December 2026, continuous trading. Rules written before the run. <a href="../ledger/#C-vn30f-trip-cost">Recheck by 31 December 2027</a></p></aside><p>Engulfing alone appeared more than 1,100 times, so a shortage of data is hardly the excuse. Its average gain was under one tick a trade, while a round trip costs about six.<sup class="ev"><a href="#ev-2" title="Tax is about half of what a quick round trip in VN30F1M costs an individual">2</a></sup> If I had stopped here, the post would have concluded that reversal candles are a story.</p>
+</div><h2 id="but-engulfing-on-the-vnindex-has-something">But engulfing on the VNINDEX has something</h2>
+<div class="cited"><aside><p id="ev-3"><b>3</b> <span>On daily VNINDEX bars, only engulfing reversed more often than other days after the same run.</span> Daily VNINDEX, 58 pin bars, 150 engulfing days, 77 dojis. Definitions written before the run. <a href="../ledger/#C-candles-index">Recheck by 31 December 2027</a></p></aside><p>On daily VNINDEX candles since 2014, pin bars and dojis still can't be separated from luck. Engulfing can: it went the reversal way 58% of the time after five sessions, against 46% on other days.<sup class="ev"><a href="#ev-3" title="On daily VNINDEX bars, only engulfing reversed more often than other days after the same run">3</a></sup></p>
+</div><p>A first sighting like that is no reason to celebrate. I had compared twelve pairs, and with that many, one handsome pair by chance is easy to come by. So I left the definition alone and checked three more times, each of which gave it a chance to fail.</p>
+<p>First, I took it to years not used yet. The data from 2007 to 2013 wasn't in the first run. The result points the same way, and when the two directions are separated, the clearest part is on the upside.</p>
+<figure class="bars"><div class="legend"><span><i class="a"></i>Bullish engulfing days</span><span><i class="b"></i>Other days after a fall</span></div><div class="row"><span class="lab">2007 to 2013</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:91.43%"></i></span><span class="val">64%</span><span class="bar"><i class="b" style="left:0.00%;width:61.43%"></i></span><span class="val">43%</span></span></div><div class="row"><span class="lab">2014 to 2026</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:100.00%"></i></span><span class="val">70%</span><span class="bar"><i class="b" style="left:0.00%;width:80.00%"></i></span><span class="val">56%</span></span></div><figcaption>Share of the time the VNINDEX was higher after five sessions, counted from a day that followed a fall. Bullish engulfing appeared 28 times in the first period and 61 in the second.</figcaption></figure><p>The second check was harder: a comparison with strong up days that don't engulf. This is where the fair value gap failed in the post on <a href="../smart-money-concepts-tested/">Smart Money Concepts</a>: what worked was the strong move rather than the shape. Engulfing gets through, without much to spare. It was followed by a rise 69% of the time, similar strong up days 55%, and the interval around the difference runs from 3 to 24 percentage points.</p>
+<div class="cited"><aside><p id="ev-4"><b>4</b> <span>Bullish engulfing days on VNINDEX were followed by a rise more often, also in years not used in the first run.</span> Daily VNINDEX. All these checks were added after the first run, with the rule unchanged. <a href="../ledger/#C-engulfing-bullish">Recheck by 31 December 2027</a></p><p id="ev-5"><b>5</b> <span>Smaller Vietnamese stocks were more predictable from day to day than the most traded ones, and still did not pay for the trade.</span> HOSE stocks still listed, ranked each month by traded value over 60 sessions; equal-weight return of each group. The tradable check was added after seeing the first results. <a href="../ledger/#C-small-stocks-day-to-day">Recheck by 31 December 2027</a></p></aside><p>Third, I looked at the money instead of the hit rate, and here it weakens a lot. Since 2014, the index rose 0.43% on average in the five sessions after a bullish engulfing day.<sup class="ev"><a href="#ev-4" title="Bullish engulfing days on VNINDEX were followed by a rise more often, also in years not used in the first run">4</a></sup> A round trip in shares costs about 0.40%<sup class="ev"><a href="#ev-5" title="Smaller Vietnamese stocks were more predictable from day to day than the most traded ones, and still did not pay for the trade">5</a></sup>, which leaves almost nothing.</p>
+</div><p>Why engulfing and not the pin bar, I can only guess. A day on which buyers take back the whole of the previous day's fall, and hold it to the close, may say more than a dip and recovery within a single day. It is also possible that these 89 cases were lucky, and that ten more years will wash it out.</p>
+<h2 id="what-it-is-good-for">What it is good for</h2>
+<p>At about five times a year, with a gain about equal to costs, bullish engulfing isn't enough for a system. It was also measured on the index, and I haven't tested individual shares. In my view its most sensible place is when you <em>already</em> have a reason to buy and are waiting for a moment: a day like that after a fall is a fair reason to stop waiting. Bearish engulfing is weaker, with a fall following exactly half the time.</p>
+<p>As for pin bars, dojis and every pattern on 15-minute candles, I'll ignore them until I see other evidence. That evidence could come from a definition different from mine, especially if you only take patterns at certain price levels. To check, walk through the same steps:</p>
+<ol>
+<li><strong>Write the pattern as numbers before opening the chart.</strong> How much wick, how much body.</li>
+<li><strong>Compare with ordinary candles after the same kind of run</strong>, not with 50%.</li>
+<li><strong>Keep a few years untouched</strong>, then test on them once.</li>
+<li><strong>Turn the hit rate into money, minus costs.</strong> Candle patterns often pass the first three steps and stop here.</li>
+</ol>
+</div>
+<aside class="ask"><h2>A question for you</h2><p>Which candle pattern do you trust most, and can you define it in numbers?</p>
+</aside></div>
+</article>
+<section class="band grey"><div class="wrap"><h2>Related questions</h2><div class="near"><article><h3><a href="../averaging-down-vn30f1m/">Should you average down on a losing trade? A futures test</a></h3><p>With futures, no. More than nine trades in ten close in profit, and then one loss takes back more than all of it.</p></article><article><h3><a href="../risk-reward-ratio-tested/">What is a good risk-reward ratio? Testing 1:0.5 to 1:5 on futures</a></h3><p>There is no general number. A further target wins almost proportionally less often, so the ratio has to come from your own signal.</p></article><article><h3><a href="../smart-money-concepts-tested/">Do Smart Money Concepts work? FVG, order blocks and sweeps tested on futures</a></h3><p>Not enough to pay the costs. Fair value gaps beat random entries by about a tick and a half, while a round trip costs about six.</p></article></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div class="who"><img src="../../static/logo-light.svg" alt="" width="34" height="34"><p>Solo quant here is a way of working, built on systematic and quantitative thinking. I don&#39;t claim to be a professional quant with a degree in it or a job at a firm.</p></div>
+  <p class="links">
+    <a href="../../en/about/">More about me</a>
+    <a href="../../en/ledger/">Evidence ledger</a>
+<a href="../../en/desk/">The desk&#39;s portfolio</a><a href="../../en/feed.xml">Feed</a><a href="https://github.com/minhlucvan">GitHub</a><a href="https://www.linkedin.com/in/minh-luc-van-2880b5113/">LinkedIn</a>  </p>
+</div></footer>
+</body>
+</html>

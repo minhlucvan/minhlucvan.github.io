@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is a good risk-reward ratio? Testing 1:0.5 to 1:5 on futures</title>
+<meta name="description" content="No ratio makes a system profitable by itself: the further the target, the less often it is reached. On Vietnam&#39;s VN30 future, going from 1:1 to 1:3 added about 2 ticks a trade, less than the cost. The entries were random, so yours need their own test.">
+<meta property="og:title" content="What is a good risk-reward ratio? Testing 1:0.5 to 1:5 on futures">
+<meta property="og:description" content="No ratio makes a system profitable by itself: the further the target, the less often it is reached. On Vietnam&#39;s VN30 future, going from 1:1 to 1:3 added about 2 ticks a trade, less than the cost. The entries were random, so yours need their own test.">
+<meta property="og:site_name" content="The Solo Quant">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="robots" content="max-image-preview:large">
+<meta name="google-site-verification" content="AYrQxWs_HVjciAcaRntGKkKWUL1UUP0igblLdlPh4zs">
+<meta property="article:published_time" content="2026-12-25T18:36:00+07:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "What is a good risk-reward ratio? Testing 1:0.5 to 1:5 on futures", "description": "No ratio makes a system profitable by itself: the further the target, the less often it is reached. On Vietnam's VN30 future, going from 1:1 to 1:3 added about 2 ticks a trade, less than the cost. The entries were random, so yours need their own test.", "abstract": "There is no general number. A further target wins almost proportionally less often, so the ratio has to come from your own signal.", "url": "https://minhlucvan.github.io/en/risk-reward-ratio-tested/", "mainEntityOfPage": "https://minhlucvan.github.io/en/risk-reward-ratio-tested/", "inLanguage": "en", "datePublished": "2026-12-25T18:36:00+07:00", "dateModified": "2026-12-25T18:36:00+07:00", "articleSection": "Quant", "image": "https://minhlucvan.github.io/static/share.en.png", "author": {"@type": "Person", "name": "Minh Luc Van", "url": "https://minhlucvan.github.io/en/about/"}, "publisher": {"@type": "Organization", "name": "The Solo Quant", "url": "https://minhlucvan.github.io/", "logo": "https://minhlucvan.github.io/static/icon-180.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Quant", "item": "https://minhlucvan.github.io/en/quant/"}, {"@type": "ListItem", "position": 2, "name": "What is a good risk-reward ratio? Testing 1:0.5 to 1:5 on futures"}]}]}</script>
+<meta property="og:image" content="https://minhlucvan.github.io/static/share.en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://minhlucvan.github.io/en/risk-reward-ratio-tested/">
+<link rel="alternate" hreflang="en" href="https://minhlucvan.github.io/en/risk-reward-ratio-tested/">
+<link rel="alternate" hreflang="vi" href="https://minhlucvan.github.io/ty-le-risk-reward-bao-nhieu-la-hop-ly/">
+<link rel="alternate" hreflang="x-default" href="https://minhlucvan.github.io/ty-le-risk-reward-bao-nhieu-la-hop-ly/">
+<link rel="alternate" type="application/atom+xml" title="The Solo Quant (en)" href="../../en/feed.xml">
+<link rel="icon" href="../../static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../static/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar wrap">
+  <a class="name" href="../../en/"><img src="../../static/logo.svg" alt="" width="34" height="34">The Solo Quant</a>
+  <nav aria-label="Main">
+<a href="../../en/quant/" aria-current="true">Quant</a>
+<a href="../../en/ai-agents/">AI agents</a>
+<a href="../../en/investing/">Investing</a>
+<a href="../../en/notes/">Notes</a>
+    <a href="../../en/about/">About</a>
+  </nav>
+  <a class="lang" href="../../ty-le-risk-reward-bao-nhieu-la-hop-ly/" hreflang="vi" lang="vi">Tiếng Việt</a>
+</header>
+<main id="main">
+<article>
+<header class="wrap title">
+  <p class="where"><a href="../quant/">Quant</a></p>
+  <h1>What is a good risk-reward ratio? Testing 1:0.5 to 1:5 on futures</h1>
+  <p class="abstract">No ratio makes a system profitable by itself: the further the target, the less often it is reached. On Vietnam&#39;s VN30 future, going from 1:1 to 1:3 added about 2 ticks a trade, less than the cost. The entries were random, so yours need their own test.</p>
+  <p class="by"><span>Minh Luc Van</span> <time datetime="2026-12-25T18:36:00+07:00">25 December 2026</time> <span>4 min read</span> <a href="../../ty-le-risk-reward-bao-nhieu-la-hop-ly/" hreflang="vi">The Vietnamese version is the original</a><br>This article shares my personal views. It is not investment advice or a recommendation to buy or sell. Past results do not predict future ones.</p>
+</header>
+<figure class="lead tone-plate"><div class="wrap"><div class="art" role="img" aria-label="For each target, from 0.5 to 5 times the stop: total ticks won (blue, above) and total ticks lost (grey, below) by random trades on VN30F1M, before costs."><svg viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg"><rect class="blue" x="105" y="148" width="150" height="92"/><rect class="grey" x="105" y="240" width="150" height="97"/><rect class="blue" x="315" y="106" width="150" height="134"/><rect class="grey" x="315" y="240" width="150" height="135"/><rect class="blue" x="525" y="70" width="150" height="170"/><rect class="grey" x="525" y="240" width="150" height="161"/><rect class="blue" x="735" y="55" width="150" height="185"/><rect class="grey" x="735" y="240" width="150" height="169"/><rect class="blue" x="945" y="42" width="150" height="198"/><rect class="grey" x="945" y="240" width="150" height="172"/><path class="line" d="M50 240H1150"/></svg>
+</div><figcaption class="cap">For each target, from 0.5 to 5 times the stop: total ticks won (blue, above) and total ticks lost (grey, below) by random trades on VN30F1M, before costs.</figcaption></div></figure>
+<div class="wrap"><div class="body"><p>The advice is in nearly every trading course: only take a trade when the reward is at least two or three times the risk. It comes with persuasive arithmetic. At 1:3, one win pays for three losses, so being right a little more than 25% of the time is enough. Who can't be right one time in four?</p>
+<p>The arithmetic is correct. The weak spot is the 25%, because it is mentioned as if a win rate belonged to the trader and travelled with them. When the target moves from one stop away to three, the price has to go three times as far, with many more chances to turn back and hit the stop on the way. The question is how much the win rate drops as the target moves out.</p>
+<h2 id="the-same-trade-five-targets">The same trade, five targets</h2>
+<p>To see the target's part alone, I used trades with no information in them at all: enter VN30F1M, Vietnam's front-month index future, at a random minute in a random direction, more than 38,000 times over eight years. The stop is always 0.3% of the price, a little under 40 ticks. Each trade was run five times with five targets, and whatever had touched neither level was closed at 14:25.</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>Planned</th>
+<th>Reached target</th>
+<th>Made money</th>
+<th>Actual ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:0.5</td>
+<td>64%</td>
+<td>65%</td>
+<td>1:0.5</td>
+</tr>
+<tr>
+<td>1:1</td>
+<td>45%</td>
+<td>50%</td>
+<td>1:1</td>
+</tr>
+<tr>
+<td>1:2</td>
+<td>24%</td>
+<td>40%</td>
+<td>1:1.6</td>
+</tr>
+<tr>
+<td>1:3</td>
+<td>13%</td>
+<td>37%</td>
+<td>1:1.9</td>
+</tr>
+<tr>
+<td>1:5</td>
+<td>5%</td>
+<td>36%</td>
+<td>1:2.1</td>
+</tr>
+</tbody>
+</table></div><div class="cited"><aside><p id="ev-1"><b>1</b> <span>With random entries on VN30F1M, a larger target lowers the win rate almost as fast as it raises the reward.</span> One-minute VN30F1M bars from a broker&#x27;s public chart, 1,943 sessions, August 2018 to December 2026. 38,860 random entries, stop 0.3% of price, out by 14:25. Written before the run. <a href="../ledger/#C-rr-random">Recheck by 31 December 2027</a></p></aside><p>The last column divides the average gain of the gaining trades by the average loss of the losing ones. It is the part I find most striking: someone planning 1:5 within the day is really playing a system of about 1:2. One trade in twenty gets to the target, and most of the gains come from trades that happened to be ahead when time ran out.<sup class="ev"><a href="#ev-1" title="With random entries on VN30F1M, a larger target lowers the win rate almost as fast as it raises the reward">1</a></sup></p>
+</div><p>Total wins and total losses are nearly equal at every level, like the two rows of columns in the picture at the top. A near target gives many small wins and a far one gives a few large ones, and for an entry made without a reason, both add up to about zero.</p>
+<h2 id="further-targets-did-slightly-better">Further targets did slightly better</h2>
+<p>&quot;Nearly&quot; is there on purpose. Before the run I guessed that all five would come out the same, and they don't quite.</p>
+<figure class="bars"><div class="legend"><span><i class="a"></i>2018 to 2022</span><span><i class="b"></i>2023 to 2026</span></div><div class="row"><span class="lab">Target 0.5 stops</span><span class="pair"><span class="bar"><i class="a neg" style="left:0.00%;width:16.28%"></i></span><span class="val">−0.7</span><span class="bar"><i class="b neg" style="left:6.98%;width:9.30%"></i></span><span class="val">−0.4</span></span></div><div class="row"><span class="lab">Target 1 stop</span><span class="pair"><span class="bar"><i class="a neg" style="left:13.95%;width:2.33%"></i></span><span class="val">−0.1</span><span class="bar"><i class="b" style="left:16.28%;width:0.00%"></i></span><span class="val">0.0</span></span></div><div class="row"><span class="lab">Target 2 stops</span><span class="pair"><span class="bar"><i class="a" style="left:16.28%;width:37.21%"></i></span><span class="val">1.6</span><span class="bar"><i class="b" style="left:16.28%;width:18.60%"></i></span><span class="val">0.8</span></span></div><div class="row"><span class="lab">Target 3 stops</span><span class="pair"><span class="bar"><i class="a" style="left:16.28%;width:55.81%"></i></span><span class="val">2.4</span><span class="bar"><i class="b" style="left:16.28%;width:46.51%"></i></span><span class="val">2.0</span></span></div><div class="row"><span class="lab">Target 5 stops</span><span class="pair"><span class="bar"><i class="a" style="left:16.28%;width:83.72%"></i></span><span class="val">3.6</span><span class="bar"><i class="b" style="left:16.28%;width:76.74%"></i></span><span class="val">3.3</span></span></div><figcaption>Average result per random VN30F1M trade, before costs, in ticks. Stop at 0.3% of the price. A round trip costs about 6.2 ticks.</figcaption></figure><p>The further the target the better, in both periods, and the difference between 1:3 and 1:1 is larger than luck explains. My reading is that within a session VN30F1M carries on slightly more often than it turns back, so taking profit early cuts off that continuation. In a market that tends to turn back, the table could be the other way up. The better ratio comes from how the price moves here, and may not hold elsewhere.</p>
+<div class="cited"><aside><p id="ev-2"><b>2</b> <span>Tax is about half of what a quick round trip in VN30F1M costs an individual.</span> Every trade and order-book update of the front-month VN30 future from one broker&#x27;s feed, 73 sessions, 5 August to 1 December 2026, continuous trading. Rules written before the run. <a href="../ledger/#C-vn30f-trip-cost">Recheck by 31 December 2027</a></p></aside><p>The advantage is also still smaller than the cost.<sup class="ev"><a href="#ev-2" title="Tax is about half of what a quick round trip in VN30F1M costs an individual">2</a></sup> Whatever the ratio, a random entry loses money after costs.</p>
+</div><h2 id="a-tight-stop-looks-good-on-paper">A tight stop looks good on paper</h2>
+<p>There is a very quick way to turn 1:1 into 1:3 without moving the target: pull the stop closer. The chart looks much better for it. But costs don't shrink with the stop, so the tighter the stop, the larger the share of the money at risk that goes to costs.</p>
+<figure class="bars"><div class="row"><span class="lab">Stop 20 ticks</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:100.00%"></i></span><span class="val">43.7%</span></span></div><div class="row"><span class="lab">Stop 40 ticks</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:88.10%"></i></span><span class="val">38.5%</span></span></div><div class="row"><span class="lab">Stop 80 ticks</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:82.15%"></i></span><span class="val">35.9%</span></span></div><figcaption>Win rate needed to break even with a target twice the stop, after 6.2 ticks of costs. Without costs it would be 33.3%.</figcaption></figure><div class="cited"><aside><p id="ev-3"><b>3</b> <span>Costs raise the win rate a trade needs, and the narrower the stop the more they raise it.</span> Arithmetic; the streak assumes independent trades. <a href="../ledger/#C-rr-arithmetic">Recheck by 31 December 2027</a></p></aside><p>Someone with a stop of 2 points (20 ticks) has to win ten percentage points more often than the textbook figure just to avoid losing money.<sup class="ev"><a href="#ev-3" title="Costs raise the win rate a trade needs, and the narrower the stop the more they raise it">3</a></sup></p>
+</div><p>High ratios have another price that is seldom mentioned, the losing streak. A system that wins half its trades rarely meets ten losses in a row within a hundred trades, about 4% of the time. For a system that wins a quarter, it happens 79% of the time. That is perfectly normal, and from the inside it looks a lot like a system that has broken.</p>
+<h2 id="but-my-entries-arent-random">&quot;But my entries aren't random&quot;</h2>
+<p>True, and that is why this post can't name the best ratio for you. If your signal has an edge, the target decides how much of that edge you keep. A signal that catches short moves, given a 1:5 target, watches its profits run back. A signal that catches trends, closed at 1:1, throws away the few trades that pay for the whole system.</p>
+<p>So the ratio should come out of past trades rather than out of advice. I would go in this order:</p>
+<ol>
+<li><strong>For every closed trade, record how far the price ever went your way</strong> before the stop or the end of the session, in multiples of the stop.</li>
+<li><strong>Count how many trades got to 1, 2 and 3 stops.</strong> That is your signal's real rate of reaching a target.</li>
+<li><strong>Work out the average result after costs at each level.</strong> Include the trades that touched neither side.</li>
+<li><strong>Look at neighbouring levels.</strong> If 1:2 and 1:3 both hold up, that is far more reassuring than a 1:2.4 standing alone between two losers, which I wrote about in <a href="../overfitting-in-trading/">What is overfitting</a>.</li>
+</ol>
+<p>It takes about a hundred trades before these figures stop jumping around. If every level ends up near zero, as in the first table, the thing to fix is the reason for entering. Changing the ratio once more only changes the shape of the loss.</p>
+</div>
+<aside class="ask"><h2>A question for you</h2><p>Over your last thirty trades, how far apart were the ratio you planned and the ratio you got?</p>
+</aside></div>
+</article>
+<section class="band grey"><div class="wrap"><h2>Related questions</h2><div class="near"><article><h3><a href="../averaging-down-vn30f1m/">Should you average down on a losing trade? A futures test</a></h3><p>With futures, no. More than nine trades in ten close in profit, and then one loss takes back more than all of it.</p></article><article><h3><a href="../reversal-candles-tested/">Do candlestick reversal patterns work? Pin bar, engulfing, doji</a></h3><p>Pin bars and dojis showed nothing. Bullish engulfing on the daily VNINDEX shows a sign of something; on 15-minute futures candles it doesn&#39;t.</p></article><article><h3><a href="../smart-money-concepts-tested/">Do Smart Money Concepts work? FVG, order blocks and sweeps tested on futures</a></h3><p>Not enough to pay the costs. Fair value gaps beat random entries by about a tick and a half, while a round trip costs about six.</p></article></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div class="who"><img src="../../static/logo-light.svg" alt="" width="34" height="34"><p>Solo quant here is a way of working, built on systematic and quantitative thinking. I don&#39;t claim to be a professional quant with a degree in it or a job at a firm.</p></div>
+  <p class="links">
+    <a href="../../en/about/">More about me</a>
+    <a href="../../en/ledger/">Evidence ledger</a>
+<a href="../../en/desk/">The desk&#39;s portfolio</a><a href="../../en/feed.xml">Feed</a><a href="https://github.com/minhlucvan">GitHub</a><a href="https://www.linkedin.com/in/minh-luc-van-2880b5113/">LinkedIn</a>  </p>
+</div></footer>
+</body>
+</html>

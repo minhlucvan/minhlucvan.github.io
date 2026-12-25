@@ -95,6 +95,20 @@
     <p class="note">Báo chí và thông tin từ sở giao dịch cho Đài Loan, Thái Lan, Hàn Quốc; giá đóng cửa VNINDEX cho Việt Nam.</p>
     <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../tuong-lai-chung-khoan-viet-nam/">Tương lai chứng khoán Việt Nam: giống Đài Loan, Hàn Quốc hay Thái Lan?</a></p></div>
   </li>
+  <li id="C-average-down-account" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Qua 250 phiên, gần như tài khoản trung bình giá nào cũng ít nhất một lần bị đóng vị thế</h2>
+    <p class="num">Ít nhất một lần bị đóng vị thế: 98,6%, hoặc 36,8% nếu vốn gấp đôi. Kết quả trung vị: -38,5%, vốn gấp đôi -22,2%, dùng stop -12,5%. Tài khoản có lãi: 16,7%, 33,6% và 8,6%</p>
+    <p class="note">Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán, 1.943 phiên, 8/2018 đến 12/2026. 2.000 tài khoản mô phỏng, ngày bắt đầu và chiều lệnh ngẫu nhiên, đã tính phí 6,2 tick.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../co-nen-trung-binh-gia-khi-lo/">Có nên trung bình giá khi lỗ? Thử nhồi lệnh gồng lỗ trên VN30F1M</a></p></div>
+  </li>
+  <li id="C-average-down-trade" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Trung bình giá trên VN30F1M đóng lãi phần lớn số lệnh mà tính trung bình vẫn lỗ ngay từ trước phí</h2>
+    <p class="num">Đóng lãi 93,4% số lệnh, so với 64,7% khi stop 1%. Sau phí, lệnh lãi được trung bình 0,76% vốn, lệnh lỗ mất 20,24%. Trung bình trước phí: -0,55%, khoảng tin cậy -0,86% đến -0,23%</p>
+    <p class="note">Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán, 1.943 phiên, 8/2018 đến 12/2026. 3.885 lệnh, cả hai chiều. Cứ ngược 1% thêm một hợp đồng, tối đa 4; vốn bằng giá trị một hợp đồng; bị đóng khi vốn còn dưới 20% giá trị vị thế. Cách đo viết trước khi chạy; khoảng tin cậy thêm sau.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../co-nen-trung-binh-gia-khi-lo/">Có nên trung bình giá khi lỗ? Thử nhồi lệnh gồng lỗ trên VN30F1M</a></p></div>
+  </li>
   <li id="C-backtest-45-tries" class="sourced">
     <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
     <div><h2>Với năm năm dữ liệu, khoảng 45 lần thử độc lập là đủ để chờ đợi một Sharpe bằng 1 dù chẳng có gì</h2>
@@ -150,6 +164,20 @@
     <p class="num">So với VNINDEX sau 20 phiên, chưa trừ phí: +1,7% giai đoạn 2015 đến 2021 (281 lần), −3,4% từ 2022 (69 lần). Ngày ngẫu nhiên: +1,4% và −0,9%</p>
     <p class="note">Đăng ký mua cổ phiếu quỹ trên HOSE, mua ở giá đóng cửa ngày đầu tiên của đợt mua.</p>
     <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../lanh-dao-mua-co-phieu-quy-co-nen-mua-theo/">Lãnh đạo đăng ký mua, công ty mua cổ phiếu quỹ: có nên mua theo?</a></p></div>
+  </li>
+  <li id="C-candles-futures" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Pin bar, engulfing và doji trên nến 15 phút của VN30F1M không đảo chiều nhiều hơn các nến khác sau cùng một nhịp chạy</h2>
+    <p class="num">Tỷ lệ đi theo chiều đảo trong bốn nến sau, có mẫu và các nến khác: pin bar 50% và 49%, engulfing 50% và 49%, doji 46% và 49%</p>
+    <p class="note">Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán, 1.943 phiên, 8/2018 đến 12/2026. 269 pin bar, 1.114 engulfing, 274 doji; mỗi mẫu một định nghĩa, viết trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../nen-dao-chieu-co-dung-khong/">Nến đảo chiều có đúng không? Thử pin bar, engulfing và doji</a></p></div>
+  </li>
+  <li id="C-candles-index" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Trên nến ngày của VNINDEX, chỉ engulfing đảo chiều nhiều hơn các ngày khác sau cùng một nhịp chạy</h2>
+    <p class="num">Tỷ lệ đi theo chiều đảo trong năm phiên, 2014 đến 2026, có mẫu và các ngày khác: pin bar 57% và 51%, engulfing 58% và 46%, doji 51% và 47%. Chỉ chênh lệch của engulfing tách khỏi số không: 4 đến 18 điểm</p>
+    <p class="note">VNINDEX theo ngày, 58 pin bar, 150 ngày engulfing, 77 doji. Định nghĩa viết trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../nen-dao-chieu-co-dung-khong/">Nến đảo chiều có đúng không? Thử pin bar, engulfing và doji</a></p></div>
   </li>
   <li id="C-capitulation" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
@@ -346,6 +374,13 @@
     <p class="num">Win rate sau hai lần thắng so với mọi lần cắt: 42% so với 38% trong 2018 đến 2022, rồi 21% so với 35% trong 2023 đến 2026</p>
     <p class="note">EMA 20 và 50 trên khung 5 phút, target gấp đôi stop: 1.765 lần cắt, trong đó 109 lần đi sau hai lần thắng (66, rồi 43). Với tỷ lệ này, giá đi ngẫu nhiên thắng 33%.</p>
     <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../gap-co-luon-duoc-lap-vn30f1m/">Gap có luôn được lấp không? Thử bốn signal quen thuộc trên VN30F1M</a></p></div>
+  </li>
+  <li id="C-engulfing-bullish" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Sau ngày bullish engulfing, VNINDEX tăng thường hơn, kể cả ở những năm chưa dùng trong lần đo đầu</h2>
+    <p class="num">Cao hơn sau năm phiên: 64% ở 2007 đến 2013 (28 ngày) và 70% ở 2014 đến 2026 (61 ngày), so với 43% và 56% ở các ngày khác sau nhịp giảm. So với những ngày tăng mạnh tương tự mà không engulfing, 2007 đến 2026: 69% so với 55%, chênh 3 đến 24 điểm. Mức tăng trung bình sau năm phiên ở 2014 đến 2026: 0,43%. Bearish engulfing cùng giai đoạn: 50% so với 40%</p>
+    <p class="note">VNINDEX theo ngày. Các phép kiểm tra này thêm sau lần đo đầu, giữ nguyên định nghĩa.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../nen-dao-chieu-co-dung-khong/">Nến đảo chiều có đúng không? Thử pin bar, engulfing và doji</a></p></div>
   </li>
   <li id="C-expiry-auction" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
@@ -928,6 +963,20 @@
     <p class="note">Bài trên Báo Pháp luật Việt Nam, đọc ngày 25/12/2026.</p>
     <p class="note">Kiểm tra lại trước 30/6/2027. Dùng trong: <a href="../giao-dich-tan-suat-cao-viet-nam/">Giao dịch tần suất cao (HFT) ở Việt Nam: vì sao khó có lãi?</a></p></div>
   </li>
+  <li id="C-rr-arithmetic" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Phí đẩy tỷ lệ thắng cần có lên cao, stop càng hẹp thì đẩy càng nhiều</h2>
+    <p class="num">Target gấp 2 lần stop, phí 6,2 tick: hòa vốn ở 43,7%, 38,5% và 35,9% với stop 20, 40 và 80 tick, so với 33,3% khi không có phí. Có chuỗi 10 lệnh thua đâu đó trong 100 lệnh: 4% nếu tỷ lệ thắng 50%, 79% nếu 25%</p>
+    <p class="note">Phép tính; phần chuỗi thua giả định các lệnh độc lập với nhau.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../ty-le-risk-reward-bao-nhieu-la-hop-ly/">Tỷ lệ risk reward bao nhiêu là hợp lý? Thử từ 1:0,5 tới 1:5</a></p></div>
+  </li>
+  <li id="C-rr-random" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Vào lệnh ngẫu nhiên trên VN30F1M thì target càng xa, tỷ lệ thắng giảm gần như đúng bằng phần thưởng tăng lên</h2>
+    <p class="num">Target 0,5, 1, 2, 3 và 5 lần stop được chạm 64%, 45%, 24%, 13% và 5% số lần. Trung bình trước phí: -0,6, 0,0, 1,2, 2,2 và 3,5 tick. Với target 5 lần stop, lệnh lãi được trung bình 74,1 tick, lệnh lỗ mất 35,6</p>
+    <p class="note">Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán, 1.943 phiên, 8/2018 đến 12/2026. 38.860 lệnh vào ngẫu nhiên, stop 0,3% giá, thoát trước 14:25. Cách đo viết trước khi chạy.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../ty-le-risk-reward-bao-nhieu-la-hop-ly/">Tỷ lệ risk reward bao nhiêu là hợp lý? Thử từ 1:0,5 tới 1:5</a></p></div>
+  </li>
   <li id="C-rule-changes" class="sourced">
     <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
     <div><h2>Biên độ, bước giá, lô chẵn và thời gian hàng về đều đã đổi trong khoảng 2013 đến 2022</h2>
@@ -1024,7 +1073,7 @@
     <div><h2>Nhóm cổ phiếu ít giao dịch hơn dễ đoán hơn nhóm giao dịch nhiều nhất, nhưng vẫn không đủ trả phí</h2>
     <p class="num">Tương quan giữa hai phiên liền nhau, 2020 đến 2026: 0,08 ở 30 mã giao dịch nhiều nhất, 0,15 ở hạng 31 đến 100, 0,20 ở hạng 101 đến 200 (t 2,3; 4,1; 5,4). Phần hơn khi mua cuối phiên tăng rồi giữ hai phiên: 0,09%, 0,17% và 0,25%, so với phí khoảng 0,40%</p>
     <p class="note">Cổ phiếu HOSE còn niêm yết, xếp hạng mỗi tháng theo giá trị giao dịch 60 phiên; tính bình quân đều từng nhóm. Phần kiểm tra mua bán được thêm vào sau khi đã xem kết quả đầu.</p>
-    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../thuyet-thi-truong-hieu-qua/">Thuyết thị trường hiệu quả và cách tìm edge ở chứng khoán Việt Nam</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../nen-dao-chieu-co-dung-khong/">Nến đảo chiều có đúng không? Thử pin bar, engulfing và doji</a>, <a href="../thuyet-thi-truong-hieu-qua/">Thuyết thị trường hiệu quả và cách tìm edge ở chứng khoán Việt Nam</a></p></div>
   </li>
   <li id="C-smc-three-rules" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
@@ -1053,6 +1102,13 @@
     <p class="num">2025: 10/10 mã chạm, 7 mã kết năm cao hơn. 2024: 7/10 mã chạm, 1 mã kết năm cao hơn</p>
     <p class="note">Mười mã HOSE có giá trị giao dịch cao nhất tháng 12 năm trước, mua giá đóng cửa phiên đầu năm. Danh sách chốt trước khi chạy.</p>
     <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../nen-cat-lo-bao-nhieu-phan-tram/">Nên cắt lỗ bao nhiêu phần trăm: 7% hay 20%?</a></p></div>
+  </li>
+  <li id="C-stop-7-comeback" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Phần lớn cổ phiếu bị cắt ở 7% có lúc về lại trên giá mua trong năm</h2>
+    <p class="num">78% lượt mua chạm mức cắt; 71% trong số đó có lúc về trên giá mua trong 12 tháng; 37% kết thúc trên giá mua</p>
+    <p class="note">Cùng 9.375 lượt nắm giữ.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../co-nen-trung-binh-gia-khi-lo/">Có nên trung bình giá khi lỗ? Thử nhồi lệnh gồng lỗ trên VN30F1M</a></p></div>
   </li>
   <li id="C-sweep-dimensions" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Tự kiểm tra</span></div>
@@ -1325,7 +1381,7 @@
     <div><h2>Thuế chiếm khoảng một nửa chi phí một vòng mua bán nhanh VN30F1M của cá nhân</h2>
     <p class="num">6,2 tick một vòng mua bán: thuế 3,2, spread 1,9, phí Sở và bù trừ 1,1</p>
     <p class="note">Mọi giao dịch và mọi thay đổi order book của hợp đồng VN30 tháng gần nhất, lấy từ luồng dữ liệu của một công ty chứng khoán, 73 phiên, 5/8 đến 1/12/2026, khớp lệnh liên tục. Quy tắc đo viết trước khi chạy.</p>
-    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../smc-co-hieu-qua-khong/">SMC có hiệu quả không? Thử FVG, order block và quét thanh khoản trên VN30F1M</a>, <a href="../volume-tang-dot-bien-bao-hieu-gi/">Volume tăng đột biến báo hiệu gì? Đo trên VN30F1M</a>, <a href="../giao-dich-tan-suat-cao-viet-nam/">Giao dịch tần suất cao (HFT) ở Việt Nam: vì sao khó có lãi?</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../nen-dao-chieu-co-dung-khong/">Nến đảo chiều có đúng không? Thử pin bar, engulfing và doji</a>, <a href="../ty-le-risk-reward-bao-nhieu-la-hop-ly/">Tỷ lệ risk reward bao nhiêu là hợp lý? Thử từ 1:0,5 tới 1:5</a>, <a href="../smc-co-hieu-qua-khong/">SMC có hiệu quả không? Thử FVG, order block và quét thanh khoản trên VN30F1M</a>, <a href="../volume-tang-dot-bien-bao-hieu-gi/">Volume tăng đột biến báo hiệu gì? Đo trên VN30F1M</a>, <a href="../giao-dich-tan-suat-cao-viet-nam/">Giao dịch tần suất cao (HFT) ở Việt Nam: vì sao khó có lãi?</a></p></div>
   </li>
   <li id="C-vn30f-us-morning" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Dữ liệu để riêng</span></div>

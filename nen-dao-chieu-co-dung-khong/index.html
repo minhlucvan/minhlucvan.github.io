@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nến đảo chiều có đúng không? Thử pin bar, engulfing và doji</title>
+<meta name="description" content="Phần lớn là không: trên VN30F1M cả ba mẫu đều không đảo chiều nhiều hơn nến thường. Riêng bullish engulfing trên nến ngày của VNINDEX có dấu hiệu thật, nhưng 19 năm mới có 89 lần và mức tăng sau đó khá nhỏ.">
+<meta property="og:title" content="Nến đảo chiều có đúng không? Thử pin bar, engulfing và doji">
+<meta property="og:description" content="Phần lớn là không: trên VN30F1M cả ba mẫu đều không đảo chiều nhiều hơn nến thường. Riêng bullish engulfing trên nến ngày của VNINDEX có dấu hiệu thật, nhưng 19 năm mới có 89 lần và mức tăng sau đó khá nhỏ.">
+<meta property="og:site_name" content="The Solo Quant">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta name="robots" content="max-image-preview:large">
+<meta name="google-site-verification" content="AYrQxWs_HVjciAcaRntGKkKWUL1UUP0igblLdlPh4zs">
+<meta property="article:published_time" content="2026-12-25T18:36:00+07:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Nến đảo chiều có đúng không? Thử pin bar, engulfing và doji", "description": "Phần lớn là không: trên VN30F1M cả ba mẫu đều không đảo chiều nhiều hơn nến thường. Riêng bullish engulfing trên nến ngày của VNINDEX có dấu hiệu thật, nhưng 19 năm mới có 89 lần và mức tăng sau đó khá nhỏ.", "abstract": "Pin bar và doji thì không thấy gì. Bullish engulfing trên nến ngày VNINDEX có dấu hiệu, còn khung 15 phút của VN30F1M thì không.", "url": "https://minhlucvan.github.io/nen-dao-chieu-co-dung-khong/", "mainEntityOfPage": "https://minhlucvan.github.io/nen-dao-chieu-co-dung-khong/", "inLanguage": "vi", "datePublished": "2026-12-25T18:36:00+07:00", "dateModified": "2026-12-25T18:36:00+07:00", "articleSection": "Quant", "image": "https://minhlucvan.github.io/static/share.vi.png", "author": {"@type": "Person", "name": "Minh Luc Van", "url": "https://minhlucvan.github.io/about/"}, "publisher": {"@type": "Organization", "name": "The Solo Quant", "url": "https://minhlucvan.github.io/", "logo": "https://minhlucvan.github.io/static/icon-180.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Quant", "item": "https://minhlucvan.github.io/quant/"}, {"@type": "ListItem", "position": 2, "name": "Nến đảo chiều có đúng không? Thử pin bar, engulfing và doji"}]}]}</script>
+<meta property="og:image" content="https://minhlucvan.github.io/static/share.vi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://minhlucvan.github.io/nen-dao-chieu-co-dung-khong/">
+<link rel="alternate" hreflang="en" href="https://minhlucvan.github.io/en/reversal-candles-tested/">
+<link rel="alternate" hreflang="vi" href="https://minhlucvan.github.io/nen-dao-chieu-co-dung-khong/">
+<link rel="alternate" hreflang="x-default" href="https://minhlucvan.github.io/nen-dao-chieu-co-dung-khong/">
+<link rel="alternate" type="application/atom+xml" title="The Solo Quant (vi)" href="../feed.xml">
+<link rel="icon" href="../static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../static/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung</a>
+<header class="topbar wrap">
+  <a class="name" href="../"><img src="../static/logo.svg" alt="" width="34" height="34">The Solo Quant</a>
+  <nav aria-label="Chính">
+<a href="../quant/" aria-current="true">Quant</a>
+<a href="../ai-agent/">AI agent</a>
+<a href="../dau-tu/">Đầu tư</a>
+<a href="../chia-se/">Chia sẻ</a>
+    <a href="../about/">Giới thiệu</a>
+  </nav>
+  <a class="lang" href="../en/reversal-candles-tested/" hreflang="en" lang="en">English</a>
+</header>
+<main id="main">
+<article>
+<header class="wrap title">
+  <p class="where"><a href="../quant/">Quant</a></p>
+  <h1>Nến đảo chiều có đúng không? Thử pin bar, engulfing và doji</h1>
+  <p class="abstract">Phần lớn là không: trên VN30F1M cả ba mẫu đều không đảo chiều nhiều hơn nến thường. Riêng bullish engulfing trên nến ngày của VNINDEX có dấu hiệu thật, nhưng 19 năm mới có 89 lần và mức tăng sau đó khá nhỏ.</p>
+  <p class="by"><span>Minh Luc Van</span> <time datetime="2026-12-25T18:36:00+07:00">25/12/2026</time> <span>3 phút đọc</span><br>Bài viết là chia sẻ cá nhân, không phải lời khuyên đầu tư hay mua bán. Kết quả trong quá khứ không dự báo tương lai.</p>
+</header>
+<figure class="lead tone-plate"><div class="wrap"><div class="art" role="img" aria-label="Mỗi chấm là phần tỷ lệ đảo chiều nhỉnh hơn so với nến thường, thanh dọc là khoảng tin cậy, đường ngang là không khác gì. Từ trái sang: pin bar, engulfing, doji trên VN30F1M, rồi cũng ba mẫu đó trên VNINDEX."><svg viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg"><path class="line" d="M60 260H560M620 260H1140"/><rect class="grey" x="155" y="170" width="10" height="140"/><circle class="grey" cx="160" cy="242" r="20"/><rect class="grey" x="315" y="215" width="10" height="69"/><circle class="grey" cx="320" cy="250" r="20"/><rect class="grey" x="475" y="214" width="10" height="144"/><circle class="grey" cx="480" cy="286" r="20"/><rect class="grey" x="715" y="47" width="10" height="304"/><circle class="grey" cx="720" cy="194" r="20"/><rect class="blue" x="875" y="50" width="10" height="160"/><circle class="blue" cx="880" cy="127" r="20"/><rect class="grey" x="1035" y="86" width="10" height="258"/><circle class="grey" cx="1040" cy="217" r="20"/></svg>
+</div><figcaption class="cap">Mỗi chấm là phần tỷ lệ đảo chiều nhỉnh hơn so với nến thường, thanh dọc là khoảng tin cậy, đường ngang là không khác gì. Từ trái sang: pin bar, engulfing, doji trên VN30F1M, rồi cũng ba mẫu đó trên VNINDEX.</figcaption></div></figure>
+<div class="wrap"><div class="body"><p>Sách về nến Nhật thường vẽ mẫu đảo chiều ở đúng cái đáy. Pin bar chọc xuống rồi rút lên, nến sau tăng, xu hướng đổi. Hình nào cũng đúng, vì người vẽ đã biết trước đoạn sau.</p>
+<p>Khi ngồi trước chart thì chỉ có nửa bên trái. Vậy cái cần biết là trong <em>tất cả</em> những lần mẫu nến ấy xuất hiện sau một nhịp giảm, có bao nhiêu lần giá thật sự quay lên, và con số đó có hơn những nến bình thường, cũng đứng sau một nhịp giảm, hay không. Vế sau hay bị bỏ quên. Giá giảm vài nến rồi hồi là chuyện xảy ra suốt, có pin bar hay không cũng vậy.</p>
+<h2 id="ba-mẫu-viết-thành-số">Ba mẫu, viết thành số</h2>
+<p>Mẫu nến khó thử vì mỗi người nhìn một kiểu. Mình chốt một định nghĩa cho mỗi mẫu trước khi chạy, dùng cho cả hai chiều. Trước mẫu phải có một nhịp chạy năm nến.</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>Mẫu</th>
+<th>Phải có</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pin bar</td>
+<td>Thân tối đa một phần ba nến, râu dài ít nhất hai phần ba</td>
+</tr>
+<tr>
+<td>Engulfing</td>
+<td>Ngược màu, thân bao trọn thân nến trước, không quá nhỏ</td>
+</tr>
+<tr>
+<td>Doji</td>
+<td>Thân tối đa một phần mười nến</td>
+</tr>
+</tbody>
+</table></div><p>Pin bar và doji còn phải dài ít nhất bằng nến trung bình gần đó, để loại những nến tí hon lúc thị trường ngủ. Mình thử trên nến 15 phút của VN30F1M và nến ngày của VNINDEX.</p>
+<h2 id="trên-vn30f1m-thì-không-khác-gì">Trên VN30F1M thì không khác gì</h2>
+<div class="cited"><aside><p id="ev-1"><b>1</b> <span>Pin bar, engulfing và doji trên nến 15 phút của VN30F1M không đảo chiều nhiều hơn các nến khác sau cùng một nhịp chạy.</span> Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán, 1.943 phiên, 8/2018 đến 12/2026. 269 pin bar, 1.114 engulfing, 274 doji; mỗi mẫu một định nghĩa, viết trước khi chạy. <a href="../ledger/#C-candles-futures">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Trên phái sinh, bốn nến sau mẫu, tỷ lệ đi đúng chiều đảo là 50% với pin bar, 50% với engulfing và 46% với doji. Nến thường sau cùng một nhịp chạy cũng đảo 49%.<sup class="ev"><a href="#ev-1" title="Pin bar, engulfing và doji trên nến 15 phút của VN30F1M không đảo chiều nhiều hơn các nến khác sau cùng một nhịp chạy">1</a></sup></p>
+</div><div class="cited"><aside><p id="ev-2"><b>2</b> <span>Thuế chiếm khoảng một nửa chi phí một vòng mua bán nhanh VN30F1M của cá nhân.</span> Mọi giao dịch và mọi thay đổi order book của hợp đồng VN30 tháng gần nhất, lấy từ luồng dữ liệu của một công ty chứng khoán, 73 phiên, 5/8 đến 1/12/2026, khớp lệnh liên tục. Quy tắc đo viết trước khi chạy. <a href="../ledger/#C-vn30f-trip-cost">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Riêng engulfing có hơn 1.100 lần nên khó đổ cho thiếu dữ liệu. Lãi trung bình của nó chưa tới một tick mỗi lệnh, trong khi một vòng mua bán tốn khoảng sáu tick.<sup class="ev"><a href="#ev-2" title="Thuế chiếm khoảng một nửa chi phí một vòng mua bán nhanh VN30F1M của cá nhân">2</a></sup> Nếu dừng ở đây thì bài này sẽ kết luận nến đảo chiều là chuyện kể.</p>
+</div><h2 id="nhưng-engulfing-trên-vnindex-lại-có-gì-đó">Nhưng engulfing trên VNINDEX lại có gì đó</h2>
+<div class="cited"><aside><p id="ev-3"><b>3</b> <span>Trên nến ngày của VNINDEX, chỉ engulfing đảo chiều nhiều hơn các ngày khác sau cùng một nhịp chạy.</span> VNINDEX theo ngày, 58 pin bar, 150 ngày engulfing, 77 doji. Định nghĩa viết trước khi chạy. <a href="../ledger/#C-candles-index">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Trên nến ngày của VNINDEX từ 2014, pin bar và doji vẫn không tách được khỏi may rủi. Engulfing thì tách ra: 58% số lần đi đúng chiều đảo sau năm phiên, còn các ngày khác là 46%.<sup class="ev"><a href="#ev-3" title="Trên nến ngày của VNINDEX, chỉ engulfing đảo chiều nhiều hơn các ngày khác sau cùng một nhịp chạy">3</a></sup></p>
+</div><p>Lần đầu thấy vậy thì chưa nên mừng. Mình đã so mười hai cặp, và so nhiều như thế thì một cặp đẹp do ngẫu nhiên là chuyện dễ gặp. Vậy nên mình giữ nguyên định nghĩa và kiểm tra thêm ba lần, lần nào nó cũng có dịp để hỏng.</p>
+<p>Trước hết là đem sang giai đoạn chưa dùng. Dữ liệu 2007 đến 2013 không có trong lần đo đầu. Kết quả vẫn cùng hướng, và khi tách hai chiều thì phần rõ nhất nằm ở phía tăng.</p>
+<figure class="bars"><div class="legend"><span><i class="a"></i>Ngày bullish engulfing</span><span><i class="b"></i>Ngày khác sau nhịp giảm</span></div><div class="row"><span class="lab">2007 đến 2013</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:91.43%"></i></span><span class="val">64%</span><span class="bar"><i class="b" style="left:0.00%;width:61.43%"></i></span><span class="val">43%</span></span></div><div class="row"><span class="lab">2014 đến 2026</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:100.00%"></i></span><span class="val">70%</span><span class="bar"><i class="b" style="left:0.00%;width:80.00%"></i></span><span class="val">56%</span></span></div><figcaption>Tỷ lệ VNINDEX cao hơn sau năm phiên, tính từ một ngày đứng sau nhịp giảm. Bullish engulfing có 28 lần ở giai đoạn đầu và 61 lần ở giai đoạn sau.</figcaption></figure><p>Lần thứ hai khó hơn: so với những ngày cũng tăng mạnh nhưng không engulfing. FVG đã trượt đúng ở bước này trong bài về <a href="../smc-co-hieu-qua-khong/">SMC</a>, vì tác dụng của nó đến từ nhịp giá mạnh hơn là từ cái hình. Engulfing thì qua được, dù không dư dả. Sau engulfing chỉ số tăng 69% số lần, còn ngày tăng mạnh tương tự là 55%, và khoảng tin cậy của chênh lệch chạy từ 3 tới 24 điểm phần trăm.</p>
+<div class="cited"><aside><p id="ev-4"><b>4</b> <span>Sau ngày bullish engulfing, VNINDEX tăng thường hơn, kể cả ở những năm chưa dùng trong lần đo đầu.</span> VNINDEX theo ngày. Các phép kiểm tra này thêm sau lần đo đầu, giữ nguyên định nghĩa. <a href="../ledger/#C-engulfing-bullish">Kiểm tra lại trước 31/12/2027</a></p><p id="ev-5"><b>5</b> <span>Nhóm cổ phiếu ít giao dịch hơn dễ đoán hơn nhóm giao dịch nhiều nhất, nhưng vẫn không đủ trả phí.</span> Cổ phiếu HOSE còn niêm yết, xếp hạng mỗi tháng theo giá trị giao dịch 60 phiên; tính bình quân đều từng nhóm. Phần kiểm tra mua bán được thêm vào sau khi đã xem kết quả đầu. <a href="../ledger/#C-small-stocks-day-to-day">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Lần thứ ba, mình nhìn vào số tiền thay vì số lần đúng, và tới đây thì yếu đi hẳn. Từ 2014, năm phiên sau một bullish engulfing, chỉ số tăng trung bình 0,43%.<sup class="ev"><a href="#ev-4" title="Sau ngày bullish engulfing, VNINDEX tăng thường hơn, kể cả ở những năm chưa dùng trong lần đo đầu">4</a></sup> Một vòng mua bán cổ phiếu tốn khoảng 0,40%<sup class="ev"><a href="#ev-5" title="Nhóm cổ phiếu ít giao dịch hơn dễ đoán hơn nhóm giao dịch nhiều nhất, nhưng vẫn không đủ trả phí">5</a></sup>, nên gần như chẳng còn lại gì.</p>
+</div><p>Vì sao engulfing có mà pin bar thì không, mình chỉ đoán được. Một ngày mà bên mua lấy lại trọn phiên giảm hôm trước, rồi giữ được tới lúc đóng cửa, có lẽ nói nhiều hơn một cú chọc xuống rồi rút lên trong ngày. Cũng có thể mẫu 89 lần này còn may, và mười năm nữa nó sẽ nhạt đi.</p>
+<h2 id="dùng-nó-vào-việc-gì">Dùng nó vào việc gì</h2>
+<p>Với chừng năm lần mỗi năm và mức lãi ngang phí, bullish engulfing không đủ để làm một hệ thống. Phép đo này lại làm trên chỉ số, còn từng cổ phiếu thì mình chưa thử. Theo mình chỗ hợp lý nhất là khi bạn <em>đã</em> có lý do để mua và đang chờ một thời điểm: một ngày như vậy sau nhịp giảm là lý do tạm được để thôi chờ. Bearish engulfing thì yếu hơn, giá giảm sau đó đúng một nửa số lần.</p>
+<p>Với pin bar, doji và mọi mẫu nến trên khung 15 phút, mình sẽ bỏ qua cho tới khi thấy bằng chứng khác. Bằng chứng đó có thể đến từ một định nghĩa khác với của mình, nhất là nếu bạn chỉ lấy mẫu nến ở những vùng giá nhất định. Muốn kiểm tra thì đi lại đúng các bước trên:</p>
+<ol>
+<li><strong>Viết mẫu thành số trước khi mở chart.</strong> Bao nhiêu phần râu, bao nhiêu phần thân.</li>
+<li><strong>So với nến thường sau cùng một nhịp giá</strong>, đừng so với 50%.</li>
+<li><strong>Giữ lại vài năm không động tới</strong>, rồi thử đúng một lần.</li>
+<li><strong>Đổi tỷ lệ đúng ra tiền, trừ phí.</strong> Mẫu nến hay qua được ba bước đầu rồi dừng ở đây.</li>
+</ol>
+</div>
+<aside class="ask"><h2>Hỏi bạn đọc</h2><p>Mẫu nến bạn tin nhất là mẫu nào, và bạn định nghĩa nó bằng số được không?</p>
+</aside></div>
+</article>
+<section class="band grey"><div class="wrap"><h2>Câu hỏi gần với bài này</h2><div class="near"><article><h3><a href="../co-nen-trung-binh-gia-khi-lo/">Có nên trung bình giá khi lỗ? Thử nhồi lệnh gồng lỗ trên VN30F1M</a></h3><p>Với phái sinh thì không. Hơn chín trên mười lệnh đóng lãi, rồi một lệnh thua lấy lại nhiều hơn toàn bộ số đó.</p></article><article><h3><a href="../ty-le-risk-reward-bao-nhieu-la-hop-ly/">Tỷ lệ risk reward bao nhiêu là hợp lý? Thử từ 1:0,5 tới 1:5</a></h3><p>Không có con số chung. Target xa hơn thì thắng ít đi gần như tương ứng, nên tỷ lệ phải chọn theo signal của mình.</p></article><article><h3><a href="../smc-co-hieu-qua-khong/">SMC có hiệu quả không? Thử FVG, order block và quét thanh khoản trên VN30F1M</a></h3><p>Không đủ trả phí. FVG nhỉnh hơn vào lệnh ngẫu nhiên khoảng một tick rưỡi, còn một vòng mua bán tốn khoảng sáu tick.</p></article></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div class="who"><img src="../static/logo-light.svg" alt="" width="34" height="34"><p>Solo quant ở đây là một cách làm: lấy tư duy hệ thống và định lượng làm nền tảng. Mình không tự nhận là quant chính hiệu, có bằng cấp hay làm ở một firm nào.</p></div>
+  <p class="links">
+    <a href="../about/">Thêm về mình</a>
+    <a href="../ledger/">Sổ bằng chứng</a>
+<a href="../desk/">Danh mục của desk</a><a href="../feed.xml">Feed</a><a href="https://github.com/minhlucvan">GitHub</a><a href="https://www.linkedin.com/in/minh-luc-van-2880b5113/">LinkedIn</a>  </p>
+</div></footer>
+</body>
+</html>

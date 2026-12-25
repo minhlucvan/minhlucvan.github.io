@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tỷ lệ risk reward bao nhiêu là hợp lý? Thử từ 1:0,5 tới 1:5</title>
+<meta name="description" content="Không có tỷ lệ nào tự nó làm một hệ thống có lãi: target càng xa thì càng ít khi chạm. Trên VN30F1M, đổi từ 1:1 sang 1:3 chỉ thêm khoảng 2 tick mỗi lệnh, ít hơn phí. Phép đo dùng lệnh ngẫu nhiên, nên tỷ lệ của bạn phải đo từ lệnh của bạn.">
+<meta property="og:title" content="Tỷ lệ risk reward bao nhiêu là hợp lý? Thử từ 1:0,5 tới 1:5">
+<meta property="og:description" content="Không có tỷ lệ nào tự nó làm một hệ thống có lãi: target càng xa thì càng ít khi chạm. Trên VN30F1M, đổi từ 1:1 sang 1:3 chỉ thêm khoảng 2 tick mỗi lệnh, ít hơn phí. Phép đo dùng lệnh ngẫu nhiên, nên tỷ lệ của bạn phải đo từ lệnh của bạn.">
+<meta property="og:site_name" content="The Solo Quant">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta name="robots" content="max-image-preview:large">
+<meta name="google-site-verification" content="AYrQxWs_HVjciAcaRntGKkKWUL1UUP0igblLdlPh4zs">
+<meta property="article:published_time" content="2026-12-25T18:36:00+07:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Tỷ lệ risk reward bao nhiêu là hợp lý? Thử từ 1:0,5 tới 1:5", "description": "Không có tỷ lệ nào tự nó làm một hệ thống có lãi: target càng xa thì càng ít khi chạm. Trên VN30F1M, đổi từ 1:1 sang 1:3 chỉ thêm khoảng 2 tick mỗi lệnh, ít hơn phí. Phép đo dùng lệnh ngẫu nhiên, nên tỷ lệ của bạn phải đo từ lệnh của bạn.", "abstract": "Không có con số chung. Target xa hơn thì thắng ít đi gần như tương ứng, nên tỷ lệ phải chọn theo signal của mình.", "url": "https://minhlucvan.github.io/ty-le-risk-reward-bao-nhieu-la-hop-ly/", "mainEntityOfPage": "https://minhlucvan.github.io/ty-le-risk-reward-bao-nhieu-la-hop-ly/", "inLanguage": "vi", "datePublished": "2026-12-25T18:36:00+07:00", "dateModified": "2026-12-25T18:36:00+07:00", "articleSection": "Quant", "image": "https://minhlucvan.github.io/static/share.vi.png", "author": {"@type": "Person", "name": "Minh Luc Van", "url": "https://minhlucvan.github.io/about/"}, "publisher": {"@type": "Organization", "name": "The Solo Quant", "url": "https://minhlucvan.github.io/", "logo": "https://minhlucvan.github.io/static/icon-180.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Quant", "item": "https://minhlucvan.github.io/quant/"}, {"@type": "ListItem", "position": 2, "name": "Tỷ lệ risk reward bao nhiêu là hợp lý? Thử từ 1:0,5 tới 1:5"}]}]}</script>
+<meta property="og:image" content="https://minhlucvan.github.io/static/share.vi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://minhlucvan.github.io/ty-le-risk-reward-bao-nhieu-la-hop-ly/">
+<link rel="alternate" hreflang="en" href="https://minhlucvan.github.io/en/risk-reward-ratio-tested/">
+<link rel="alternate" hreflang="vi" href="https://minhlucvan.github.io/ty-le-risk-reward-bao-nhieu-la-hop-ly/">
+<link rel="alternate" hreflang="x-default" href="https://minhlucvan.github.io/ty-le-risk-reward-bao-nhieu-la-hop-ly/">
+<link rel="alternate" type="application/atom+xml" title="The Solo Quant (vi)" href="../feed.xml">
+<link rel="icon" href="../static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../static/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung</a>
+<header class="topbar wrap">
+  <a class="name" href="../"><img src="../static/logo.svg" alt="" width="34" height="34">The Solo Quant</a>
+  <nav aria-label="Chính">
+<a href="../quant/" aria-current="true">Quant</a>
+<a href="../ai-agent/">AI agent</a>
+<a href="../dau-tu/">Đầu tư</a>
+<a href="../chia-se/">Chia sẻ</a>
+    <a href="../about/">Giới thiệu</a>
+  </nav>
+  <a class="lang" href="../en/risk-reward-ratio-tested/" hreflang="en" lang="en">English</a>
+</header>
+<main id="main">
+<article>
+<header class="wrap title">
+  <p class="where"><a href="../quant/">Quant</a></p>
+  <h1>Tỷ lệ risk reward bao nhiêu là hợp lý? Thử từ 1:0,5 tới 1:5</h1>
+  <p class="abstract">Không có tỷ lệ nào tự nó làm một hệ thống có lãi: target càng xa thì càng ít khi chạm. Trên VN30F1M, đổi từ 1:1 sang 1:3 chỉ thêm khoảng 2 tick mỗi lệnh, ít hơn phí. Phép đo dùng lệnh ngẫu nhiên, nên tỷ lệ của bạn phải đo từ lệnh của bạn.</p>
+  <p class="by"><span>Minh Luc Van</span> <time datetime="2026-12-25T18:36:00+07:00">25/12/2026</time> <span>3 phút đọc</span><br>Bài viết là chia sẻ cá nhân, không phải lời khuyên đầu tư hay mua bán. Kết quả trong quá khứ không dự báo tương lai.</p>
+</header>
+<figure class="lead tone-plate"><div class="wrap"><div class="art" role="img" aria-label="Với mỗi mức target, từ 0,5 đến 5 lần stop: tổng số tick thắng được (xanh, phía trên) và tổng số tick mất đi (xám, phía dưới) của các lệnh ngẫu nhiên trên VN30F1M, trước phí."><svg viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg"><rect class="blue" x="105" y="148" width="150" height="92"/><rect class="grey" x="105" y="240" width="150" height="97"/><rect class="blue" x="315" y="106" width="150" height="134"/><rect class="grey" x="315" y="240" width="150" height="135"/><rect class="blue" x="525" y="70" width="150" height="170"/><rect class="grey" x="525" y="240" width="150" height="161"/><rect class="blue" x="735" y="55" width="150" height="185"/><rect class="grey" x="735" y="240" width="150" height="169"/><rect class="blue" x="945" y="42" width="150" height="198"/><rect class="grey" x="945" y="240" width="150" height="172"/><path class="line" d="M50 240H1150"/></svg>
+</div><figcaption class="cap">Với mỗi mức target, từ 0,5 đến 5 lần stop: tổng số tick thắng được (xanh, phía trên) và tổng số tick mất đi (xám, phía dưới) của các lệnh ngẫu nhiên trên VN30F1M, trước phí.</figcaption></div></figure>
+<div class="wrap"><div class="body"><p>Lời khuyên này có trong gần như mọi khóa học: chỉ vào lệnh khi phần thưởng ít nhất gấp hai, gấp ba phần rủi ro. Kèm theo là một phép tính rất thuyết phục. Với tỷ lệ 1:3, thắng một lệnh bù được ba lệnh thua, vậy chỉ cần đúng hơn 25% là có lãi. Ai mà không đúng nổi một phần tư số lần?</p>
+<p>Phép tính đó đúng. Chỗ hở nằm ở con số 25%, vì nó được nhắc tới như thể tỷ lệ thắng là của người giao dịch, mang đi đâu cũng theo. Thật ra khi dời target từ 1 lần stop ra 3 lần stop, giá phải đi xa gấp ba mới tới nơi, và trên đường đi có thêm rất nhiều dịp để quay lại chạm stop. Câu cần hỏi là tỷ lệ thắng giảm bao nhiêu khi target xa ra.</p>
+<h2 id="cùng-một-lệnh-năm-mức-target">Cùng một lệnh, năm mức target</h2>
+<p>Để thấy riêng phần của target, mình dùng những lệnh không có chút thông tin nào: vào VN30F1M ở một phút ngẫu nhiên, chiều cũng ngẫu nhiên, hơn 38.000 lần trong tám năm. Stop luôn là 0,3% giá, tức gần 40 tick. Mỗi lệnh được chạy năm lần với năm mức target, và lệnh nào chưa chạm gì thì đóng lúc 14:25.</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>Đặt ra</th>
+<th>Chạm target</th>
+<th>Lệnh có lãi</th>
+<th>Thực nhận</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:0,5</td>
+<td>64%</td>
+<td>65%</td>
+<td>1:0,5</td>
+</tr>
+<tr>
+<td>1:1</td>
+<td>45%</td>
+<td>50%</td>
+<td>1:1</td>
+</tr>
+<tr>
+<td>1:2</td>
+<td>24%</td>
+<td>40%</td>
+<td>1:1,6</td>
+</tr>
+<tr>
+<td>1:3</td>
+<td>13%</td>
+<td>37%</td>
+<td>1:1,9</td>
+</tr>
+<tr>
+<td>1:5</td>
+<td>5%</td>
+<td>36%</td>
+<td>1:2,1</td>
+</tr>
+</tbody>
+</table></div><div class="cited"><aside><p id="ev-1"><b>1</b> <span>Vào lệnh ngẫu nhiên trên VN30F1M thì target càng xa, tỷ lệ thắng giảm gần như đúng bằng phần thưởng tăng lên.</span> Dữ liệu một phút của VN30F1M từ biểu đồ công khai của một công ty chứng khoán, 1.943 phiên, 8/2018 đến 12/2026. 38.860 lệnh vào ngẫu nhiên, stop 0,3% giá, thoát trước 14:25. Cách đo viết trước khi chạy. <a href="../ledger/#C-rr-random">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Cột cuối lấy mức lãi trung bình của lệnh lãi chia cho mức lỗ trung bình của lệnh lỗ. Đây là chỗ mình thấy đáng chú ý nhất: người đặt 1:5 trong ngày thực ra đang chơi một hệ thống khoảng 1:2. Hai mươi lệnh mới có một lệnh tới được target, còn phần lớn lệnh lãi là do hết giờ mà đang dương.<sup class="ev"><a href="#ev-1" title="Vào lệnh ngẫu nhiên trên VN30F1M thì target càng xa, tỷ lệ thắng giảm gần như đúng bằng phần thưởng tăng lên">1</a></sup></p>
+</div><p>Tổng phần thắng và tổng phần thua thì gần như bằng nhau ở mọi mức, như hai hàng cột trong hình đầu bài. Target gần cho nhiều lệnh thắng nhỏ, target xa cho ít lệnh thắng lớn, và với một lệnh vào không có lý do thì cả hai cộng lại quanh số không.</p>
+<h2 id="target-xa-có-nhỉnh-hơn-một-chút">Target xa có nhỉnh hơn một chút</h2>
+<p>&quot;Gần như&quot; ở trên là có ý. Trước khi chạy mình đoán cả năm mức sẽ như nhau, và chúng không hẳn như nhau.</p>
+<figure class="bars"><div class="legend"><span><i class="a"></i>2018 đến 2022</span><span><i class="b"></i>2023 đến 2026</span></div><div class="row"><span class="lab">Target 0,5 lần stop</span><span class="pair"><span class="bar"><i class="a neg" style="left:0.00%;width:16.28%"></i></span><span class="val">−0,7</span><span class="bar"><i class="b neg" style="left:6.98%;width:9.30%"></i></span><span class="val">−0,4</span></span></div><div class="row"><span class="lab">Target 1 lần</span><span class="pair"><span class="bar"><i class="a neg" style="left:13.95%;width:2.33%"></i></span><span class="val">−0,1</span><span class="bar"><i class="b" style="left:16.28%;width:0.00%"></i></span><span class="val">0,0</span></span></div><div class="row"><span class="lab">Target 2 lần</span><span class="pair"><span class="bar"><i class="a" style="left:16.28%;width:37.21%"></i></span><span class="val">1,6</span><span class="bar"><i class="b" style="left:16.28%;width:18.60%"></i></span><span class="val">0,8</span></span></div><div class="row"><span class="lab">Target 3 lần</span><span class="pair"><span class="bar"><i class="a" style="left:16.28%;width:55.81%"></i></span><span class="val">2,4</span><span class="bar"><i class="b" style="left:16.28%;width:46.51%"></i></span><span class="val">2,0</span></span></div><div class="row"><span class="lab">Target 5 lần</span><span class="pair"><span class="bar"><i class="a" style="left:16.28%;width:83.72%"></i></span><span class="val">3,6</span><span class="bar"><i class="b" style="left:16.28%;width:76.74%"></i></span><span class="val">3,3</span></span></div><figcaption>Lãi lỗ trung bình mỗi lệnh ngẫu nhiên trên VN30F1M, trước phí, tính bằng tick. Stop 0,3% giá. Một vòng mua bán tốn khoảng 6,2 tick.</figcaption></figure><p>Target càng xa càng khá, ở cả hai giai đoạn, và chênh lệch giữa 1:3 với 1:1 vượt quá mức may rủi. Cách hiểu của mình là trong phiên, VN30F1M có xu hướng đi tiếp nhiều hơn quay đầu một chút, nên chốt sớm thì cắt mất phần đi tiếp đó. Ở một thị trường hay quay đầu, bảng này có thể lật ngược. Tức là tỷ lệ tốt hơn đến từ cách giá vận động ở đây, chưa chắc đúng ở nơi khác.</p>
+<div class="cited"><aside><p id="ev-2"><b>2</b> <span>Thuế chiếm khoảng một nửa chi phí một vòng mua bán nhanh VN30F1M của cá nhân.</span> Mọi giao dịch và mọi thay đổi order book của hợp đồng VN30 tháng gần nhất, lấy từ luồng dữ liệu của một công ty chứng khoán, 73 phiên, 5/8 đến 1/12/2026, khớp lệnh liên tục. Quy tắc đo viết trước khi chạy. <a href="../ledger/#C-vn30f-trip-cost">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Và mức nhỉnh hơn vẫn nằm dưới chi phí.<sup class="ev"><a href="#ev-2" title="Thuế chiếm khoảng một nửa chi phí một vòng mua bán nhanh VN30F1M của cá nhân">2</a></sup> Dù chọn tỷ lệ nào, một lệnh vào ngẫu nhiên cũng lỗ sau phí.</p>
+</div><h2 id="stop-hẹp-làm-tỷ-lệ-đẹp-trên-giấy">Stop hẹp làm tỷ lệ đẹp trên giấy</h2>
+<p>Có một cách rất nhanh để biến 1:1 thành 1:3 mà không cần dời target: kéo stop lại gần. Trên chart thì nhìn hợp lý hẳn ra. Nhưng phí không co lại theo stop, nên stop càng hẹp thì phí chiếm phần càng lớn của số tiền đem ra rủi ro.</p>
+<figure class="bars"><div class="row"><span class="lab">Stop 20 tick</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:100.00%"></i></span><span class="val">43,7%</span></span></div><div class="row"><span class="lab">Stop 40 tick</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:88.10%"></i></span><span class="val">38,5%</span></span></div><div class="row"><span class="lab">Stop 80 tick</span><span class="pair"><span class="bar"><i class="a" style="left:0.00%;width:82.15%"></i></span><span class="val">35,9%</span></span></div><figcaption>Tỷ lệ thắng cần có để hòa vốn với target gấp đôi stop, sau 6,2 tick phí. Nếu không có phí thì chỉ cần 33,3%.</figcaption></figure><div class="cited"><aside><p id="ev-3"><b>3</b> <span>Phí đẩy tỷ lệ thắng cần có lên cao, stop càng hẹp thì đẩy càng nhiều.</span> Phép tính; phần chuỗi thua giả định các lệnh độc lập với nhau. <a href="../ledger/#C-rr-arithmetic">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Người đặt stop 2 điểm (20 tick) phải thắng thêm mười điểm phần trăm so với phép tính trong sách, chỉ để không mất tiền.<sup class="ev"><a href="#ev-3" title="Phí đẩy tỷ lệ thắng cần có lên cao, stop càng hẹp thì đẩy càng nhiều">3</a></sup></p>
+</div><p>Tỷ lệ cao còn có một cái giá ít ai nhắc là chuỗi thua. Một hệ thống thắng một nửa số lệnh thì hiếm khi gặp mười lệnh thua liền trong một trăm lệnh, khoảng 4% số lần. Với hệ thống chỉ thắng một phần tư, chuyện đó xảy ra tới 79% số lần. Nó hoàn toàn bình thường, mà nhìn từ bên trong thì rất giống một hệ thống đã hỏng.</p>
+<h2 id="nhưng-lệnh-của-mình-đâu-có-ngẫu-nhiên">Nhưng lệnh của mình đâu có ngẫu nhiên</h2>
+<p>Đúng, và đó là lý do bài này không kết luận được tỷ lệ nào tốt nhất cho bạn. Nếu signal của bạn có edge thì target quyết định bạn giữ lại được bao nhiêu của edge đó. Signal bắt nhịp ngắn mà đặt 1:5 thì ngồi nhìn lãi chạy ngược về. Signal bắt xu hướng mà chốt ở 1:1 thì bỏ đi đúng mấy lệnh nuôi cả hệ thống.</p>
+<p>Vậy tỷ lệ nên lấy ra từ lệnh cũ, không lấy từ lời khuyên. Mình sẽ làm theo thứ tự này:</p>
+<ol>
+<li><strong>Với mỗi lệnh đã đóng, ghi giá từng đi xa nhất về phía mình bao nhiêu</strong> trước khi chạm stop hoặc hết giờ, tính bằng số lần stop.</li>
+<li><strong>Đếm bao nhiêu lệnh từng tới 1 lần, 2 lần, 3 lần.</strong> Đây là tỷ lệ chạm target thật của signal.</li>
+<li><strong>Tính lãi trung bình sau phí ở từng mức.</strong> Nhớ tính cả lệnh không chạm bên nào.</li>
+<li><strong>Xem các mức cạnh nhau.</strong> Nếu 1:2 và 1:3 đều ổn thì yên tâm hơn nhiều so với một mức 1:2,4 đứng một mình giữa hai mức lỗ, chuyện mình đã viết ở bài <a href="../overfitting-la-gi/">Overfitting là gì</a>.</li>
+</ol>
+<p>Cần chừng một trăm lệnh trở lên thì mấy con số này mới bớt nhảy. Nếu làm xong mà mức nào cũng quanh số không, như bảng ở đầu bài, thì chỗ cần sửa là lý do vào lệnh. Đổi tỷ lệ thêm lần nữa cũng chỉ đổi hình dạng của khoản lỗ.</p>
+</div>
+<aside class="ask"><h2>Hỏi bạn đọc</h2><p>Tỷ lệ bạn đặt ra và tỷ lệ bạn thực nhận trong ba mươi lệnh gần nhất lệch nhau bao nhiêu?</p>
+</aside></div>
+</article>
+<section class="band grey"><div class="wrap"><h2>Câu hỏi gần với bài này</h2><div class="near"><article><h3><a href="../co-nen-trung-binh-gia-khi-lo/">Có nên trung bình giá khi lỗ? Thử nhồi lệnh gồng lỗ trên VN30F1M</a></h3><p>Với phái sinh thì không. Hơn chín trên mười lệnh đóng lãi, rồi một lệnh thua lấy lại nhiều hơn toàn bộ số đó.</p></article><article><h3><a href="../nen-dao-chieu-co-dung-khong/">Nến đảo chiều có đúng không? Thử pin bar, engulfing và doji</a></h3><p>Pin bar và doji thì không thấy gì. Bullish engulfing trên nến ngày VNINDEX có dấu hiệu, còn khung 15 phút của VN30F1M thì không.</p></article><article><h3><a href="../smc-co-hieu-qua-khong/">SMC có hiệu quả không? Thử FVG, order block và quét thanh khoản trên VN30F1M</a></h3><p>Không đủ trả phí. FVG nhỉnh hơn vào lệnh ngẫu nhiên khoảng một tick rưỡi, còn một vòng mua bán tốn khoảng sáu tick.</p></article></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div class="who"><img src="../static/logo-light.svg" alt="" width="34" height="34"><p>Solo quant ở đây là một cách làm: lấy tư duy hệ thống và định lượng làm nền tảng. Mình không tự nhận là quant chính hiệu, có bằng cấp hay làm ở một firm nào.</p></div>
+  <p class="links">
+    <a href="../about/">Thêm về mình</a>
+    <a href="../ledger/">Sổ bằng chứng</a>
+<a href="../desk/">Danh mục của desk</a><a href="../feed.xml">Feed</a><a href="https://github.com/minhlucvan">GitHub</a><a href="https://www.linkedin.com/in/minh-luc-van-2880b5113/">LinkedIn</a>  </p>
+</div></footer>
+</body>
+</html>
