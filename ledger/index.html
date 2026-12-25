@@ -387,7 +387,7 @@
     <div><h2>Bỏ quên các quỹ đã chết thì mẫu càng dài, trung bình càng đẹp giả</h2>
     <p class="num">0,07% mỗi năm với mẫu một năm; 1% mỗi năm với mẫu dài hơn 15 năm</p>
     <p class="note">Carhart, Carpenter, Lynch và Musto, Mutual Fund Survivorship, 2002; đọc toàn văn.</p>
-    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../selection-bias-la-gi/">Selection bias là gì? Thiên kiến chọn lọc trong trading</a>, <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a></p></div>
   </li>
   <li id="C-futures-tax-fees" class="sourced">
     <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
@@ -443,7 +443,7 @@
     <div><h2>Chọn sự kiện bằng thông tin về sau đã tạo ra một hiệu ứng không có thật</h2>
     <p class="num">+1,496 ATR khi có thông tin về sau; −0,025 ATR (p 0,567) khi bỏ đi</p>
     <p class="note">Cùng các sự kiện mức giá, chấm điểm từ hai điểm bắt đầu khác nhau.</p>
-    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../vi-sao-chien-luoc-giao-dich-that-bai/">Vì sao phần lớn chiến lược giao dịch thất bại khi đem kiểm chứng?</a>, <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a></p></div>
+    <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../selection-bias-la-gi/">Selection bias là gì? Thiên kiến chọn lọc trong trading</a>, <a href="../vi-sao-chien-luoc-giao-dich-that-bai/">Vì sao phần lớn chiến lược giao dịch thất bại khi đem kiểm chứng?</a>, <a href="../loi-thuong-gap-khi-backtest/">Vì sao backtest đẹp vẫn không đáng tin? Những lỗi thường gặp</a></p></div>
   </li>
   <li id="C-hnx-to-hose" class="sourced">
     <div class="side"><span class="st">Còn đúng</span><span>Bên ngoài</span></div>
@@ -808,6 +808,34 @@
     <p class="num">Tương quan thứ hạng giữa 6 tháng trước và 3 tháng sau: +0,11 (t 2,8); khoảng 0 ở khung 12 tháng</p>
     <p class="note">15 ngành, chia đều tiền, theo tháng, 3/2013 đến 11/2026. Mang tính thăm dò.</p>
     <p class="note">Kiểm tra lại trước 31/12/2027. Dùng trong: <a href="../factor-investing-viet-nam/">Chọn cổ phiếu theo P/B thấp, ROE cao hay momentum? So các factor ở Việt Nam</a></p></div>
+  </li>
+  <li id="C-select-backward" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Nhìn ngược từ các phiên tăng mạnh, phiên trước có range rộng trông như một signal</h2>
+    <p class="num">53,6% trong số 5% phiên tăng mạnh nhất đứng sau một phiên range rộng, so với 38,7% của mọi phiên; với 5% phiên giảm mạnh nhất là 50,5%</p>
+    <p class="note">VN30F1M, mỗi phiên một mức lợi nhuận từ giá đầu tới giá cuối phần khớp lệnh liên tục, 9/2018 đến 12/2026. Rộng là hơn trung bình range của 20 phiên trước đó.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../selection-bias-la-gi/">Selection bias là gì? Thiên kiến chọn lọc trong trading</a></p></div>
+  </li>
+  <li id="C-select-forward" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Đọc xuôi, sau phiên range rộng là tăng mạnh và giảm mạnh ngang nhau, và thường là không có gì</h2>
+    <p class="num">Sau phiên rộng: 7,0% tăng mạnh, 6,6% giảm mạnh, 86,5% không thuộc hai nhóm; lợi nhuận trung bình 0,022% chưa trừ phí (t 0,42). Sau các phiên khác là 3,8% và 4,1%</p>
+    <p class="note">VN30F1M, mỗi phiên một mức lợi nhuận từ giá đầu tới giá cuối phần khớp lệnh liên tục, 9/2018 đến 12/2026. Mạnh là 5% số phiên ở mỗi đầu; rộng là hơn trung bình range của 20 phiên trước đó.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../selection-bias-la-gi/">Selection bias là gì? Thiên kiến chọn lọc trong trading</a></p></div>
+  </li>
+  <li id="C-select-leavers" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Chỉ hỏi những người còn giao dịch thì một nhóm không có edge trông tốt hơn nhiều</h2>
+    <p class="num">76,0% đã nghỉ sau 750 ngày; 47,3% số người còn lại có lời, so với 11,3% của tất cả</p>
+    <p class="note">Mô phỏng: 20.000 người không có edge, mỗi ngày một lệnh, volatility 1,5%, phí 0,05% mỗi ngày, nghỉ hẳn khi mất 30%.</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../selection-bias-la-gi/">Selection bias là gì? Thiên kiến chọn lọc trong trading</a></p></div>
+  </li>
+  <li id="C-select-stopping" class="measured">
+    <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>
+    <div><h2>Chấm một chiến lược vô dụng sau mỗi lệnh thì nó lọt qua nhiều hơn hẳn</h2>
+    <p class="num">Lọt qua trong vòng 250 lệnh: 5,0% nếu chấm một lần ở cuối, 13,2% nếu cứ 50 lệnh chấm một lần, 26,9% nếu chấm sau mỗi lệnh từ lệnh 20</p>
+    <p class="note">Mô phỏng: 20.000 chiến lược có kết quả phân phối chuẩn, độc lập và không có edge; kiểm định một phía ở mức 5% (t trên 1,645).</p>
+    <p class="note">Kiểm tra lại trước 31/12/2028. Dùng trong: <a href="../selection-bias-la-gi/">Selection bias là gì? Thiên kiến chọn lọc trong trading</a></p></div>
   </li>
   <li id="C-seven-is-two-days" class="measured">
     <div class="side"><span class="st">Còn đúng</span><span>Backtest</span></div>

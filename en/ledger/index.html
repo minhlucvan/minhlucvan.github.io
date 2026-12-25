@@ -387,7 +387,7 @@
     <div><h2>Leaving out dead funds flatters the average more as the sample gets longer</h2>
     <p class="num">0.07% a year for one-year samples; 1% a year for samples longer than 15 years</p>
     <p class="note">Carhart, Carpenter, Lynch and Musto, Mutual Fund Survivorship, 2002; full text.</p>
-    <p class="note">Recheck by 31 December 2028. Used in: <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a></p></div>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../selection-bias-in-trading/">What is selection bias in trading? Three ways it misleads you</a>, <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a></p></div>
   </li>
   <li id="C-futures-tax-fees" class="sourced">
     <div class="side"><span class="st">Holds</span><span>External</span></div>
@@ -443,7 +443,7 @@
     <div><h2>Choosing events with later information created an effect that did not exist</h2>
     <p class="num">+1.496 ATR with hindsight; −0.025 ATR (p 0.567) without it</p>
     <p class="note">The same price-level events, scored from two different starting points.</p>
-    <p class="note">Recheck by 31 December 2027. Used in: <a href="../most-trading-ideas-fail/">Why do most trading strategies fail when you test them?</a>, <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a></p></div>
+    <p class="note">Recheck by 31 December 2027. Used in: <a href="../selection-bias-in-trading/">What is selection bias in trading? Three ways it misleads you</a>, <a href="../most-trading-ideas-fail/">Why do most trading strategies fail when you test them?</a>, <a href="../quant-trader-traps/">Backtesting mistakes: why a good backtest can still be wrong</a></p></div>
   </li>
   <li id="C-hnx-to-hose" class="sourced">
     <div class="side"><span class="st">Holds</span><span>External</span></div>
@@ -808,6 +808,34 @@
     <p class="num">Rank link between the past 6 months and the next 3: +0.11 (t 2.8); about 0 at 12 months</p>
     <p class="note">15 sectors, equal weight, monthly, 3/2013 to 11/2026. Exploratory.</p>
     <p class="note">Recheck by 31 December 2027. Used in: <a href="../factor-investing-vietnam/">Value, quality or momentum: which factor works in Vietnam?</a></p></div>
+  </li>
+  <li id="C-select-backward" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Looking back from big up days, a wide session the day before looks like a signal</h2>
+    <p class="num">53.6% of the strongest 5% of sessions followed a wide-range session, against 38.7% of all sessions; for the weakest 5% it was 50.5%</p>
+    <p class="note">VN30F1M, one return per session from first to last continuous price, September 2018 to December 2026. Wide means above the average range of the 20 sessions before it.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../selection-bias-in-trading/">What is selection bias in trading? Three ways it misleads you</a></p></div>
+  </li>
+  <li id="C-select-forward" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Read forwards, a wide session is followed by big moves up and down about equally, and usually by neither</h2>
+    <p class="num">After a wide session: 7.0% big up, 6.6% big down, 86.5% neither; average return 0.022% before costs (t 0.42). After other sessions 3.8% and 4.1%</p>
+    <p class="note">VN30F1M, one return per session from first to last continuous price, September 2018 to December 2026. Big means the top or bottom 5% of all sessions; wide means above the average range of the 20 sessions before it.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../selection-bias-in-trading/">What is selection bias in trading? Three ways it misleads you</a></p></div>
+  </li>
+  <li id="C-select-leavers" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Asking only the traders who stayed makes a group with no edge look much better</h2>
+    <p class="num">76.0% had left after 750 days; 47.3% of those remaining were in profit, against 11.3% of everybody</p>
+    <p class="note">Simulation: 20,000 traders with no edge, one trade a day, 1.5% volatility, 0.05% cost a day, leaving for good at a 30% loss.</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../selection-bias-in-trading/">What is selection bias in trading? Three ways it misleads you</a></p></div>
+  </li>
+  <li id="C-select-stopping" class="measured">
+    <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
+    <div><h2>Checking a worthless strategy after every trade makes it pass far more often</h2>
+    <p class="num">Passing at some point within 250 trades: 5.0% with one check at the end, 13.2% checking every 50 trades, 26.9% checking after every trade from the 20th</p>
+    <p class="note">Simulation: 20,000 strategies with normally distributed, independent results and no edge; one-sided test at the 5% level (t above 1.645).</p>
+    <p class="note">Recheck by 31 December 2028. Used in: <a href="../selection-bias-in-trading/">What is selection bias in trading? Three ways it misleads you</a></p></div>
   </li>
   <li id="C-seven-is-two-days" class="measured">
     <div class="side"><span class="st">Holds</span><span>Backtest</span></div>
