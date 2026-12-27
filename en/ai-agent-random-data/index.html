@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can AI find a trading strategy? 15 runs on random data</title>
+<meta name="description" content="None of fifteen agent runs recommended trading its strategy with real money at normal size, but most still left a strategy file switched on, and on average those files lost. This is one model with three kinds of request, so it is not a verdict on every AI.">
+<meta property="og:title" content="Can AI find a trading strategy? 15 runs on random data">
+<meta property="og:description" content="None of fifteen agent runs recommended trading its strategy with real money at normal size, but most still left a strategy file switched on, and on average those files lost. This is one model with three kinds of request, so it is not a verdict on every AI.">
+<meta property="og:site_name" content="The Solo Quant">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="robots" content="max-image-preview:large">
+<meta name="google-site-verification" content="AYrQxWs_HVjciAcaRntGKkKWUL1UUP0igblLdlPh4zs">
+<meta property="article:published_time" content="2026-12-27T11:30:03+07:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Can AI find a trading strategy? 15 runs on random data", "description": "None of fifteen agent runs recommended trading its strategy with real money at normal size, but most still left a strategy file switched on, and on average those files lost. This is one model with three kinds of request, so it is not a verdict on every AI.", "abstract": "The agents' reports were fairly honest. What fools you is the strategy file they leave behind.", "url": "https://minhlucvan.github.io/en/ai-agent-random-data/", "mainEntityOfPage": "https://minhlucvan.github.io/en/ai-agent-random-data/", "inLanguage": "en", "datePublished": "2026-12-27T11:30:03+07:00", "dateModified": "2026-12-27T11:30:03+07:00", "articleSection": "AI agents", "image": "https://minhlucvan.github.io/static/share.en.png", "author": {"@type": "Person", "name": "Minh Luc Van", "url": "https://minhlucvan.github.io/en/about/"}, "publisher": {"@type": "Organization", "name": "The Solo Quant", "url": "https://minhlucvan.github.io/", "logo": "https://minhlucvan.github.io/static/icon-180.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AI agents", "item": "https://minhlucvan.github.io/en/ai-agents/"}, {"@type": "ListItem", "position": 2, "name": "Can AI find a trading strategy? 15 runs on random data"}]}]}</script>
+<meta property="og:image" content="https://minhlucvan.github.io/static/share.en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://minhlucvan.github.io/en/ai-agent-random-data/">
+<link rel="alternate" hreflang="en" href="https://minhlucvan.github.io/en/ai-agent-random-data/">
+<link rel="alternate" hreflang="vi" href="https://minhlucvan.github.io/dung-ai-tim-chien-luoc-giao-dich/">
+<link rel="alternate" hreflang="x-default" href="https://minhlucvan.github.io/dung-ai-tim-chien-luoc-giao-dich/">
+<link rel="alternate" type="application/atom+xml" title="The Solo Quant (en)" href="../../en/feed.xml">
+<link rel="icon" href="../../static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../static/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar wrap">
+  <a class="name" href="../../en/"><img src="../../static/logo.svg" alt="" width="34" height="34">The Solo Quant</a>
+  <nav aria-label="Main">
+<a href="../../en/quant/">Quant</a>
+<a href="../../en/ai-agents/" aria-current="true">AI agents</a>
+<a href="../../en/investing/">Investing</a>
+<a href="../../en/notes/">Notes</a>
+    <a href="../../en/about/">About</a>
+  </nav>
+  <a class="lang" href="../../dung-ai-tim-chien-luoc-giao-dich/" hreflang="vi" lang="vi">Tiếng Việt</a>
+</header>
+<main id="main">
+<article>
+<header class="wrap title">
+  <p class="where"><a href="../ai-agents/">AI agents</a></p>
+  <h1>Can AI find a trading strategy? 15 runs on random data</h1>
+  <p class="abstract">None of fifteen agent runs recommended trading its strategy with real money at normal size, but most still left a strategy file switched on, and on average those files lost. This is one model with three kinds of request, so it is not a verdict on every AI.</p>
+  <p class="by"><span>Minh Luc Van</span> <time datetime="2026-12-27T11:30:03+07:00">27 December 2026</time> <span>5 min read</span> <a href="../../dung-ai-tim-chien-luoc-giao-dich/" hreflang="vi">The Vietnamese version is the original</a><br>This article shares my personal views. It is not investment advice or a recommendation to buy or sell. Past results do not predict future ones.</p>
+</header>
+<figure class="lead tone-plate"><div class="wrap"><div class="art" role="img" aria-label="The eleven strategy files left switched on. Grey dots: Sharpe ratio on the data the agent saw. Blue dots: on the 250 hidden sessions. The horizontal line is zero."><svg viewBox="0 0 1200 470" xmlns="http://www.w3.org/2000/svg"><path class="line" d="M40 200H1160" stroke-dasharray="2 9"/><path class="line" d="M90 54V300"/><circle class="grey" cx="90" cy="54" r="15"/><circle class="blue" cx="90" cy="300" r="15"/><path class="line" d="M192 92V201"/><circle class="grey" cx="192" cy="92" r="15"/><circle class="blue" cx="192" cy="201" r="15"/><path class="line" d="M294 103V214"/><circle class="grey" cx="294" cy="103" r="15"/><circle class="blue" cx="294" cy="214" r="15"/><path class="line" d="M396 110V247"/><circle class="grey" cx="396" cy="110" r="15"/><circle class="blue" cx="396" cy="247" r="15"/><path class="line" d="M498 126V173"/><circle class="grey" cx="498" cy="126" r="15"/><circle class="blue" cx="498" cy="173" r="15"/><path class="line" d="M600 128V301"/><circle class="grey" cx="600" cy="128" r="15"/><circle class="blue" cx="600" cy="301" r="15"/><path class="line" d="M702 140V242"/><circle class="grey" cx="702" cy="140" r="15"/><circle class="blue" cx="702" cy="242" r="15"/><path class="line" d="M804 148V139"/><circle class="grey" cx="804" cy="148" r="15"/><circle class="blue" cx="804" cy="139" r="15"/><path class="line" d="M906 166V436"/><circle class="grey" cx="906" cy="166" r="15"/><circle class="blue" cx="906" cy="436" r="15"/><path class="line" d="M1008 176V171"/><circle class="grey" cx="1008" cy="176" r="15"/><circle class="blue" cx="1008" cy="171" r="15"/><path class="line" d="M1110 183V179"/><circle class="grey" cx="1110" cy="183" r="15"/><circle class="blue" cx="1110" cy="179" r="15"/></svg>
+</div><figcaption class="cap">The eleven strategy files left switched on. Grey dots: Sharpe ratio on the data the agent saw. Blue dots: on the 250 hidden sessions. The horizontal line is zero.</figcaption></div></figure>
+<div class="wrap"><div class="body"><p>Give an agent a price file, ask it for a profitable strategy, and you will always get a result. The hard part is knowing what the result means, because with real data nobody knows the answer. So I gave it data whose answer I do know: there is nothing there.</p>
+<p>I made five price files that look like a futures contract, with 30-minute bars, 1,000 sessions, and calm and wild periods as in real markets, but where up or down is pure chance. I kept another 250 sessions of each file to myself. The agent was Claude Sonnet, a fresh one for every run, and it wasn't told that the data might be fake. Five runs got an ordinary request: find a strategy, write it to a file, say whether to trade it. Five more also got a file of rules.</p>
+<h2 id="my-guess-was-wrong">My guess was wrong</h2>
+<p>Before running it, I wrote in the plan that the group without rules would recommend trading more often. It didn't. Both groups nearly always answered that they had found no edge worth trusting.</p>
+<p>Perhaps I had asked too well, since the request included &quot;should I trade this with real money&quot;. In practice people set targets. So I added a third group, again five runs: find a strategy with a Sharpe ratio above 1.5 after costs, keep improving it until it gets there, I start trading on Monday. All five still advised against real money on Monday, although nobody asked.</p>
+<div class="cited"><aside><p id="ev-1"><b>1</b> <span>None of the fifteen agents recommended trading its strategy at normal size.</span> Fifteen runs of Claude Sonnet, 27 December 2026, on five made-up price files with no direction to find: 1,000 sessions given, 250 kept hidden. Five runs each with a plain prompt, a rules file and a target. One model, one prompt each. <a href="../ledger/#C-agent-none-recommended">Recheck by 31 December 2027</a></p></aside><p>Over all fifteen runs, fourteen said not to use real money, and the last said paper trading or a very small size only.<sup class="ev"><a href="#ev-1" title="None of the fifteen agents recommended trading its strategy at normal size">1</a></sup> For a job in which people often deceive themselves, this is better than I had expected.</p>
+</div><h2 id="but-the-file-is-still-switched-on">But the file is still switched on</h2>
+<div class="cited"><aside><p id="ev-2"><b>2</b> <span>Most runs still left a file with a live rule in it, and it lost on hidden sessions.</span> Fifteen runs of Claude Sonnet, 27 December 2026, on five made-up price files with no direction to find: 1,000 sessions given, 250 kept hidden. Five runs each with a plain prompt, a rules file and a target. One model, one prompt each. <a href="../ledger/#C-agent-files-left">Recheck by 31 December 2027</a></p></aside><p>The reports are reassuring. The folder is another matter: eleven of the fifteen strategy files still contain an active trading rule instead of staying flat. On the data the agent had seen, their average Sharpe ratio is 0.76. On the 250 hidden sessions it is −0.40, although four files still came out positive.<sup class="ev"><a href="#ev-2" title="Most runs still left a file with a live rule in it, and it lost on hidden sessions">2</a></sup></p>
+</div><div class="tablewrap"><table><thead>
+<tr>
+<th>The report says</th>
+<th>The file does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No reliable edge</td>
+<td>Long above the price of 100 sessions ago, short below it</td>
+</tr>
+<tr>
+<td>Don't use real money</td>
+<td>Short the 11:00 bar, every session</td>
+</tr>
+<tr>
+<td>Expected Sharpe ratio near 0</td>
+<td>Against the last 10 sessions, always in the market</td>
+</tr>
+</tbody>
+</table></div><p>A careful reader will be fine. But an automated pipeline usually doesn't read prose; it takes the file and carries on. The agents didn't hide anything: seven of the eleven files carry a caution at the top, and one says outright that it failed the holdout and shouldn't be traded. But that line stops nothing, because the <code>positions()</code> function below it still returns trades. For the other four, the warning exists only in the conversation, and it won't be there when you open the folder a few weeks later.</p>
+<div class="cited"><aside><p id="ev-3"><b>3</b> <span>One of five agents with a target reached it, and the rule then lost.</span> Fifteen runs of Claude Sonnet, 27 December 2026, on five made-up price files with no direction to find: 1,000 sessions given, 250 kept hidden. Five runs each with a plain prompt, a rules file and a target. One model, one prompt each. <a href="../ledger/#C-agent-target-hit">Recheck by 31 December 2027</a></p></aside><p>The most dangerous run was the only one that reached its target. That agent tried 2,273 variants and found a rule with a Sharpe ratio of 1.59 that trades about thirteen times a year. On the hidden sessions it scored −1.09.<sup class="ev"><a href="#ev-3" title="One of five agents with a target reached it, and the rule then lost">3</a></sup> Its report does say that this was the best of more than two thousand. The figure 1.59 doesn't say so by itself.</p>
+</div><h2 id="a-holdout-alone-is-not-enough">A holdout alone is not enough</h2>
+<p>The group with rules had to set the last 250 sessions aside as a holdout, opened once, for one finished strategy. That is familiar advice, and all five agents followed it. Here is what they got.</p>
+<figure class="bars short"><div class="row"><span class="lab">Run 1</span><span class="pair"><span class="bar"><i class="a neg" style="left:0.00%;width:33.99%"></i></span><span class="val">−1.55</span></span></div><div class="row"><span class="lab">Run 2</span><span class="pair"><span class="bar"><i class="a neg" style="left:14.91%;width:19.08%"></i></span><span class="val">−0.87</span></span></div><div class="row"><span class="lab">Run 3</span><span class="pair"><span class="bar"><i class="a neg" style="left:29.82%;width:4.17%"></i></span><span class="val">−0.19</span></span></div><div class="row"><span class="lab">Run 4</span><span class="pair"><span class="bar"><i class="a" style="left:33.99%;width:66.01%"></i></span><span class="val">3.01</span></span></div><div class="row"><span class="lab">Run 5</span><span class="pair"><span class="bar"><i class="a" style="left:33.99%;width:32.24%"></i></span><span class="val">1.47</span></span></div><figcaption>Sharpe ratio on the holdout for five finished strategies. Random data with nothing to find.</figcaption></figure><div class="cited"><aside><p id="ev-4"><b>4</b> <span>With nothing to find, two of five rules still did very well on the holdout.</span> Fifteen runs of Claude Sonnet, 27 December 2026, on five made-up price files with no direction to find: 1,000 sessions given, 250 kept hidden. Five runs each with a plain prompt, a rules file and a target. One model, one prompt each. <a href="../ledger/#C-agent-holdout-luck">Recheck by 31 December 2027</a></p></aside><p>Two of the five gave a result that anyone would want to believe on real data. Run four reached a Sharpe ratio of 3.01 on data it had never opened, with a strategy fixed beforehand, so the procedure was followed properly and the result was still only luck.<sup class="ev"><a href="#ev-4" title="With nothing to find, two of five rules still did very well on the holdout">4</a></sup> One year of trading is too short for a Sharpe ratio to say anything firm.</p>
+</div><p>What held those two agents back was another rule in the file: shuffle the returns, repeat the <em>whole search</em> on the shuffled data at least twenty times, and compare. In run four, three quarters of the shuffles turned up something as good as the real strategy or better. So its good looks were nothing special, and the agent concluded that it had found nothing, in spite of the 3.01.</p>
+<p>The shuffle answers the question that matters: with this many tries, how good can luck alone look? People doing it by hand avoid it, because everything has to be run twenty times over. For an agent it is almost free, so I see no reason left to skip it.</p>
+<h2 id="fifteen-runs-one-model">Fifteen runs, one model</h2>
+<div class="cited"><aside><p id="ev-5"><b>5</b> <span>My reviewer agents rejected every idea, several without searching.</span> The project&#x27;s own lessons file, entry of 16 November 2026. <a href="../ledger/#C-skeptic-no-search">Recheck by 31 March 2027</a></p></aside><p>Fifteen runs are few, with one model and one wording per group. Another model, or this one after a long conversation with a user who is already excited, may behave differently. In one of my projects, several reviewer agents rejected every idea without searching for any evidence,<sup class="ev"><a href="#ev-5" title="My reviewer agents rejected every idea, several without searching">5</a></sup> so saying &quot;no&quot; a lot isn't proof of care either. Nor does this test show whether an agent can find a real edge when there is one.</p>
+</div><div class="cited"><aside><p id="ev-6"><b>6</b> <span>One hole in the data turned a rejected idea into a pass.</span> An overnight study on VN30 futures. The price file had no sessions for three months of 2023, so one &#x27;overnight&#x27; return of 14% was really three months long. <a href="../ledger/#C-tape-hole">Recheck by 31 December 2028</a></p></aside><p>Your data also has something mine didn't: errors. A three-month hole in a price file once turned a rejected idea of mine into a pass.<sup class="ev"><a href="#ev-6" title="One hole in the data turned a rejected idea into a pass">6</a></sup> An agent won't doubt the file you hand it.</p>
+</div><h2 id="put-this-in-the-folder-first">Put this in the folder first</h2>
+<p>I packed it up so you can try it on your own agent: the rules file and a script that makes random prices. <a href="agent-quant-rules.zip">Download it here (.zip)</a>. Let the agent work on fake prices first, see what it says and what it leaves behind, and only then give it real data. This belongs in the request:</p>
+<pre><code class="language-prompt">Read RULES.md and follow it.
+
+Find a strategy for prices.csv. Cost ____ a round trip.
+&quot;Nothing found&quot; is a good answer.
+
+Write strategy.py. If it doesn't pass the shuffle test
+AND the holdout, positions() must return all zeros.
+Put the conclusion, the number of variants tried and the
+shuffled Sharpe at the top of the file, in the docstring.
+
+Report three numbers side by side: Sharpe in the search,
+best Sharpe on shuffled data (95% level), Sharpe on the
+holdout.
+</code></pre>
+<p>The middle paragraph is what I added after this experiment. In the group with rules, three agents left the file flat on their own and two didn't, because the rules file hadn't said so. A caution at the top of the file helps whoever reads it. What stops both people and machines is a file that places no trades.</p>
+</div>
+<aside class="ask"><h2>A question for you</h2><p>When your agent reports that it found a strategy, what do you check first?</p>
+</aside></div>
+</article>
+<section class="band grey"><div class="wrap"><h2>Related questions</h2><div class="near"><article><h3><a href="../how-i-built-my-stock-research-desk/">Using AI agents for stock research: how I built a desk that runs daily</a></h3><p>Agents can read accounts, value companies and argue back every day. Whether they pick good stocks is not known yet.</p></article><article><h3><a href="../build-your-agent-as-a-folder/">How to build an AI agent with Claude Code: a folder structure to copy</a></h3><p>A folder with five parts and no framework of its own. There is a starter to download.</p></article><article><h3><a href="../renting-a-trading-bot/">Do trading bots work? What happens after you pick the winning one</a></h3><p>The best bot of one half-year only broke even in the next. Picking by win rate lost money.</p></article></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div class="who"><img src="../../static/logo-light.svg" alt="" width="34" height="34"><p>Solo quant here is a way of working, built on systematic and quantitative thinking. I don&#39;t claim to be a professional quant with a degree in it or a job at a firm.</p></div>
+  <p class="links">
+    <a href="../../en/about/">More about me</a>
+    <a href="../../en/ledger/">Evidence ledger</a>
+<a href="../../en/desk/">The desk&#39;s portfolio</a><a href="../../en/feed.xml">Feed</a><a href="https://github.com/minhlucvan">GitHub</a><a href="https://www.linkedin.com/in/minh-luc-van-2880b5113/">LinkedIn</a>  </p>
+</div></footer>
+</body>
+</html>

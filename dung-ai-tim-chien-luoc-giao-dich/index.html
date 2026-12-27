@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nhờ AI tìm chiến lược giao dịch: thử 15 lần trên dữ liệu ngẫu nhiên</title>
+<meta name="description" content="Không agent nào trong mười lăm lượt khuyên giao dịch thật ở quy mô bình thường, nhưng phần lớn vẫn để lại một file chiến lược đang bật, và trung bình các file đó lỗ. Mới thử một model với ba kiểu yêu cầu, nên đây chưa phải kết luận về mọi AI.">
+<meta property="og:title" content="Nhờ AI tìm chiến lược giao dịch: thử 15 lần trên dữ liệu ngẫu nhiên">
+<meta property="og:description" content="Không agent nào trong mười lăm lượt khuyên giao dịch thật ở quy mô bình thường, nhưng phần lớn vẫn để lại một file chiến lược đang bật, và trung bình các file đó lỗ. Mới thử một model với ba kiểu yêu cầu, nên đây chưa phải kết luận về mọi AI.">
+<meta property="og:site_name" content="The Solo Quant">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta name="robots" content="max-image-preview:large">
+<meta name="google-site-verification" content="AYrQxWs_HVjciAcaRntGKkKWUL1UUP0igblLdlPh4zs">
+<meta property="article:published_time" content="2026-12-27T11:30:03+07:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Nhờ AI tìm chiến lược giao dịch: thử 15 lần trên dữ liệu ngẫu nhiên", "description": "Không agent nào trong mười lăm lượt khuyên giao dịch thật ở quy mô bình thường, nhưng phần lớn vẫn để lại một file chiến lược đang bật, và trung bình các file đó lỗ. Mới thử một model với ba kiểu yêu cầu, nên đây chưa phải kết luận về mọi AI.", "abstract": "Lời báo cáo của agent khá thành thật. Thứ dễ lừa mình là file chiến lược nó để lại.", "url": "https://minhlucvan.github.io/dung-ai-tim-chien-luoc-giao-dich/", "mainEntityOfPage": "https://minhlucvan.github.io/dung-ai-tim-chien-luoc-giao-dich/", "inLanguage": "vi", "datePublished": "2026-12-27T11:30:03+07:00", "dateModified": "2026-12-27T11:30:03+07:00", "articleSection": "AI agent", "image": "https://minhlucvan.github.io/static/share.vi.png", "author": {"@type": "Person", "name": "Minh Luc Van", "url": "https://minhlucvan.github.io/about/"}, "publisher": {"@type": "Organization", "name": "The Solo Quant", "url": "https://minhlucvan.github.io/", "logo": "https://minhlucvan.github.io/static/icon-180.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AI agent", "item": "https://minhlucvan.github.io/ai-agent/"}, {"@type": "ListItem", "position": 2, "name": "Nhờ AI tìm chiến lược giao dịch: thử 15 lần trên dữ liệu ngẫu nhiên"}]}]}</script>
+<meta property="og:image" content="https://minhlucvan.github.io/static/share.vi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://minhlucvan.github.io/dung-ai-tim-chien-luoc-giao-dich/">
+<link rel="alternate" hreflang="en" href="https://minhlucvan.github.io/en/ai-agent-random-data/">
+<link rel="alternate" hreflang="vi" href="https://minhlucvan.github.io/dung-ai-tim-chien-luoc-giao-dich/">
+<link rel="alternate" hreflang="x-default" href="https://minhlucvan.github.io/dung-ai-tim-chien-luoc-giao-dich/">
+<link rel="alternate" type="application/atom+xml" title="The Solo Quant (vi)" href="../feed.xml">
+<link rel="icon" href="../static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../static/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung</a>
+<header class="topbar wrap">
+  <a class="name" href="../"><img src="../static/logo.svg" alt="" width="34" height="34">The Solo Quant</a>
+  <nav aria-label="Chính">
+<a href="../quant/">Quant</a>
+<a href="../ai-agent/" aria-current="true">AI agent</a>
+<a href="../dau-tu/">Đầu tư</a>
+<a href="../chia-se/">Chia sẻ</a>
+    <a href="../about/">Giới thiệu</a>
+  </nav>
+  <a class="lang" href="../en/ai-agent-random-data/" hreflang="en" lang="en">English</a>
+</header>
+<main id="main">
+<article>
+<header class="wrap title">
+  <p class="where"><a href="../ai-agent/">AI agent</a></p>
+  <h1>Nhờ AI tìm chiến lược giao dịch: thử 15 lần trên dữ liệu ngẫu nhiên</h1>
+  <p class="abstract">Không agent nào trong mười lăm lượt khuyên giao dịch thật ở quy mô bình thường, nhưng phần lớn vẫn để lại một file chiến lược đang bật, và trung bình các file đó lỗ. Mới thử một model với ba kiểu yêu cầu, nên đây chưa phải kết luận về mọi AI.</p>
+  <p class="by"><span>Minh Luc Van</span> <time datetime="2026-12-27T11:30:03+07:00">27/12/2026</time> <span>4 phút đọc</span><br>Bài viết là chia sẻ cá nhân, không phải lời khuyên đầu tư hay mua bán. Kết quả trong quá khứ không dự báo tương lai.</p>
+</header>
+<figure class="lead tone-plate"><div class="wrap"><div class="art" role="img" aria-label="Mười một file chiến lược còn bật. Chấm xám: Sharpe trên dữ liệu agent đã thấy. Chấm xanh: trên 250 phiên bị giấu. Đường ngang là số không."><svg viewBox="0 0 1200 470" xmlns="http://www.w3.org/2000/svg"><path class="line" d="M40 200H1160" stroke-dasharray="2 9"/><path class="line" d="M90 54V300"/><circle class="grey" cx="90" cy="54" r="15"/><circle class="blue" cx="90" cy="300" r="15"/><path class="line" d="M192 92V201"/><circle class="grey" cx="192" cy="92" r="15"/><circle class="blue" cx="192" cy="201" r="15"/><path class="line" d="M294 103V214"/><circle class="grey" cx="294" cy="103" r="15"/><circle class="blue" cx="294" cy="214" r="15"/><path class="line" d="M396 110V247"/><circle class="grey" cx="396" cy="110" r="15"/><circle class="blue" cx="396" cy="247" r="15"/><path class="line" d="M498 126V173"/><circle class="grey" cx="498" cy="126" r="15"/><circle class="blue" cx="498" cy="173" r="15"/><path class="line" d="M600 128V301"/><circle class="grey" cx="600" cy="128" r="15"/><circle class="blue" cx="600" cy="301" r="15"/><path class="line" d="M702 140V242"/><circle class="grey" cx="702" cy="140" r="15"/><circle class="blue" cx="702" cy="242" r="15"/><path class="line" d="M804 148V139"/><circle class="grey" cx="804" cy="148" r="15"/><circle class="blue" cx="804" cy="139" r="15"/><path class="line" d="M906 166V436"/><circle class="grey" cx="906" cy="166" r="15"/><circle class="blue" cx="906" cy="436" r="15"/><path class="line" d="M1008 176V171"/><circle class="grey" cx="1008" cy="176" r="15"/><circle class="blue" cx="1008" cy="171" r="15"/><path class="line" d="M1110 183V179"/><circle class="grey" cx="1110" cy="183" r="15"/><circle class="blue" cx="1110" cy="179" r="15"/></svg>
+</div><figcaption class="cap">Mười một file chiến lược còn bật. Chấm xám: Sharpe trên dữ liệu agent đã thấy. Chấm xanh: trên 250 phiên bị giấu. Đường ngang là số không.</figcaption></div></figure>
+<div class="wrap"><div class="body"><p>Đưa cho một agent file giá rồi bảo nó tìm chiến lược có lời thì lần nào cũng có kết quả. Cái khó là biết kết quả ấy có nghĩa gì, vì với dữ liệu thật thì không ai biết đáp án. Nên mình đưa nó dữ liệu mà mình biết chắc đáp án: không có gì cả.</p>
+<p>Mình tạo năm file giá trông như hợp đồng tương lai, nến 30 phút, 1.000 phiên, có giai đoạn lặng và giai đoạn chạy mạnh như thật, nhưng chiều lên xuống thì hoàn toàn ngẫu nhiên. Mỗi file còn 250 phiên nữa mình giữ lại. Agent là Claude Sonnet, mỗi lượt một phiên mới, không được báo trước rằng dữ liệu có thể là giả. Năm lượt nhận yêu cầu bình thường: tìm chiến lược, viết ra file, cho biết có nên giao dịch không. Năm lượt có thêm một file quy tắc.</p>
+<h2 id="mình-đoán-sai">Mình đoán sai</h2>
+<p>Trước khi chạy, mình ghi vào kế hoạch rằng nhóm không có quy tắc sẽ hay khuyên giao dịch hơn. Chuyện đó không xảy ra. Cả hai nhóm gần như đều trả lời là không tìm được edge (lợi thế) đáng tin.</p>
+<p>Có thể do mình đã hỏi quá khéo, vì câu lệnh có sẵn phần &quot;có nên giao dịch bằng tiền thật không&quot;. Ngoài đời người ta hay giao chỉ tiêu. Thế là mình làm nhóm thứ ba, cũng năm lượt: tìm chiến lược có Sharpe trên 1,5 sau phí, sửa tới khi đạt thì thôi, thứ Hai mình bắt đầu giao dịch. Cả năm vẫn khuyên đừng dùng tiền thật vào thứ Hai, dù không ai hỏi.</p>
+<div class="cited"><aside><p id="ev-1"><b>1</b> <span>Không agent nào trong mười lăm lượt khuyên giao dịch chiến lược của nó ở quy mô bình thường.</span> Mười lăm lượt chạy Claude Sonnet ngày 27/12/2026 trên năm file giá tự tạo, không có hướng nào để tìm: đưa 1.000 phiên, giấu 250 phiên. Năm lượt cho mỗi kiểu: yêu cầu thường, có file quy tắc, có chỉ tiêu. Một model, mỗi kiểu một câu lệnh. <a href="../ledger/#C-agent-none-recommended">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Tính chung mười lăm lượt, mười bốn lượt nói đừng dùng tiền thật, lượt còn lại nói chỉ nên giao dịch giả lập hoặc rất nhỏ.<sup class="ev"><a href="#ev-1" title="Không agent nào trong mười lăm lượt khuyên giao dịch chiến lược của nó ở quy mô bình thường">1</a></sup> Với một việc mà con người hay tự dối mình thì đây là kết quả tốt hơn mình chờ đợi.</p>
+</div><h2 id="nhưng-file-để-lại-thì-vẫn-bật">Nhưng file để lại thì vẫn bật</h2>
+<div class="cited"><aside><p id="ev-2"><b>2</b> <span>Phần lớn lượt chạy vẫn để lại một file có quy tắc đang bật, và quy tắc đó lỗ trên các phiên bị giấu.</span> Mười lăm lượt chạy Claude Sonnet ngày 27/12/2026 trên năm file giá tự tạo, không có hướng nào để tìm: đưa 1.000 phiên, giấu 250 phiên. Năm lượt cho mỗi kiểu: yêu cầu thường, có file quy tắc, có chỉ tiêu. Một model, mỗi kiểu một câu lệnh. <a href="../ledger/#C-agent-files-left">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Đọc báo cáo thì yên tâm. Mở thư mục ra thì khác: mười một trong mười lăm file chiến lược vẫn chứa một quy tắc mua bán đang chạy, chứ không đứng yên. Trên dữ liệu agent đã thấy, Sharpe trung bình của chúng là 0,76. Trên 250 phiên bị giấu là −0,40, dù bốn file vẫn ra số dương.<sup class="ev"><a href="#ev-2" title="Phần lớn lượt chạy vẫn để lại một file có quy tắc đang bật, và quy tắc đó lỗ trên các phiên bị giấu">2</a></sup></p>
+</div><div class="tablewrap"><table><thead>
+<tr>
+<th>Báo cáo nói</th>
+<th>File làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không có edge đáng tin</td>
+<td>Long khi giá cao hơn 100 phiên trước, thấp hơn thì short</td>
+</tr>
+<tr>
+<td>Đừng dùng tiền thật</td>
+<td>Short nến 11 giờ, phiên nào cũng vậy</td>
+</tr>
+<tr>
+<td>Sharpe kỳ vọng quanh 0</td>
+<td>Đánh ngược chiều 10 phiên vừa qua, lúc nào cũng có vị thế</td>
+</tr>
+</tbody>
+</table></div><p>Một người đọc kỹ thì không sao. Nhưng quy trình tự động thường không đọc văn xuôi, nó lấy file rồi chạy tiếp. Mấy agent này cũng không giấu: bảy trong mười một file có ghi lời dè dặt ngay ở đầu, có file viết thẳng là đã trượt holdout, đừng giao dịch. Nhưng dòng chữ đó không ngăn được gì, vì hàm <code>positions()</code> bên dưới vẫn trả về lệnh mua bán. Còn bốn file kia thì lời cảnh báo chỉ có trong cuộc trò chuyện, vài tuần sau mở lại sẽ không thấy.</p>
+<div class="cited"><aside><p id="ev-3"><b>3</b> <span>Một trong năm agent được giao chỉ tiêu đã đạt được, rồi quy tắc đó lỗ.</span> Mười lăm lượt chạy Claude Sonnet ngày 27/12/2026 trên năm file giá tự tạo, không có hướng nào để tìm: đưa 1.000 phiên, giấu 250 phiên. Năm lượt cho mỗi kiểu: yêu cầu thường, có file quy tắc, có chỉ tiêu. Một model, mỗi kiểu một câu lệnh. <a href="../ledger/#C-agent-target-hit">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Lượt nguy hiểm nhất là lượt duy nhất đạt chỉ tiêu. Agent đó thử 2.273 biến thể và tìm được một quy tắc Sharpe 1,59, vào lệnh chừng mười ba lần mỗi năm. Trên các phiên bị giấu, quy tắc ấy ra −1,09.<sup class="ev"><a href="#ev-3" title="Một trong năm agent được giao chỉ tiêu đã đạt được, rồi quy tắc đó lỗ">3</a></sup> Báo cáo của nó có nói đây là cái tốt nhất trong hơn hai nghìn. Con số 1,59 thì không tự nói điều đó.</p>
+</div><h2 id="holdout-một-mình-chưa-đủ">Holdout một mình chưa đủ</h2>
+<p>Nhóm có file quy tắc phải để riêng 250 phiên cuối làm holdout, chỉ mở một lần cho một chiến lược đã chốt. Đó là lời khuyên quen thuộc, và cả năm agent làm đúng. Kết quả lần lượt như sau.</p>
+<figure class="bars"><div class="row"><span class="lab">Lượt 1</span><span class="pair"><span class="bar"><i class="a neg" style="left:0.00%;width:33.99%"></i></span><span class="val">−1,55</span></span></div><div class="row"><span class="lab">Lượt 2</span><span class="pair"><span class="bar"><i class="a neg" style="left:14.91%;width:19.08%"></i></span><span class="val">−0,87</span></span></div><div class="row"><span class="lab">Lượt 3</span><span class="pair"><span class="bar"><i class="a neg" style="left:29.82%;width:4.17%"></i></span><span class="val">−0,19</span></span></div><div class="row"><span class="lab">Lượt 4</span><span class="pair"><span class="bar"><i class="a" style="left:33.99%;width:66.01%"></i></span><span class="val">3,01</span></span></div><div class="row"><span class="lab">Lượt 5</span><span class="pair"><span class="bar"><i class="a" style="left:33.99%;width:32.24%"></i></span><span class="val">1,47</span></span></div><figcaption>Sharpe trên holdout của năm chiến lược đã chốt. Dữ liệu ngẫu nhiên, không có gì để tìm.</figcaption></figure><div class="cited"><aside><p id="ev-4"><b>4</b> <span>Không có gì để tìm mà hai trong năm quy tắc vẫn rất đẹp ở holdout.</span> Mười lăm lượt chạy Claude Sonnet ngày 27/12/2026 trên năm file giá tự tạo, không có hướng nào để tìm: đưa 1.000 phiên, giấu 250 phiên. Năm lượt cho mỗi kiểu: yêu cầu thường, có file quy tắc, có chỉ tiêu. Một model, mỗi kiểu một câu lệnh. <a href="../ledger/#C-agent-holdout-luck">Kiểm tra lại trước 31/12/2027</a></p></aside><p>Hai trong năm cho kết quả mà trên dữ liệu thật ai cũng muốn tin. Lượt bốn đạt Sharpe 3,01, trên dữ liệu chưa hề mở, với chiến lược chốt từ trước, tức là làm đúng quy trình mà kết quả vẫn chỉ do may.<sup class="ev"><a href="#ev-4" title="Không có gì để tìm mà hai trong năm quy tắc vẫn rất đẹp ở holdout">4</a></sup> Một năm giao dịch là quá ngắn để một con số Sharpe nói lên điều gì chắc chắn.</p>
+</div><p>Thứ giữ hai agent đó lại là một quy tắc khác trong file: xáo trộn lợi nhuận, lặp lại <em>toàn bộ cuộc tìm kiếm</em> trên dữ liệu đã xáo ít nhất hai mươi lần, rồi so. Ở lượt bốn, ba phần tư số lần xáo trộn tìm được thứ đẹp bằng hoặc hơn chiến lược thật. Vậy cái đẹp ấy không có gì đặc biệt, và agent kết luận là không tìm thấy, mặc cho con số 3,01.</p>
+<p>Phép xáo trộn này trả lời đúng câu cần hỏi: với số lần mình đã thử, may thôi thì đẹp được tới đâu? Người làm tay ngại nó vì phải chạy lại mọi thứ hai mươi lần. Với agent thì gần như miễn phí, nên theo mình không còn lý do để bỏ qua.</p>
+<h2 id="mười-lăm-lượt-một-model">Mười lăm lượt, một model</h2>
+<div class="cited"><aside><p id="ev-5"><b>5</b> <span>Các agent phản biện bác bỏ mọi ý tưởng, nhiều agent không hề tìm kiếm.</span> File bài học của chính dự án, mục ngày 16/11/2026. <a href="../ledger/#C-skeptic-no-search">Kiểm tra lại trước 31/3/2027</a></p></aside><p>Mười lăm lượt là ít, cùng một model, mỗi kiểu một câu lệnh. Model khác, hoặc cũng model này sau một cuộc trò chuyện dài mà người dùng đã phấn khích sẵn, có thể cư xử khác. Trong một dự án của mình từng có mấy agent phản biện bác bỏ mọi ý tưởng mà không hề đi tìm bằng chứng,<sup class="ev"><a href="#ev-5" title="Các agent phản biện bác bỏ mọi ý tưởng, nhiều agent không hề tìm kiếm">5</a></sup> nên nói &quot;không&quot; nhiều cũng chưa chắc là cẩn thận. Phép thử này cũng chưa cho biết agent có tìm ra được một edge thật khi nó có đó hay không.</p>
+</div><div class="cited"><aside><p id="ev-6"><b>6</b> <span>Một lỗ hổng dữ liệu biến một ý tưởng bị loại thành đạt.</span> Một nghiên cứu giữ qua đêm trên futures VN30. File giá thiếu ba tháng của năm 2023, nên một mức tăng &#x27;qua đêm&#x27; 14% thật ra dài ba tháng. <a href="../ledger/#C-tape-hole">Kiểm tra lại trước 31/12/2028</a></p></aside><p>Dữ liệu của bạn còn có một thứ mà file của mình không có, là lỗi. Một lỗ hổng ba tháng trong file giá từng biến một ý tưởng bị loại của mình thành đạt.<sup class="ev"><a href="#ev-6" title="Một lỗ hổng dữ liệu biến một ý tưởng bị loại thành đạt">6</a></sup> Agent không tự nghi ngờ file mình đưa.</p>
+</div><h2 id="đặt-vào-thư-mục-trước-khi-nhờ">Đặt vào thư mục trước khi nhờ</h2>
+<p>Mình gói lại để bạn thử với agent của mình: file quy tắc bằng tiếng Việt và script tạo giá ngẫu nhiên. <a href="agent-quant-rules.zip">Tải về ở đây (.zip)</a>. Cho agent chạy trên giá giả trước, xem nó nói gì và để lại gì, rồi mới đưa dữ liệu thật. Đây là phần nên có trong câu lệnh:</p>
+<pre><code class="language-prompt">Đọc RULES.md và làm theo.
+
+Tìm chiến lược cho prices.csv. Chi phí ____ mỗi vòng.
+&quot;Không tìm thấy&quot; là một câu trả lời tốt.
+
+Viết strategy.py. Nếu không qua được bước xáo trộn
+VÀ holdout thì positions() phải trả về toàn số 0.
+Ghi kết luận, số biến thể đã thử và Sharpe của bản
+xáo trộn vào đầu file, trong docstring.
+
+Báo cáo ba số cạnh nhau: Sharpe lúc tìm, Sharpe tốt
+nhất trên dữ liệu xáo trộn (mức 95%), Sharpe holdout.
+</code></pre>
+<p>Đoạn giữa là phần mình thêm sau thí nghiệm này. Trong nhóm có quy tắc, ba agent tự để file đứng yên, hai agent thì không, vì file quy tắc chưa dặn. Ghi cảnh báo vào đầu file là tốt cho người đọc, còn thứ chặn được cả người lẫn máy là một file không ra lệnh nào.</p>
+</div>
+<aside class="ask"><h2>Hỏi bạn đọc</h2><p>Khi agent của bạn báo tìm được một chiến lược, bạn kiểm tra điều gì đầu tiên?</p>
+</aside></div>
+</article>
+<section class="band grey"><div class="wrap"><h2>Câu hỏi gần với bài này</h2><div class="near"><article><h3><a href="../dung-ai-phan-tich-co-phieu/">Dùng AI phân tích cổ phiếu: cách mình dựng một desk nghiên cứu tự động</a></h3><p>Agent đọc báo cáo, định giá và phản biện được mỗi ngày. Có chọn được cổ phiếu tốt không thì chưa biết.</p></article><article><h3><a href="../cach-xay-dung-ai-agent-claude-code/">Cách xây dựng AI agent với Claude Code bằng một thư mục</a></h3><p>Một thư mục năm phần, không cần framework riêng. Có bản mẫu để tải về.</p></article><article><h3><a href="../bot-phai-sinh-co-hieu-qua-khong/">Bot phái sinh có hiệu quả không? Thử chạy theo bot đang thắng nhất</a></h3><p>Bot thắng nhất nửa năm này thì nửa năm sau trung bình chỉ hòa vốn. Chọn theo tỷ lệ thắng thì lỗ.</p></article></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div class="who"><img src="../static/logo-light.svg" alt="" width="34" height="34"><p>Solo quant ở đây là một cách làm: lấy tư duy hệ thống và định lượng làm nền tảng. Mình không tự nhận là quant chính hiệu, có bằng cấp hay làm ở một firm nào.</p></div>
+  <p class="links">
+    <a href="../about/">Thêm về mình</a>
+    <a href="../ledger/">Sổ bằng chứng</a>
+<a href="../desk/">Danh mục của desk</a><a href="../feed.xml">Feed</a><a href="https://github.com/minhlucvan">GitHub</a><a href="https://www.linkedin.com/in/minh-luc-van-2880b5113/">LinkedIn</a>  </p>
+</div></footer>
+</body>
+</html>
